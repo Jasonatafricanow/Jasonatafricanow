@@ -1,12 +1,86 @@
 # Jiasen Wang
 
+[中文](README.zh-CN.md) · Contact: [JSCSR.Moz@gmail.com](mailto:JSCSR.Moz@gmail.com)
+
 **AI-native system architecture, agent infrastructure & foundational research** alongside **end-to-end operational software delivery**.
 
 My work centers on a single question across both tracks: **how stateful systems preserve authority, provenance, and recovery across failures, retries, and time**. Rather than treating larger prompts or looser abstractions as substitutes for contracts, these repositories separate probabilistic generation from deterministic state transitions.
 
-> **Benchmark Highlight — [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem):** Achieved **59.78** overall (**#26** on the official AML 2026 Round 2 Full track leaderboard, published 2026-11-19; 2.50 points behind 5th place at 62.28) and **tied #4** in memory governance (**D1** override `77.6`, **D2** contradiction `76.4`) at ~¥135 total compiler + embedding cost across ~300M tokens.
+> **If you read one repository, read [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem).** Official AML 2026 Round 2 Full track: **59.78** overall (**#26**), **tied #4** on memory governance (D1 override `77.6`, D2 contradiction `76.4`), for about **¥135** across ~300M tokens.
+>
+> **If you read one document, read the [Engineering Case Studies](docs/CASE-STUDIES.md)**: seven short cases of a problem, the judgment made, the evidence, and what was corrected.
+
+What MR-Mem does, in one example (simplified; the messages are made up):
+
+```text
+raw   03-02 "Test coverage is at 65%."     03-20 "Up to 78% after the refactor."
+SB    "user tracks test coverage" → points back to both messages; numbers stay in the raw text
+ask   "What is my coverage now?" → both messages come back with their times → "78%"   (D1: new value overrides old)
+ask   "Have I set up CI?" → user said "set up CI last week", later "never set up CI"
+      → readout opens with "the person's own messages disagree" + both quotes          (D2: contradiction surfaced, not decided)
+```
+
+Terms used in these repos: **SB** = semantic block, one matter being talked about · **Line** = how that matter moved on over time · **stretch** = a finished piece of a Line, summarized once · **Path A** = MR-Mem hands finished threads to LCE as Lines · **Path B** = LCE grows Lines itself from the semantic blocks.
 
 ---
+
+## What This Portfolio Shows
+
+| Ability | Where to look | One piece of evidence |
+| --- | --- | --- |
+| **Architecture design** | [MR-Mem ADR-0001](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/ADR-0001-SIDECAR-MEMORY-BOUNDARY.md) · [AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway#request-flow) · [Agent-WorkBench ADRs](https://github.com/Jasonatafricanow/Agent-WorkBench/tree/main/docs) | One rule across every repo: the source is the authority, model output is a projection. Streaming fallback is legal only before the first client-visible chunk ([case 6](docs/CASE-STUDIES.md#6-where-fallback-stops-being-legal-in-a-stream)). |
+| **Understanding AI systems** | [MR-Mem results and cost](https://github.com/Jasonatafricanow/MR-Mem#aml-2026-results-and-cost) · [technical report](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md) | Compile once, never re-read: ¥135 against a ¥3,000–5,000 estimate ([case 7](docs/CASE-STUDIES.md#7-135-for-a-300m-token-benchmark)). The assistant's own words are not facts ([case 1](docs/CASE-STUDIES.md#1-the-assistants-plan-became-a-fact)). |
+| **Finding and correcting errors** | [MR-Mem DEVLOG](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/DEVLOG.md) · [LCE: why the pipeline changed](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine#why-the-pipeline-changed) | A post-mortem found the readout dropped source words: evidence recall 51.8% → 89.4% ([case 2](docs/CASE-STUDIES.md#2-the-design-said-one-thing-the-readout-did-another)). A rewrite with green CI was abandoned after audit ([case 4](docs/CASE-STUDIES.md#4-dropping-a-rewrite-that-passed-ci)). |
+| **Measuring honestly** | [MR-Mem report §3.7](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md) · [LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine) | Answer noise measured (same readout: 59.5 vs 57.2), every comparison answered twice; an inconclusive experiment kept as NO-CONCLUSION ([case 3](docs/CASE-STUDIES.md#3-measuring-through-answer-noise)). |
+
+## How the Repositories Fit Together
+
+```mermaid
+flowchart TB
+  subgraph T2["Track 2 · Commerce delivery"]
+    direction TB
+    TW["<b>TradingWEB</b><br/>storefront and operations backend"]
+    POS["TradingWEB-POS<br/>offline-first POS"]
+    SDB["ShopifyDataBridge<br/>migration sender"]
+    POS --> TW
+    SDB --> TW
+  end
+  subgraph T1["Track 1 · AI-native systems"]
+    direction TB
+    WB["Agent-WorkBench<br/>tasks, events, delegation"]
+    MRM["<b>MR-Mem</b> (start here)<br/>source-backed semantic memory"]
+    LCE["LCE<br/>longitudinal cognition research"]
+    MR["Mind-Runtime<br/>agent state harness"]
+    SB["Statebar-mcp<br/>short-lived current state"]
+    GW["AutoRoute-Gateway<br/>LLM routing and fallback"]
+    LMS["LocalModelService<br/>local inference"]
+    APPS["facetide-mcp · Atlas ·<br/>Nutrition-Tracker-MCP · MR-Habitat<br/>local-first applications"]
+    WB -->|bounded context| MRM
+    MR -->|memory subsystem extracted into| MRM
+    MRM -->|Lines feed| LCE
+    MR -.->|current state| SB
+    GW -.->|local upstream| LMS
+    APPS -.->|facetide: optional read-only adapter| MRM
+  end
+```
+
+Solid arrows are implemented links; dotted arrows are optional or in-progress integrations. The diagram shows ownership boundaries, not one monolithic deployment.
+
+---
+
+## Delivery Timeline (2026)
+
+Shipped every month since May. Default branches look short because long local histories were squashed or kept on `archive/*` branches before publishing.
+
+| Month | Delivered |
+| --- | --- |
+| May | TradingWEB from v0.3 to v0.5 in one week (roles, auth, multi-SKU, transfers, bulk import/export); ShopifyDataBridge and LocalModelService started |
+| Jun | TradingWEB design system, back-office rebuild, payment verification, Shopify import receiver |
+| Jul | TradingWEB-POS built as 14 tasks (07-11 → 07-25): offline sync state machine, atomic returns, PIN, approvals, shift cash audit |
+| Aug | POS performance pass (first frame 333 → 274.5 ms, APK −59.3%); Statebar `v0.1.0-rc1`; AutoRoute-Gateway passes Gate D; Mind-Runtime published; 11 repositories closed out on 08-30 |
+| Sep | LCE `v1.0.0` (09-09, 139 tests); MR-Mem split out of Mind-Runtime |
+| Oct | AML 2026 submission frozen; Nutrition-Tracker-MCP and Atlas started |
+| Nov | AML leaderboard 59.78 (#26, D1/D2 tied #4); Agent-WorkBench built and deployed |
 
 ## Core Invariants
 
@@ -37,7 +111,7 @@ External events ──▶ Agent-WorkBench SQL (tasks, events, timers, delegation
         state & wake intent)   memory, Lines & LCE)
 ```
 
-This diagram defines **ownership boundaries**, not a claim that every repository runs as one monolithic production deployment. Cross-repository integrations (`MR-Mem` [PR #22](https://github.com/Jasonatafricanow/MR-Mem/pull/22), `Mind-Runtime` [PR #67](https://github.com/Jasonatafricanow/Mind-Runtime/pull/67)) and selected `Agent-WorkBench` surface extensions remain under active development. Several repositories also began prior to their public Git history and were released as cleaned baselines.
+This diagram defines **ownership boundaries**, not a claim that every repository runs as one monolithic production deployment. The first cross-repository contracts are merged (`MR-Mem` [PR #22](https://github.com/Jasonatafricanow/MR-Mem/pull/22) scoped host adapter, `Mind-Runtime` [PR #67](https://github.com/Jasonatafricanow/Mind-Runtime/pull/67) event/run boundary), but live end-to-end wiring between WorkBench, MR-Mem and Mind-Runtime is still in progress. Several repositories also began prior to their public Git history and were released as cleaned baselines.
 
 ---
 
@@ -81,19 +155,19 @@ Each repository maintains its own verification surface and explicit limitations.
 
 | Repository | Track | Stage | Public Evidence & Boundaries |
 | --- | --- | --- | --- |
-| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | Track 1 | Working implementation / research | AML 2026 Round 2 official score **59.78** (**#26** overall, **tied #4** D1/D2 governance); local BEAM/PersonaMem-v2 readout evaluations; `privacy` CI passing; WorkBench adapter [PR #22](https://github.com/Jasonatafricanow/MR-Mem/pull/22) remains Draft with Path-A offline smoke failure |
-| **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** | Track 1 | Research harness / pre-production | Persistent SQLite state, runtime bindings, restart/certification suites, read-only Observation Window; `historical-tools` & `semantic-delta-host` passing while `main` `quality` check currently fails; live causal experience-to-behavior validation and [PR #67](https://github.com/Jasonatafricanow/Mind-Runtime/pull/67) remain open |
-| **[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine)** | Track 1 | Research engineering | `scripts/verify.py`, trajectory runtime Path B, no-future / negative controls, retained negative results, Public Verification CI; external empirical validation remains open |
-| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | Track 1 | Active engineering / Beta | MCP + REST service with deterministic reconciliation and regression tests (`CI` green); bounded English rules in [Draft PR #6](https://github.com/Jasonatafricanow/Statebar-mcp/pull/6) |
-| **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | Track 1 | Modular backend / integration in progress | Modular `workdesk` SQLite backend, delegation engine, 5-view dashboard, and `pi-workbot` reference on `main` with **172 passing offline tests** (`quality` CI green); live Telegram bot token deployment and `MR-Mem` pointer consumer remain open |
-| **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)** | Track 1 | Infrastructure project | Capability filtering, credential-scoped health, pre/post-commit stream fallback, `pytest` suite (`CI` green) |
+| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | Track 1 | Working implementation / research | AML 2026 Round 2 official score **59.78** (**#26** overall, **tied #4** D1/D2 governance); local BEAM/PersonaMem-v2 readout evaluations; `quality`, `privacy` and Path-A CI green; WorkBench scoped host adapter merged ([PR #22](https://github.com/Jasonatafricanow/MR-Mem/pull/22)); real host admission and cross-agent recall still open |
+| **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** | Track 1 | Research harness / pre-production | Persistent SQLite state, runtime bindings, restart/certification suites, read-only Observation Window; `quality` CI green on `main`; WorkBench event vs. Host Run boundary merged ([PR #67](https://github.com/Jasonatafricanow/Mind-Runtime/pull/67)); live causal experience-to-behavior validation remains open |
+| **[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine)** | Track 1 | Research engineering, v1 closed | Engineering closure tagged `v1.0.0` on 2026-09-09 with 139 tests ([release record](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine/blob/master/docs/releases/v1/LCE_V1_RELEASE_RECORD.md)); later LCE work continues inside MR-Mem (Path A); `scripts/verify.py`, trajectory runtime Path B, no-future / negative controls, retained negative results, Public Verification CI; external empirical validation remains open |
+| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | Track 1 | Complete, in daily use | Acceptance D1–D12 passed and tagged `v0.1.0-rc1` (2026-08-16); closed on 2026-08-30 with 116 tests after six review rounds; MCP + REST service with deterministic reconciliation and regression tests (`CI` green); sleep and health hand-offs added in 2026-11; bounded English rules in [Draft PR #6](https://github.com/Jasonatafricanow/Statebar-mcp/pull/6) |
+| **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | Track 1 | Modular backend / integration in progress | Modular `workdesk` SQLite backend, delegation engine, 5-view dashboard, and `pi-workbot` reference on `main` with **183 passing offline tests** (`quality` CI green); live Telegram bot token deployment and `MR-Mem` pointer consumer remain open |
+| **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)** | Track 1 | Infrastructure project | Capability filtering, credential-scoped health, pre/post-commit stream fallback, `pytest` suite (`CI` green); [Gate D acceptance](https://github.com/Jasonatafricanow/AutoRoute-Gateway/blob/main/docs/ACCEPTANCE_GATE_D.md) 10/10 against a live five-upstream chain (2026-08-16) |
 | **[LocalModelService](https://github.com/Jasonatafricanow/LocalModelService)** | Track 1 | Infrastructure project | OpenAI-compatible + native chat/streaming endpoints, owner-partitioned sessions, auth/bind regressions (`CI` green); installer/WhatsApp modules remain prototype scope |
 | **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** | Track 1 | Tested local-first MCP + workbench | Compact 3-tool MCP server, 4-view `facetide-web` workbench, synthetic-contract tests for optional read-only `MR-Mem` adapter (`Python CI` green); live production validation open |
 | **[Atlas](https://github.com/Jasonatafricanow/Atlas)** | Track 1 | Data-free corpus framework | Offline M1/M2 SQLite graph storage, entity index, static lens UI, read-only `MR-Mem` reader, pre-commit leak scanner (`leak-scan` CI green) |
 | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** | Track 1 | Tested portfolio prototype | Compact 4-tool everyday MCP contract, SQLite dashboard, multi-timezone Node tests (`Node tests` green); live NAS/Agent usability validation open |
 | **[MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat)** | Track 1 | Product prototype | Bounded 3D prototype driven by mock activity events (`CI` green); live `Mind-Runtime` wiring intentionally unbuilt |
 | **[TradingWEB](https://github.com/Jasonatafricanow/TradingWEB)** | Track 2 | Operational engineering | Transactional order/payment/inventory backend, unit + browser + migration checks (`quality gate` & `verification` green); live payment integration & public demo remain outside public CI |
-| **[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS)** | Track 2 | Operational client | Offline-first POS sync with `client_ref` idempotency, hardware adapters, quality gate green; full field-hardware matrix unverified by public CI alone |
+| **[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS)** | Track 2 | Feature-complete client | Built as 14 tasks in 2026-07: offline-first sync with `client_ref` idempotency, atomic returns, PIN and approvals, shift cash audit, hardware adapters (quality gate green); Android first-frame median 333 → 274.5 ms over 20 interleaved cold starts and ARM64 APK −59.3% ([report](https://github.com/Jasonatafricanow/TradingWEB-POS/blob/main/docs/performance/2026-08-09-low-end-android-results.md)); 2–3 GB tablets and a live [single-store pilot](https://github.com/Jasonatafricanow/TradingWEB-POS/blob/main/docs/单店试点验收清单.md) not yet run |
 | **[ShopifyDataBridge](https://github.com/Jasonatafricanow/ShopifyDataBridge)** | Track 2 | Migration boundary | Authenticated CSV sender preserving Shopify source IDs with receiver-owned validation (`CI` green) |
 
 ---

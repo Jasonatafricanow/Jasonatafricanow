@@ -20,7 +20,7 @@ This is **not** a claim that the operational repositories evolved into the AI re
 that they share a package lineage, or that public commit timestamps reproduce the original
 development chronology. Several older systems were cleaned and published later. This
 classification also **does not** mean all AI components are presently wired together:
-several cross-repository Host/MR-Mem integrations remain on Draft branches or incomplete live wiring.
+the first cross-repository Host/MR-Mem contracts are merged, but live wiring is incomplete.
 
 The reason to discuss them together is narrower: independent projects kept exposing the
 same class of systems question.
@@ -332,10 +332,10 @@ source-revision handling and precision-oriented retrieval.
 The [project repository](https://github.com/Jasonatafricanow/MR-Mem)
 reports an official AML 2026 Round 2 Full track leaderboard score of **59.78**
 (**#26** overall, **tied #4** on D1/D2 governance, published 2026-11-19) alongside
-research and local evaluation material. The [Draft WorkBench adapter PR #22](https://github.com/Jasonatafricanow/MR-Mem/pull/22)
+research and local evaluation material. The merged WorkBench adapter ([PR #22](https://github.com/Jasonatafricanow/MR-Mem/pull/22))
 adds scoped source and grant checks; real Host admission and cross-Agent
-integration are not yet implemented. The pre-existing Path-A offline smoke
-compatibility failure remains a real gate, despite the passing quality checks.
+integration are not yet implemented. The Path-A offline smoke that was failing
+when #22 was opened now passes in CI (checked 2026-12-05).
 
 ## 8. Agent-WorkBench: business continuity is not agent cognition
 
@@ -385,12 +385,10 @@ read, approved or liked it.
 This project is an **active modular backend**, not yet a complete end-to-end
 always-on deployment. `main` already incorporates the merged SQLite `TaskService`,
 progressive delegation, wake-event ledger, five-view read-only work/life dashboard,
-`pi-workbot` host reference, and 172 passing offline contract/SQL tests ([PR #1](https://github.com/Jasonatafricanow/Agent-WorkBench/pull/1),
+`pi-workbot` host reference, and 183 passing offline contract/SQL tests ([PR #1](https://github.com/Jasonatafricanow/Agent-WorkBench/pull/1),
 [PR #4](https://github.com/Jasonatafricanow/Agent-WorkBench/pull/4),
 [PR #5](https://github.com/Jasonatafricanow/Agent-WorkBench/pull/5)).
-Live Telegram bot-token wiring, `MR-Mem` pointer consumption, and follow-up UI/status
-refinements ([Draft PR #2](https://github.com/Jasonatafricanow/Agent-WorkBench/pull/2),
-[Draft PR #3](https://github.com/Jasonatafricanow/Agent-WorkBench/pull/3)) remain open.
+Live Telegram bot-token wiring and `MR-Mem` pointer consumption remain open.
 
 ## 9. MR Habitat: architecture should permit disposable experiments
 
@@ -485,9 +483,9 @@ The cross-project architecture is documented, but cross-repo production integrat
 is intentionally not overstated. Key review points are:
 [Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench) `main`
 (merged modular SQLite backend and event contracts),
-[MR-Mem #22](https://github.com/Jasonatafricanow/MR-Mem/pull/22)
+[MR-Mem #22](https://github.com/Jasonatafricanow/MR-Mem/pull/22) (merged)
 for source/authorization bindings, and
-[Mind Runtime #67](https://github.com/Jasonatafricanow/Mind-Runtime/pull/67)
+[Mind Runtime #67](https://github.com/Jasonatafricanow/Mind-Runtime/pull/67) (merged)
 for the frozen Soul/Body authority clarification. The existing Host is
 responsible for Session/Run and tool execution; live end-to-end wiring across all
 three repositories remains in progress.
