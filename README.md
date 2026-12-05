@@ -24,7 +24,15 @@ My work centers on a single question across both tracks: **how stateful systems 
 ## How the Repositories Fit Together
 
 ```mermaid
-flowchart LR
+flowchart TB
+  subgraph T2["Track 2 · Commerce delivery"]
+    direction TB
+    TW["<b>TradingWEB</b><br/>storefront and operations backend"]
+    POS["TradingWEB-POS<br/>offline-first POS"]
+    SDB["ShopifyDataBridge<br/>migration sender"]
+    POS --> TW
+    SDB --> TW
+  end
   subgraph T1["Track 1 · AI-native systems"]
     direction TB
     WB["Agent-WorkBench<br/>tasks, events, delegation"]
@@ -41,14 +49,6 @@ flowchart LR
     MR -.->|current state| SB
     GW -.->|local upstream| LMS
     APPS -.->|facetide: optional read-only adapter| MRM
-  end
-  subgraph T2["Track 2 · Commerce delivery"]
-    direction TB
-    TW["<b>TradingWEB</b><br/>storefront and operations backend"]
-    POS["TradingWEB-POS<br/>offline-first POS"]
-    SDB["ShopifyDataBridge<br/>migration sender"]
-    POS --> TW
-    SDB --> TW
   end
 ```
 

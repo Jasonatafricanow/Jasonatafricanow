@@ -25,7 +25,15 @@
 ## 仓库之间的关系
 
 ```mermaid
-flowchart LR
+flowchart TB
+  subgraph T2["第二条线 · 商业交付"]
+    direction TB
+    TW["<b>TradingWEB</b><br/>店面与运营后台"]
+    POS["TradingWEB-POS<br/>离线优先 POS"]
+    SDB["ShopifyDataBridge<br/>迁移发送端"]
+    POS --> TW
+    SDB --> TW
+  end
   subgraph T1["第一条线 · AI-native 系统"]
     direction TB
     WB["Agent-WorkBench<br/>任务、事件、委派"]
@@ -42,14 +50,6 @@ flowchart LR
     MR -.->|当前状态| SB
     GW -.->|本地上游| LMS
     APPS -.->|facetide：可选只读适配器| MRM
-  end
-  subgraph T2["第二条线 · 商业交付"]
-    direction TB
-    TW["<b>TradingWEB</b><br/>店面与运营后台"]
-    POS["TradingWEB-POS<br/>离线优先 POS"]
-    SDB["ShopifyDataBridge<br/>迁移发送端"]
-    POS --> TW
-    SDB --> TW
   end
 ```
 

@@ -23,6 +23,19 @@ what went wrong → how it was corrected**. Every number links to where it was r
 **Repository:** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
 **Source:** [technical report §3.1](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md) (Chinese)
 
+```mermaid
+flowchart LR
+  A["Assistant prepares<br/>talking points"] --> B["Compiler marks them<br/>'happened, confirmed'"]
+  B --> C["Readout: assistant<br/>blocks dominate"]
+  C --> D["Answer: plan<br/>reported as fact"]:::bad
+  A2["Assistant block"] --> B2["One line: 'Agent told the person'<br/>under the person's step"]
+  P["Person reports outcome"] --> S["Matter settled"]:::good
+  B2 -. "not enough to settle" .-x S
+  classDef bad fill:#fde2e1,stroke:#c0392b,color:#7b241c
+  classDef good fill:#e3f4e8,stroke:#2e7d4f,color:#1b4d31
+```
+*Top: how the failure happened. Bottom: who may settle a fact after the fix.*
+
 **Problem.** The memory system lost most "should refuse" questions. Asked what was discussed
 in a call with HR on 14 June (the call never covered it), it answered with a list of
 benefits. That list was the talking points the *assistant* had prepared for the call.
@@ -52,6 +65,14 @@ authority*, not to add a filter.
 **Repository:** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
 **Source:** [README](https://github.com/Jasonatafricanow/MR-Mem#aml-2026-results-and-cost),
 [technical report §5.2](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md)
+
+```mermaid
+xychart-beta
+  title "Gold evidence present as original words in the readout"
+  x-axis ["BEAM 100K, submitted", "BEAM 100K, after fix", "PersonaMem-v2, submitted", "PersonaMem-v2, after fix"]
+  y-axis "%" 0 --> 100
+  bar [51.8, 89.4, 65.9, 98.2]
+```
 
 **Problem.** After the AML 2026 run (59.78 overall, rank 26), explicit-recall scores were
 lower than the design should have produced.
@@ -84,6 +105,18 @@ The README states plainly that this is evidence recall, not answer score.
 [MR-Mem DEVLOG](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/DEVLOG.md),
 [LCE: why the pipeline changed](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine#why-the-pipeline-changed)
 
+```mermaid
+flowchart LR
+  C["One change"] --> L["Re-run only the<br/>layer that changed"]
+  L --> T["Answer twice,<br/>same time window"]
+  T --> M{"Targeted questions changed<br/>by the change's mechanism?"}
+  M -->|yes| K["Keep"]:::good
+  M -->|no, only the total moved| N["Treat as noise"]
+  M -->|mixed| X["Record NO-CONCLUSION"]:::warn
+  classDef good fill:#e3f4e8,stroke:#2e7d4f,color:#1b4d31
+  classDef warn fill:#fff4d6,stroke:#b7791f,color:#744210
+```
+
 **Problem.** LLM-judged scores move on their own. The same readout, unchanged, scored 59.5
 and then 57.2 a few hours later; answered twice, 14 of 60 questions flipped. Several
 "regressions" were inside that range.
@@ -109,6 +142,17 @@ but more uncertain ones. "Fewer errors is not the same as fixed."
 **Repository:** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
 **Source:** [DEVLOG, PR #18 and #20](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/DEVLOG.md)
 
+```mermaid
+flowchart LR
+  R["PR #18: rewrite from scratch"] --> G["Local CI green"]
+  G --> A{"Independent audit"}
+  A -->|"re-invents a state machine<br/>splits the read authority"| D["Abandon PR #18"]:::bad
+  D --> P["PR #20: port the existing<br/>Mind Runtime core"]
+  P --> B["AML branch"] --> M["main"]:::good
+  classDef bad fill:#fde2e1,stroke:#c0392b,color:#7b241c
+  classDef good fill:#e3f4e8,stroke:#2e7d4f,color:#1b4d31
+```
+
 **Problem.** PR #18 implemented canonical → Thread → LCE projection and the search interface
 from scratch. Local CI was green.
 
@@ -131,6 +175,16 @@ skill. The cost of two parallel state machines appears months later, not in CI.
 **Repository:** [Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp) ·
 **Sources:** [README](https://github.com/Jasonatafricanow/Statebar-mcp#why-the-extra-reconciliation-step-exists),
 [architecture notes §4](../ARCHITECTURE-JOURNEY.md#4-statebar-language-understanding-was-not-state-authority)
+
+```mermaid
+flowchart LR
+  T["Talk about sleep<br/>e.g. 'couldn't sleep last night'"] --> O["Observation candidate"]
+  O --> A["Semantic admission<br/>checks source message and type"]
+  A --> R["Deterministic reconciliation"] --> S["Canonical state"]:::good
+  T -. "old path: regex match" .-> X["state = sleeping"]:::bad
+  classDef bad fill:#fde2e1,stroke:#c0392b,color:#7b241c
+  classDef good fill:#e3f4e8,stroke:#2e7d4f,color:#1b4d31
+```
 
 **Problem.** A current-state service set the user to `sleeping` when they only *talked
 about* sleep.
@@ -157,6 +211,23 @@ invariant of Mind Runtime and MR-Mem.
 **Sources:** [README](https://github.com/Jasonatafricanow/AutoRoute-Gateway#request-flow),
 [architecture notes §3](../ARCHITECTURE-JOURNEY.md#3-autoroute-gateway-failure-semantics-became-explicit)
 
+```mermaid
+sequenceDiagram
+  participant C as Client
+  participant G as Gateway
+  participant A as Upstream A
+  participant B as Upstream B
+  C->>G: streaming request
+  G->>A: try A
+  A--xG: fails before any chunk
+  Note over G: not committed yet: fallback is legal
+  G->>B: try B
+  B-->>C: chunks...
+  Note over C,G: first chunk reached the client = commit point
+  B--xG: fails mid-stream
+  G-->>C: PARTIAL_STREAM_FAILURE (no silent switch)
+```
+
 **Problem.** A multi-provider LLM gateway has to fall back when an upstream fails. With
 streaming, a naive fallback can splice two different generations into a response that never
 existed.
@@ -179,6 +250,21 @@ fallback **off by default**. Each fix has a regression test.
 
 **Repository:** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
 **Source:** [README: results and cost](https://github.com/Jasonatafricanow/MR-Mem#aml-2026-results-and-cost)
+
+```mermaid
+flowchart LR
+  subgraph W["Write path (once per window)"]
+    M["Raw messages"] --> K["Compiler: 2 calls per window,<br/>closes at natural breakpoints"]
+    K --> S[("Blocks + stretch summaries<br/>(gist only, pointers to source)")]
+  end
+  subgraph R["Search path (per question)"]
+    Q["Question"] --> H["BM25 + vectors<br/>(embeddings cached by hash)"]
+    H --> F["Follow the index"] --> O["Readout with source words"]
+  end
+  S --> F
+  M --> H
+```
+*No compiler model is called at search time; what was understood once is not understood again.*
 
 **Problem.** The AML 2026 Full track is 6,000+ instances, about 300M tokens. The development
 estimate for compiling it was ¥3,000–5,000.

@@ -22,6 +22,19 @@
 **仓库：** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
 **出处：** [技术报告 §3.1](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md)
 
+```mermaid
+flowchart LR
+  A["助手准备话术"] --> B["编译器标成<br/>“已发生、已确认”"]
+  B --> C["读出：助手的<br/>语义块占多数"]
+  C --> D["答题：把计划<br/>当成了事实"]:::bad
+  A2["助手的语义块"] --> B2["只留一行“Agent told the person”<br/>挂在人的步骤下面"]
+  P["人报告了结果"] --> S["这件事才算落定"]:::good
+  B2 -. "不足以落定" .-x S
+  classDef bad fill:#fde2e1,stroke:#c0392b,color:#7b241c
+  classDef good fill:#e3f4e8,stroke:#2e7d4f,color:#1b4d31
+```
+*上：错误是怎么发生的。下：修正后，谁有资格让一件事落定。*
+
 **问题。** 记忆系统在“应当拒答”的题上大量失分。问“6 月 14 日和 HR 的电话谈了什么”
 （原文里根本没谈），系统答出一串福利条目，那其实是助手为这通电话准备的话术。
 
@@ -44,6 +57,14 @@
 **仓库：** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
 **出处：** [README](https://github.com/Jasonatafricanow/MR-Mem/blob/main/README.zh-CN.md)、
 [技术报告 §5.2](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md)
+
+```mermaid
+xychart-beta
+  title "标准证据以原话出现在读出中的比例"
+  x-axis ["BEAM 100K 参赛版", "BEAM 100K 修正后", "PersonaMem-v2 参赛版", "PersonaMem-v2 修正后"]
+  y-axis "%" 0 --> 100
+  bar [51.8, 89.4, 65.9, 98.2]
+```
 
 **问题。** AML 2026 正式评测（综合 59.78，第 26 名）之后，显式召回分低于设计应有的水平。
 
@@ -71,6 +92,18 @@ README 里明确写了：这是证据召回，不是答题分数。
 [MR-Mem 开发日志](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/DEVLOG.md)、
 [LCE：流水线为什么改](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine#why-the-pipeline-changed)
 
+```mermaid
+flowchart LR
+  C["一个改动"] --> L["只重跑<br/>改动的那一层"]
+  L --> T["答两遍，<br/>同一时段"]
+  T --> M{"针对的题是否<br/>按机制变化？"}
+  M -->|是| K["保留"]:::good
+  M -->|否，只是总分动了| N["视为噪声"]
+  M -->|有好有坏| X["记为 NO-CONCLUSION"]:::warn
+  classDef good fill:#e3f4e8,stroke:#2e7d4f,color:#1b4d31
+  classDef warn fill:#fff4d6,stroke:#b7791f,color:#744210
+```
+
 **问题。** 由模型判分的成绩会自己漂。同一份读出一字不改，隔几小时重答，60 题从 59.5 变成 57.2；
 答两遍，60 题里 14 题前后不同。几次“改了反而掉分”其实都在这个范围内。
 
@@ -91,6 +124,17 @@ README 里明确写了：这是证据召回，不是答题分数。
 **仓库：** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
 **出处：** [开发日志：PR #18 与 #20](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/DEVLOG.md)
 
+```mermaid
+flowchart LR
+  R["PR #18：从零重写"] --> G["本地 CI 全绿"]
+  G --> A{"独立审计"}
+  A -->|"重造状态机<br/>拆散读权威"| D["放弃 PR #18"]:::bad
+  D --> P["PR #20：移植 Mind Runtime<br/>已有核心"]
+  P --> B["AML 分支"] --> M["main"]:::good
+  classDef bad fill:#fde2e1,stroke:#c0392b,color:#7b241c
+  classDef good fill:#e3f4e8,stroke:#2e7d4f,color:#1b4d31
+```
+
 **问题。** PR #18 从零实现了 canonical → Thread → LCE 投影和检索接口，本地 CI 全绿。
 
 **判断。** 独立审计发现它重造了状态机、扩大了 Thread 的支撑累积、拆散了原本统一的读权威。
@@ -108,6 +152,16 @@ README 里明确写了：这是证据召回，不是答题分数。
 **仓库：** [Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp) ·
 **出处：** [README](https://github.com/Jasonatafricanow/Statebar-mcp#why-the-extra-reconciliation-step-exists)、
 [架构笔记 §4](../ARCHITECTURE-JOURNEY.md#4-statebar-language-understanding-was-not-state-authority)
+
+```mermaid
+flowchart LR
+  T["聊到睡觉<br/>例如“昨晚没睡好”"] --> O["观察候选"]
+  O --> A["语义准入<br/>核对原始消息和来源类型"]
+  A --> R["确定性对账"] --> S["规范状态"]:::good
+  T -. "旧路径：正则命中" .-> X["状态 = sleeping"]:::bad
+  classDef bad fill:#fde2e1,stroke:#c0392b,color:#7b241c
+  classDef good fill:#e3f4e8,stroke:#2e7d4f,color:#1b4d31
+```
 
 **问题。** 当前状态服务在用户只是“聊到睡觉”时，把状态设成了 `sleeping`。
 
@@ -129,6 +183,23 @@ README 里明确写了：这是证据召回，不是答题分数。
 **出处：** [README](https://github.com/Jasonatafricanow/AutoRoute-Gateway#request-flow)、
 [架构笔记 §3](../ARCHITECTURE-JOURNEY.md#3-autoroute-gateway-failure-semantics-became-explicit)
 
+```mermaid
+sequenceDiagram
+  participant C as 客户端
+  participant G as 网关
+  participant A as 上游 A
+  participant B as 上游 B
+  C->>G: 流式请求
+  G->>A: 先试 A
+  A--xG: 还没输出就失败
+  Note over G: 尚未提交：可以切换
+  G->>B: 改试 B
+  B-->>C: 输出片段……
+  Note over C,G: 客户端收到第一个片段 = 提交点
+  B--xG: 中途失败
+  G-->>C: PARTIAL_STREAM_FAILURE（不悄悄换上游）
+```
+
 **问题。** 多供应商 LLM 网关在上游失败时要切换。流式输出下，简单切换可能把两段不同的生成拼成一个从未存在过的回答。
 
 **判断。**
@@ -145,6 +216,21 @@ README 里明确写了：这是证据召回，不是答题分数。
 
 **仓库：** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
 **出处：** [README：结果和成本](https://github.com/Jasonatafricanow/MR-Mem#aml-2026-results-and-cost)
+
+```mermaid
+flowchart LR
+  subgraph W["写入路径（每个窗口一次）"]
+    M["原始消息"] --> K["编译器：每窗两次调用，<br/>在自然断点收口"]
+    K --> S[("语义块 + 段摘要<br/>（只存要点和原文指针）")]
+  end
+  subgraph R["检索路径（每道题）"]
+    Q["问题"] --> H["BM25 + 向量<br/>（向量按哈希缓存）"]
+    H --> F["沿索引取原文"] --> O["带原话的读出"]
+  end
+  S --> F
+  M --> H
+```
+*检索时不调用编译模型；理解过一次就不再重新理解。*
 
 **问题。** AML 2026 Full 赛道有 6,000 多个实例、约 3 亿 token；开发期估算编译成本 ¥3,000–5,000。
 
