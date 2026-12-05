@@ -2,7 +2,7 @@
 
 [中文版](CASE-STUDIES.zh-CN.md) · [Back to profile](../README.md)
 
-Seven short cases taken from the repositories' own technical reports, development logs and
+Nine short cases taken from the repositories' own technical reports, development logs and
 ADRs. Each follows the same shape: **the problem → the judgment I made → the evidence →
 what went wrong → how it was corrected**. Every number links to where it was recorded.
 
@@ -15,6 +15,8 @@ what went wrong → how it was corrected**. Every number links to where it was r
 | 5 | [Recognising a sentence is not authorising a state change](#5-recognising-a-sentence-is-not-authorising-a-state-change) | Architecture, error correction |
 | 6 | [Where fallback stops being legal in a stream](#6-where-fallback-stops-being-legal-in-a-stream) | Architecture |
 | 7 | [¥135 for a 300M-token benchmark](#7-135-for-a-300m-token-benchmark) | AI understanding, architecture |
+| 8 | [A rule that held only because of SQLite's lock](#8-a-rule-that-held-only-because-of-sqlites-lock) | Architecture, error correction |
+| 9 | [An offline sale is a fact, not a request](#9-an-offline-sale-is-a-fact-not-a-request) | Architecture, error correction |
 
 ---
 
@@ -281,6 +283,94 @@ estimate for compiling it was ¥3,000–5,000.
 cloud instance, 31 h 39 min. Overall 59.78, rank 26; memory-governance D1 and D2 both tied
 4th. The configuration is public on
 [`feat/aml-20261013`](https://github.com/Jasonatafricanow/MR-Mem/tree/feat/aml-20261013).
+
+---
+
+## 8. A rule that held only because of SQLite's lock
+
+**Repository:** [Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench) ·
+**Source:** [ADR-0004](https://github.com/Jasonatafricanow/Agent-WorkBench/blob/main/docs/ADR-0004-DB-ENFORCED-CONCURRENCY-INVARIANTS.md), [PostgreSQL reproduction script](https://github.com/Jasonatafricanow/Agent-WorkBench/blob/main/scripts/pg_write_skew_repro.py), [PR #12](https://github.com/Jasonatafricanow/Agent-WorkBench/pull/12)
+
+```mermaid
+flowchart LR
+  A["Claimer A: any live Run?"] -->|"no"| LA["lease event 1"]
+  B["Claimer B: any live Run?"] -->|"no (A not committed)"| LB["lease event 2"]
+  LA --> X["2 background Runs"]:::bad
+  LB --> X
+  X --> F["Fix: partial unique index<br/>one lease per workspace"]
+  F --> O["Second lease refused<br/>by the database"]:::good
+  classDef bad fill:#fde2e1,stroke:#c0392b,color:#7b241c
+  classDef good fill:#e3f4e8,stroke:#2e7d4f,color:#1b4d31
+```
+
+**Problem.** "One background Run per workspace", command idempotency and outbox claims were all
+written as *check, then write*. A reviewer asked what happens on PostgreSQL. The rules were
+correct only because SQLite's `BEGIN IMMEDIATE` queues every writer.
+
+**Judgment.** A rule that the application states but the database's lock enforces is a hidden
+dependency. Reasoning about it was not enough, so I had it reproduced on a real PostgreSQL 16
+under READ COMMITTED, with two claimers released together:
+
+| Case | Old pattern | New pattern |
+|---|---|---|
+| Two dispatchers claim at once | 2 Runs | 1 |
+| Same idempotency key in parallel | caller gets a unique-violation error | stored result |
+| Two workers claim one message | sent twice | once |
+
+**Correction.** The database now holds the rule: a partial unique index (one background lease per
+workspace), the claim inside a savepoint so a conflict does not discard earlier updates, the
+receipt claimed first with `ON CONFLICT DO NOTHING`, and every outbox update guarded on
+`status='pending'`. Legacy double leases are resolved on migration (oldest kept, the rest marked
+for a human check, nothing re-sent). Five of the new tests fail on the old code. Two rounds of
+independent review found real gaps (a swallowed error, the PostgreSQL transaction-abort trap);
+the ADR lists what still relies on SQLite.
+
+**Why it matters.** Moving to another database should not silently break a rule. Putting it
+where the data lives makes it a fact, not a convention.
+
+---
+
+## 9. An offline sale is a fact, not a request
+
+**Repositories:** [TradingWEB](https://github.com/Jasonatafricanow/TradingWEB) +
+[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS) ·
+**Source:** [server PR #17 and ADR-0001](https://github.com/Jasonatafricanow/TradingWEB/pull/17), [till PR #9](https://github.com/Jasonatafricanow/TradingWEB-POS/pull/9)
+
+```mermaid
+flowchart LR
+  S["Offline sale<br/>(goods handed over)"] --> Q["Till queue"]
+  Q --> RReplay: stock short?
+  R -->|"before"| X["Order + payment rolled back,<br/>till parks it: sale lost"]:::bad
+  R -->|"after"| B["Booked; store stock goes negative"]:::good
+  B --> T["inventory_shortfall task<br/>for a person"]
+  classDef bad fill:#fde2e1,stroke:#c0392b,color:#7b241c
+  classDef good fill:#e3f4e8,stroke:#2e7d4f,color:#1b4d31
+```
+
+**Problem.** A till sells offline and replays the sale later. If stock had run out meanwhile, the
+server rolled back the order and payment, and the till parked the sale with only a manual delete.
+The money was taken and the goods were gone, but the sale was not in the books.
+
+**Judgment.** The replay was treated as a new request. It is a record of something that already
+happened: refusing it does not bring the goods back, it only makes the books wrong. So the
+answer is compensation, not rollback, with the accepted risk written down (offline mode could be
+used to skip a stock check).
+
+**Correction.**
+- Replays carry `origin: offline_replay` and the sale time. Stock may go negative on the store's
+  own row, never the shared warehouse row, and a shortfall task is opened per item.
+- These two fields are excluded from the idempotency hash, so a counter attempt that timed out and
+  its later replay are the same sale.
+- A device clock running ahead is clamped and flagged, not refused.
+- The till never drops a refused sale: it is retried, waits for the right cashier, or is kept as
+  `needs_reconcile`.
+
+**What review caught.** Two rounds of independent AI review found more than ten issues, such as a
+new till dead-ending against an old server and two lines of one item overwriting each other's
+task. My own review found one they all missed: I had written that either side could ship first.
+The server must ship first. On upgrade the till replays its backlog of parked oversold sales at
+once; against an old server they are refused again and land in a state that batch sync skips,
+so each one would need a manual retry.
 
 ---
 

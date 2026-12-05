@@ -2,7 +2,7 @@
 
 [English](CASE-STUDIES.md) · [返回主页](../README.zh-CN.md)
 
-七个短案例，素材全部来自各仓库自己的技术报告、开发日志和 ADR。每个案例同一个结构：
+九个短案例，素材全部来自各仓库自己的技术报告、开发日志和 ADR。每个案例同一个结构：
 **问题 → 我的判断 → 证据 → 哪里错了 → 怎么改的**。每个数字都链接到它最初的记录。
 
 | # | 案例 | 主要体现 |
@@ -14,6 +14,8 @@
 | 5 | [认出一句话，不等于授权一次状态变更](#5-认出一句话不等于授权一次状态变更) | 架构、纠错 |
 | 6 | [流式输出里，fallback 在哪一刻失去合法性](#6-流式输出里fallback-在哪一刻失去合法性) | 架构 |
 | 7 | [¥135 跑完 3 亿 token 的评测](#7-135-跑完-3-亿-token-的评测) | AI 理解、架构 |
+| 8 | [只因 SQLite 的锁才成立的规则](#8-只因-sqlite-的锁才成立的规则) | 架构、纠错 |
+| 9 | [离线销售是事实，不是请求](#9-离线销售是事实不是请求) | 架构、纠错 |
 
 ---
 
@@ -243,6 +245,70 @@ flowchart LR
 **结果。** 总花费约 **¥135**（编译约 ¥130、向量约 ¥5），在一台 7.8 GB 内存的免费云实例上跑了 31 小时 39 分。
 综合 59.78，第 26 名；记忆治理 D1、D2 均并列第 4。配置公开在
 [`feat/aml-20261013`](https://github.com/Jasonatafricanow/MR-Mem/tree/feat/aml-20261013)。
+
+---
+
+## 8. 只因 SQLite 的锁才成立的规则
+
+**仓库：** [Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench) ·
+**出处：** [ADR-0004](https://github.com/Jasonatafricanow/Agent-WorkBench/blob/main/docs/ADR-0004-DB-ENFORCED-CONCURRENCY-INVARIANTS.md)、[PostgreSQL 复现脚本](https://github.com/Jasonatafricanow/Agent-WorkBench/blob/main/scripts/pg_write_skew_repro.py)、[PR #12](https://github.com/Jasonatafricanow/Agent-WorkBench/pull/12)
+
+```mermaid
+flowchart LR
+  A["领取者 A：有在跑的任务吗？"] -->|"没有"| LA["领取事件 1"]
+  B["领取者 B：有在跑的任务吗？"] -->|"没有（A 尚未提交）"| LB["领取事件 2"]
+  LA --> X["两个后台任务同时在跑"]:::bad
+  LB --> X
+  X --> F["修复：部分唯一索引<br/>每个工作区最多一条"]
+  F --> O["第二次领取被<br/>数据库拒绝"]:::good
+  classDef bad fill:#fde2e1,stroke:#c0392b,color:#7b241c
+  classDef good fill:#e3f4e8,stroke:#2e7d4f,color:#1b4d31
+```
+
+**问题。** 「每个工作区只跑一个后台任务」、命令幂等、发件箱领取，写法都是「先查、再写」。评审问换成 PostgreSQL 会怎样。这些规则之所以成立，只是因为 SQLite 的 `BEGIN IMMEDIATE` 让所有写入排队。
+
+**判断。** 规则写在应用里、靠数据库的锁来保证，这是隐式依赖。光靠推理不够，所以在真实的 PostgreSQL 16（READ COMMITTED）上让两个领取者同时出发，做了复现：
+
+| 场景 | 旧写法 | 新写法 |
+|---|---|---|
+| 两个调度器同时领取 | 2 个任务 | 1 个 |
+| 同一幂等键并发提交 | 调用方收到唯一约束错误 | 拿到已存结果 |
+| 两个 worker 领同一条消息 | 发两次 | 一次 |
+
+**纠正。** 让数据库自己守规则：部分唯一索引（每个工作区最多一条后台租约）；领取放进 SAVEPOINT，冲突时不丢掉前面的更新；回执先用 `ON CONFLICT DO NOTHING` 占位；发件箱的每次更新都带 `status='pending'` 条件。历史上已有的重复租约在迁移时处理（保留最早一条，其余交人工核对，不自动重发）。新测试里有 5 个在旧代码上失败。两轮独立评审找出了真问题（错误被吞掉、PostgreSQL 事务中止陷阱）；ADR 里列出了仍依赖 SQLite 的地方。
+
+**为什么重要。** 换数据库不应该悄悄打破规则。把规则放在数据所在的地方，它才是事实，而不是约定。
+
+---
+
+## 9. 离线销售是事实，不是请求
+
+**仓库：** [TradingWEB](https://github.com/Jasonatafricanow/TradingWEB) +
+[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS) ·
+**出处：** [服务端 PR #17 与 ADR-0001](https://github.com/Jasonatafricanow/TradingWEB/pull/17)、[收银端 PR #9](https://github.com/Jasonatafricanow/TradingWEB-POS/pull/9)
+
+```mermaid
+flowchart LR
+  S["离线销售<br/>（货已交出）"] --> Q["收银端队列"]
+  Q --> R补传时库存不足？
+  R -->|"修复前"| X["订单和付款回滚，<br/>收银端搁置：这笔销售丢了"]:::bad
+  R -->|"修复后"| B["照常入账，门店库存可为负"]:::good
+  B --> T["inventory_shortfall<br/>待办交给人处理"]
+  classDef bad fill:#fde2e1,stroke:#c0392b,color:#7b241c
+  classDef good fill:#e3f4e8,stroke:#2e7d4f,color:#1b4d31
+```
+
+**问题。** 收银端离线卖出，之后再补传。如果这期间库存已经不够，服务端会把订单和付款一起回滚，收银端把这笔单搁置，只能手动删除。钱收了、货给了，账上却没有这笔。
+
+**判断。** 补传被当成了新请求。它其实是一件已经发生的事：拒收不会让货回来，只会让账不对。所以用补偿代替回滚，并把接受的风险写下来（有人可能借离线模式绕过库存检查）。
+
+**纠正。**
+- 补传带 `origin: offline_replay` 和收银时刻。库存只在门店自己的行上扣成负数，不碰线上共用的仓库行，并按商品开一条差额待办。
+- 这两个字段不参与幂等哈希，所以超时的现场请求和之后的补传算同一笔。
+- 设备时钟偏快时截断并打标记，而不是拒单。
+- 收银端不会丢掉任何被拒的单：要么重试，要么等对应的收银员，要么保留为 `needs_reconcile`。
+
+**评审抓到了什么。** 两轮独立 AI 评审找出了十多处问题，比如新收银端连旧服务端会卡死、同一商品两行会互相覆盖待办。我自己评审时发现了它们都漏掉的一条：我原来写「两边哪个先发都行」，其实必须先发服务端。收银端升级时会立刻重放积压的超卖单；如果服务端还是旧版，这批单会再次被拒，落入批量同步会跳过的状态，只能逐单手动重试。
 
 ---
 
