@@ -10,6 +10,18 @@ My work centers on a single question across both tracks: **how stateful systems 
 >
 > **If you read one document, read the [Engineering Case Studies](docs/CASE-STUDIES.md)**: seven short cases of a problem, the judgment made, the evidence, and what was corrected.
 
+What MR-Mem does, in one example (simplified; the messages are made up):
+
+```text
+raw   03-02 "Test coverage is at 65%."     03-20 "Up to 78% after the refactor."
+SB    "user tracks test coverage" → points back to both messages; numbers stay in the raw text
+ask   "What is my coverage now?" → both messages come back with their times → "78%"   (D1: new value overrides old)
+ask   "Have I set up CI?" → user said "set up CI last week", later "never set up CI"
+      → readout opens with "the person's own messages disagree" + both quotes          (D2: contradiction surfaced, not decided)
+```
+
+Terms used in these repos: **SB** = semantic block, one matter being talked about · **Line** = how that matter moved on over time · **stretch** = a finished piece of a Line, summarized once · **Path A** = MR-Mem hands finished threads to LCE as Lines · **Path B** = LCE grows Lines itself from the semantic blocks.
+
 ---
 
 ## What This Portfolio Shows
@@ -85,7 +97,7 @@ External events ──▶ Agent-WorkBench SQL (tasks, events, timers, delegation
         state & wake intent)   memory, Lines & LCE)
 ```
 
-This diagram defines **ownership boundaries**, not a claim that every repository runs as one monolithic production deployment. Cross-repository integrations (`MR-Mem` [PR #22](https://github.com/Jasonatafricanow/MR-Mem/pull/22), `Mind-Runtime` [PR #67](https://github.com/Jasonatafricanow/Mind-Runtime/pull/67)) and selected `Agent-WorkBench` surface extensions remain under active development. Several repositories also began prior to their public Git history and were released as cleaned baselines.
+This diagram defines **ownership boundaries**, not a claim that every repository runs as one monolithic production deployment. The first cross-repository contracts are merged (`MR-Mem` [PR #22](https://github.com/Jasonatafricanow/MR-Mem/pull/22) scoped host adapter, `Mind-Runtime` [PR #67](https://github.com/Jasonatafricanow/Mind-Runtime/pull/67) event/run boundary), but live end-to-end wiring between WorkBench, MR-Mem and Mind-Runtime is still in progress. Several repositories also began prior to their public Git history and were released as cleaned baselines.
 
 ---
 
@@ -129,11 +141,11 @@ Each repository maintains its own verification surface and explicit limitations.
 
 | Repository | Track | Stage | Public Evidence & Boundaries |
 | --- | --- | --- | --- |
-| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | Track 1 | Working implementation / research | AML 2026 Round 2 official score **59.78** (**#26** overall, **tied #4** D1/D2 governance); local BEAM/PersonaMem-v2 readout evaluations; `privacy` CI passing; WorkBench adapter [PR #22](https://github.com/Jasonatafricanow/MR-Mem/pull/22) remains Draft with Path-A offline smoke failure |
-| **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** | Track 1 | Research harness / pre-production | Persistent SQLite state, runtime bindings, restart/certification suites, read-only Observation Window; `historical-tools` & `semantic-delta-host` passing while `main` `quality` check currently fails; live causal experience-to-behavior validation and [PR #67](https://github.com/Jasonatafricanow/Mind-Runtime/pull/67) remain open |
+| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | Track 1 | Working implementation / research | AML 2026 Round 2 official score **59.78** (**#26** overall, **tied #4** D1/D2 governance); local BEAM/PersonaMem-v2 readout evaluations; `quality`, `privacy` and Path-A CI green; WorkBench scoped host adapter merged ([PR #22](https://github.com/Jasonatafricanow/MR-Mem/pull/22)); real host admission and cross-agent recall still open |
+| **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** | Track 1 | Research harness / pre-production | Persistent SQLite state, runtime bindings, restart/certification suites, read-only Observation Window; `quality` CI green on `main`; WorkBench event vs. Host Run boundary merged ([PR #67](https://github.com/Jasonatafricanow/Mind-Runtime/pull/67)); live causal experience-to-behavior validation remains open |
 | **[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine)** | Track 1 | Research engineering | `scripts/verify.py`, trajectory runtime Path B, no-future / negative controls, retained negative results, Public Verification CI; external empirical validation remains open |
 | **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | Track 1 | Active engineering / Beta | MCP + REST service with deterministic reconciliation and regression tests (`CI` green); bounded English rules in [Draft PR #6](https://github.com/Jasonatafricanow/Statebar-mcp/pull/6) |
-| **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | Track 1 | Modular backend / integration in progress | Modular `workdesk` SQLite backend, delegation engine, 5-view dashboard, and `pi-workbot` reference on `main` with **172 passing offline tests** (`quality` CI green); live Telegram bot token deployment and `MR-Mem` pointer consumer remain open |
+| **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | Track 1 | Modular backend / integration in progress | Modular `workdesk` SQLite backend, delegation engine, 5-view dashboard, and `pi-workbot` reference on `main` with **183 passing offline tests** (`quality` CI green); live Telegram bot token deployment and `MR-Mem` pointer consumer remain open |
 | **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)** | Track 1 | Infrastructure project | Capability filtering, credential-scoped health, pre/post-commit stream fallback, `pytest` suite (`CI` green) |
 | **[LocalModelService](https://github.com/Jasonatafricanow/LocalModelService)** | Track 1 | Infrastructure project | OpenAI-compatible + native chat/streaming endpoints, owner-partitioned sessions, auth/bind regressions (`CI` green); installer/WhatsApp modules remain prototype scope |
 | **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** | Track 1 | Tested local-first MCP + workbench | Compact 3-tool MCP server, 4-view `facetide-web` workbench, synthetic-contract tests for optional read-only `MR-Mem` adapter (`Python CI` green); live production validation open |
