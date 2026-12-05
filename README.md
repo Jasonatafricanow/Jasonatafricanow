@@ -10,14 +10,18 @@ My work centers on a single question across both tracks: **how stateful systems 
 >
 > **If you read one document, read the [Engineering Case Studies](docs/CASE-STUDIES.md)**: seven short cases of a problem, the judgment made, the evidence, and what was corrected.
 
-What MR-Mem does, in one example (simplified; the messages are made up):
+What MR-Mem does, in one example (messages made up; field names are the real ones):
 
 ```text
-raw   03-02 "Test coverage is at 65%."     03-20 "Up to 78% after the refactor."
-SB    "user tracks test coverage" → points back to both messages; numbers stay in the raw text
-ask   "What is my coverage now?" → both messages come back with their times → "78%"   (D1: new value overrides old)
-ask   "Have I set up CI?" → user said "set up CI last week", later "never set up CI"
-      → readout opens with "the person's own messages disagree" + both quotes          (D2: contradiction surfaced, not decided)
+raw      r12 [2026-03-02 10:05 Person] Test coverage is at 65% now.
+         r87 [2026-03-20 16:40 Person] Up to 78% after the refactor.
+compile  SB = CompiledBlock(content="Person tracks the project's test coverage",
+                            source_record_ids=("r12", "r87"))    # numbers stay in the raw text
+ask      "What is my test coverage now?" → raw hits r12, r87 → their SB → both lines, with times
+D1       answer "78%": the newer statement wins; r12 is still stored, nothing was overwritten
+ask      "Have I ever set up CI?" → r40 "I set up CI last week" · r95 "I've never set up CI"
+D2       readout opens with "[Note from the memory search: … the person's own messages disagree]"
+         + both quotes; memory shows the conflict and does not pick a winner
 ```
 
 Terms used in these repos: **SB** = semantic block, one matter being talked about · **Line** = how that matter moved on over time · **stretch** = a finished piece of a Line, summarized once · **Path A** = MR-Mem hands finished threads to LCE as Lines · **Path B** = LCE grows Lines itself from the semantic blocks.
