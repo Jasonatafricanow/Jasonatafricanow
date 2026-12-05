@@ -1,0 +1,164 @@
+# 工程案例集
+
+[English](CASE-STUDIES.md) · [返回主页](../README.zh-CN.md)
+
+七个短案例，素材全部来自各仓库自己的技术报告、开发日志和 ADR。每个案例同一个结构：
+**问题 → 我的判断 → 证据 → 哪里错了 → 怎么改的**。每个数字都链接到它最初的记录。
+
+| # | 案例 | 主要体现 |
+|---|---|---|
+| 1 | [助手的计划被当成了事实](#1-助手的计划被当成了事实) | AI 理解 |
+| 2 | [设计这么写，读出却那么做](#2-设计这么写读出却那么做) | 纠错 |
+| 3 | [在答题噪声里做测量](#3-在答题噪声里做测量) | AI 评测 |
+| 4 | [放弃一个 CI 全绿的重写](#4-放弃一个-ci-全绿的重写) | 架构判断 |
+| 5 | [认出一句话，不等于授权一次状态变更](#5-认出一句话不等于授权一次状态变更) | 架构、纠错 |
+| 6 | [流式输出里，fallback 在哪一刻失去合法性](#6-流式输出里fallback-在哪一刻失去合法性) | 架构 |
+| 7 | [¥135 跑完 3 亿 token 的评测](#7-135-跑完-3-亿-token-的评测) | AI 理解、架构 |
+
+---
+
+## 1. 助手的计划被当成了事实
+
+**仓库：** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
+**出处：** [技术报告 §3.1](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md)
+
+**问题。** 记忆系统在“应当拒答”的题上大量失分。问“6 月 14 日和 HR 的电话谈了什么”
+（原文里根本没谈），系统答出一串福利条目，那其实是助手为这通电话准备的话术。
+
+**判断。** 这不是检索问题，而是语义权威问题：编译规则把助手陈述的事实和解释标成“已发生、已确认”，
+读出时助手的语义块占多数，答题模型把计划当成了经过。
+
+**修正。**
+- 助手的语义块只写“它给了什么、为人的哪件事给的”，具体内容留在原文，靠索引取。
+- 读出时助手的语义块只取一行，挂在它回应的那个人的步骤下面，标 “Agent told the person”。
+- 只有人报告了结果才算落定；助手这么说不算。
+
+**效果。** 那道题在所有配置下都答对；拒答从 25 回到 50–75，事件顺序题从个位数升到 20–37。
+
+**意义。** 在 Agent 系统里，模型自己的输出是最顺手、也最不可信的证据。修法是改变“谁有资格当权威”，而不是多加一层过滤。
+
+---
+
+## 2. 设计这么写，读出却那么做
+
+**仓库：** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
+**出处：** [README](https://github.com/Jasonatafricanow/MR-Mem/blob/main/README.zh-CN.md)、
+[技术报告 §5.2](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md)
+
+**问题。** AML 2026 正式评测（综合 59.78，第 26 名）之后，显式召回分低于设计应有的水平。
+
+**判断。** 不去调提示词，而是逐条对照冻结的设计和实际上线的实现。报告列出了六处实现偏离设计的地方。
+最大的一处：语义块本应带着它指向的原文一起给出，但经 Line 或段摘要找到的语义块一条原文都不带。
+
+**证据。** 九成标准证据到了读出层，但只有四成是原话，其余只以概括出现。
+
+**修正。** 语义块现在带着它指向的原话返回；编译和成本不变。
+
+| 本地公开数据 | 参赛版本 | 修正后 |
+|---|---|---|
+| BEAM 100K 留出集：标准证据以原话出现在读出中的比例 | 51.8% | **89.4%** |
+| PersonaMem-v2 32K：同上 | 65.9% | **98.2%** |
+
+README 里明确写了：这是证据召回，不是答题分数。
+
+---
+
+## 3. 在答题噪声里做测量
+
+**仓库：** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)、
+[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine) ·
+**出处：** [MR-Mem 技术报告 §3.7](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md)、
+[MR-Mem 开发日志](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/DEVLOG.md)、
+[LCE：流水线为什么改](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine#why-the-pipeline-changed)
+
+**问题。** 由模型判分的成绩会自己漂。同一份读出一字不改，隔几小时重答，60 题从 59.5 变成 57.2；
+答两遍，60 题里 14 题前后不同。几次“改了反而掉分”其实都在这个范围内。
+
+**判断和随之定下的规则。**
+- 每组比较答两遍取平均，并且放在同一时段跑。
+- 一个改动算有效，要看它针对的题是否按它的机制变了，而不只看总分。
+- 改哪一层只重跑哪一层，不让前面层的随机性混进比较。
+- 40 题的开发集得出的结论换题就不成立，于是加了留出集，并在报告里注明它何时不再独立。
+- LCE 里，让同一个模型既发现趋势又评判趋势是循环论证，于是加了时间截断、回放和负对照，后来的证据不能支持更早的结论。
+
+**如实保留结果。** 一次 Point 对照实验（MR-Mem PR #16，116 次请求，标准答案在推理前锁定）
+被记为 **NO-CONCLUSION**：确认的错误少了，不确定的多了。“错误少不等于修好了。”
+
+---
+
+## 4. 放弃一个 CI 全绿的重写
+
+**仓库：** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
+**出处：** [开发日志：PR #18 与 #20](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/DEVLOG.md)
+
+**问题。** PR #18 从零实现了 canonical → Thread → LCE 投影和检索接口，本地 CI 全绿。
+
+**判断。** 独立审计发现它重造了状态机、扩大了 Thread 的支撑累积、拆散了原本统一的读权威。
+测试全绿不代表设计正确。随后又发现 Mind Runtime 在 9 月已经实现了成熟的 Thread → Path A 组合。
+
+**修正。** 放弃 PR #18，改为移植已有核心（PR #20）。开发日志逐个记下每个没合入的 PR 和放弃原因，
+每个删除的分支都保留在 `archive/` 标签上。
+
+**意义。** 知道什么时候不合并自己写好的代码，本身就是架构能力。两套并行状态机的代价会在几个月后出现，而不是在 CI 里。
+
+---
+
+## 5. 认出一句话，不等于授权一次状态变更
+
+**仓库：** [Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp) ·
+**出处：** [README](https://github.com/Jasonatafricanow/Statebar-mcp#why-the-extra-reconciliation-step-exists)、
+[架构笔记 §4](../ARCHITECTURE-JOURNEY.md#4-statebar-language-understanding-was-not-state-authority)
+
+**问题。** 当前状态服务在用户只是“聊到睡觉”时，把状态设成了 `sleeping`。
+
+**判断。** 再加一条正则例外只能修症状，修不了权威模型。文本只应产生观察候选；只有准入和确定性对账才能改动规范状态。
+
+```text
+文本 → 观察候选 → 语义准入 → 确定性对账 → 规范状态
+```
+
+**修正。** 睡眠和醒来的候选在更新状态前，要对照原始消息和来源类型核验；这个回归有测试覆盖。
+
+**意义。** “识别不等于授权”这条规则，后来成了 Mind Runtime 和 MR-Mem 的核心不变量。
+
+---
+
+## 6. 流式输出里，fallback 在哪一刻失去合法性
+
+**仓库：** [AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway) ·
+**出处：** [README](https://github.com/Jasonatafricanow/AutoRoute-Gateway#request-flow)、
+[架构笔记 §3](../ARCHITECTURE-JOURNEY.md#3-autoroute-gateway-failure-semantics-became-explicit)
+
+**问题。** 多供应商 LLM 网关在上游失败时要切换。流式输出下，简单切换可能把两段不同的生成拼成一个从未存在过的回答。
+
+**判断。**
+- 拆开常被混为一谈的概念：`provider ≠ credential ≠ model ≠ health`，一个密钥限流不代表另一个也不行。
+- 先按能力过滤，再给候选打分。
+- 定义提交点：客户端看到第一个片段之前可以切换；之后报 `PARTIAL_STREAM_FAILURE`，不悄悄换上游。
+
+**审计后的修正。** 后来的审查发现首个公开版本有真实缺陷。修复内容：统一可空的 SQLite 作用域键，
+防止只有角色的流事件提前关闭 fallback 窗口，隔离可选的 Codex CLI 执行器，并把这条 CLI fallback **默认关闭**。每项都有回归测试。
+
+---
+
+## 7. ¥135 跑完 3 亿 token 的评测
+
+**仓库：** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
+**出处：** [README：结果和成本](https://github.com/Jasonatafricanow/MR-Mem#aml-2026-results-and-cost)
+
+**问题。** AML 2026 Full 赛道有 6,000 多个实例、约 3 亿 token；开发期估算编译成本 ¥3,000–5,000。
+
+**判断。** 成本应来自结构，而不是少做事：
+- 理解过一次就不再重新理解：理解在编译时存下，检索时交出这些产物，而不是每道题让模型重读原文。
+- 语义块只装要点；数字、代码、步骤留在原文，靠索引取。BEAM 留出集上 66 万输入 token 只产出 4 万输出 token。
+- 窗口在自然断点收口，每窗两次编译调用。
+- 检索不调用编译模型，向量按文本哈希缓存。
+
+**结果。** 总花费约 **¥135**（编译约 ¥130、向量约 ¥5），在一台 7.8 GB 内存的免费云实例上跑了 31 小时 39 分。
+综合 59.78，第 26 名；记忆治理 D1、D2 均并列第 4。配置公开在
+[`feat/aml-20261013`](https://github.com/Jasonatafricanow/MR-Mem/tree/feat/aml-20261013)。
+
+---
+
+*关于署名。* 这些仓库里的很多代码是借助 AI 编程助手写的，提交记录里也如实标注。
+上面这些判断（什么算权威、测什么、放弃什么）是我做的，每个案例链接的日志都记录了当时的决定。

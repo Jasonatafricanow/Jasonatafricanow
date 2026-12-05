@@ -1,10 +1,58 @@
 # Jiasen Wang
 
+[中文](README.zh-CN.md)
+
 **AI-native system architecture, agent infrastructure & foundational research** alongside **end-to-end operational software delivery**.
 
 My work centers on a single question across both tracks: **how stateful systems preserve authority, provenance, and recovery across failures, retries, and time**. Rather than treating larger prompts or looser abstractions as substitutes for contracts, these repositories separate probabilistic generation from deterministic state transitions.
 
-> **Benchmark Highlight — [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem):** Achieved **59.78** overall (**#26** on the official AML 2026 Round 2 Full track leaderboard, published 2026-11-19; 2.50 points behind 5th place at 62.28) and **tied #4** in memory governance (**D1** override `77.6`, **D2** contradiction `76.4`) at ~¥135 total compiler + embedding cost across ~300M tokens.
+> **If you read one repository, read [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem).** Official AML 2026 Round 2 Full track: **59.78** overall (**#26**), **tied #4** on memory governance (D1 override `77.6`, D2 contradiction `76.4`), for about **¥135** across ~300M tokens.
+>
+> **If you read one document, read the [Engineering Case Studies](docs/CASE-STUDIES.md)**: seven short cases of a problem, the judgment made, the evidence, and what was corrected.
+
+---
+
+## What This Portfolio Shows
+
+| Ability | Where to look | One piece of evidence |
+| --- | --- | --- |
+| **Architecture design** | [MR-Mem ADR-0001](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/ADR-0001-SIDECAR-MEMORY-BOUNDARY.md) · [AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway#request-flow) · [Agent-WorkBench ADRs](https://github.com/Jasonatafricanow/Agent-WorkBench/tree/main/docs) | One rule across every repo: the source is the authority, model output is a projection. Streaming fallback is legal only before the first client-visible chunk ([case 6](docs/CASE-STUDIES.md#6-where-fallback-stops-being-legal-in-a-stream)). |
+| **Understanding AI systems** | [MR-Mem results and cost](https://github.com/Jasonatafricanow/MR-Mem#aml-2026-results-and-cost) · [technical report](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md) | Compile once, never re-read: ¥135 against a ¥3,000–5,000 estimate ([case 7](docs/CASE-STUDIES.md#7-135-for-a-300m-token-benchmark)). The assistant's own words are not facts ([case 1](docs/CASE-STUDIES.md#1-the-assistants-plan-became-a-fact)). |
+| **Finding and correcting errors** | [MR-Mem DEVLOG](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/DEVLOG.md) · [LCE: why the pipeline changed](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine#why-the-pipeline-changed) | A post-mortem found the readout dropped source words: evidence recall 51.8% → 89.4% ([case 2](docs/CASE-STUDIES.md#2-the-design-said-one-thing-the-readout-did-another)). A rewrite with green CI was abandoned after audit ([case 4](docs/CASE-STUDIES.md#4-dropping-a-rewrite-that-passed-ci)). |
+| **Measuring honestly** | [MR-Mem report §3.7](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md) · [LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine) | Answer noise measured (same readout: 59.5 vs 57.2), every comparison answered twice; an inconclusive experiment kept as NO-CONCLUSION ([case 3](docs/CASE-STUDIES.md#3-measuring-through-answer-noise)). |
+
+## How the Repositories Fit Together
+
+```mermaid
+flowchart LR
+  subgraph T1["Track 1 · AI-native systems"]
+    direction TB
+    WB["Agent-WorkBench<br/>tasks, events, delegation"]
+    MRM["<b>MR-Mem</b> (start here)<br/>source-backed semantic memory"]
+    LCE["LCE<br/>longitudinal cognition research"]
+    MR["Mind-Runtime<br/>agent state harness"]
+    SB["Statebar-mcp<br/>short-lived current state"]
+    GW["AutoRoute-Gateway<br/>LLM routing and fallback"]
+    LMS["LocalModelService<br/>local inference"]
+    APPS["facetide-mcp · Atlas ·<br/>Nutrition-Tracker-MCP · MR-Habitat<br/>local-first applications"]
+    WB -->|bounded context| MRM
+    MR -->|memory subsystem extracted into| MRM
+    MRM -->|Lines feed| LCE
+    MR -.->|current state| SB
+    GW -.->|local upstream| LMS
+    APPS -.->|facetide: optional read-only adapter| MRM
+  end
+  subgraph T2["Track 2 · Commerce delivery"]
+    direction TB
+    TW["<b>TradingWEB</b><br/>storefront and operations backend"]
+    POS["TradingWEB-POS<br/>offline-first POS"]
+    SDB["ShopifyDataBridge<br/>migration sender"]
+    POS --> TW
+    SDB --> TW
+  end
+```
+
+Solid arrows are implemented links; dotted arrows are optional or in-progress integrations. The diagram shows ownership boundaries, not one monolithic deployment.
 
 ---
 
