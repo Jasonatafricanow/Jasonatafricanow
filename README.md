@@ -1,6 +1,6 @@
 # Jiasen Wang
 
-[中文](README.zh-CN.md)
+[中文](README.zh-CN.md) · Contact: [JSCSR.Moz@gmail.com](mailto:JSCSR.Moz@gmail.com)
 
 **AI-native system architecture, agent infrastructure & foundational research** alongside **end-to-end operational software delivery**.
 

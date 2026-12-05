@@ -1,6 +1,6 @@
 # Jiasen Wang
 
-[English](README.md)
+[English](README.md) · 联系方式：[JSCSR.Moz@gmail.com](mailto:JSCSR.Moz@gmail.com)
 
 **AI-native 系统架构、Agent 基础设施与基础研究**，同时做**端到端的业务软件交付**。
 
