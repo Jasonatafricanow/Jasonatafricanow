@@ -69,6 +69,20 @@ flowchart TB
 
 ---
 
+## 2026 交付时间线
+
+从 5 月起每个月都有交付。默认分支提交看起来少，是因为本地的长历史在发布前被 squash，或者放在 `archive/*` 分支上。
+
+| 月份 | 交付 |
+| --- | --- |
+| 5 月 | TradingWEB 一周内从 v0.3 做到 v0.5（权限、认证、多 SKU、调拨、批量导入导出）；ShopifyDataBridge、LocalModelService 开始 |
+| 6 月 | TradingWEB 设计系统、后台重构、支付校验、Shopify 导入接收端 |
+| 7 月 | TradingWEB-POS 分 14 个任务完成（07-11 → 07-25）：离线同步状态机、原子退换货、PIN、审批、班次现金审计 |
+| 8 月 | POS 性能优化（首帧 333 → 274.5 ms，APK 小 59.3%）；Statebar `v0.1.0-rc1`；AutoRoute-Gateway 通过 Gate D 验收；Mind-Runtime 公开；08-30 收口 11 个仓库 |
+| 9 月 | LCE `v1.0.0`（09-09，139 个测试）；MR-Mem 从 Mind-Runtime 拆出 |
+| 10 月 | AML 2026 参赛版本冻结；Nutrition-Tracker-MCP、Atlas 开始 |
+| 11 月 | AML 榜单 59.78（第 26 名，D1/D2 并列第 4）；Agent-WorkBench 搭建并部署 |
+
 ## 第一条线：AI-native 系统
 
 **记忆、认知与状态权威**

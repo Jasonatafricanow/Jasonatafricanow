@@ -68,6 +68,20 @@ Solid arrows are implemented links; dotted arrows are optional or in-progress in
 
 ---
 
+## Delivery Timeline (2026)
+
+Shipped every month since May. Default branches look short because long local histories were squashed or kept on `archive/*` branches before publishing.
+
+| Month | Delivered |
+| --- | --- |
+| May | TradingWEB from v0.3 to v0.5 in one week (roles, auth, multi-SKU, transfers, bulk import/export); ShopifyDataBridge and LocalModelService started |
+| Jun | TradingWEB design system, back-office rebuild, payment verification, Shopify import receiver |
+| Jul | TradingWEB-POS built as 14 tasks (07-11 → 07-25): offline sync state machine, atomic returns, PIN, approvals, shift cash audit |
+| Aug | POS performance pass (first frame 333 → 274.5 ms, APK −59.3%); Statebar `v0.1.0-rc1`; AutoRoute-Gateway passes Gate D; Mind-Runtime published; 11 repositories closed out on 08-30 |
+| Sep | LCE `v1.0.0` (09-09, 139 tests); MR-Mem split out of Mind-Runtime |
+| Oct | AML 2026 submission frozen; Nutrition-Tracker-MCP and Atlas started |
+| Nov | AML leaderboard 59.78 (#26, D1/D2 tied #4); Agent-WorkBench built and deployed |
+
 ## Core Invariants
 
 Across commerce backends, offline clients, LLM gateways, and persistent agent memory, the same architectural boundaries recur:
@@ -143,17 +157,17 @@ Each repository maintains its own verification surface and explicit limitations.
 | --- | --- | --- | --- |
 | **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | Track 1 | Working implementation / research | AML 2026 Round 2 official score **59.78** (**#26** overall, **tied #4** D1/D2 governance); local BEAM/PersonaMem-v2 readout evaluations; `quality`, `privacy` and Path-A CI green; WorkBench scoped host adapter merged ([PR #22](https://github.com/Jasonatafricanow/MR-Mem/pull/22)); real host admission and cross-agent recall still open |
 | **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** | Track 1 | Research harness / pre-production | Persistent SQLite state, runtime bindings, restart/certification suites, read-only Observation Window; `quality` CI green on `main`; WorkBench event vs. Host Run boundary merged ([PR #67](https://github.com/Jasonatafricanow/Mind-Runtime/pull/67)); live causal experience-to-behavior validation remains open |
-| **[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine)** | Track 1 | Research engineering | `scripts/verify.py`, trajectory runtime Path B, no-future / negative controls, retained negative results, Public Verification CI; external empirical validation remains open |
-| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | Track 1 | Complete core, still extended | Core closed as `v0.1.0-rc1` on 2026-08-30 after six review rounds; MCP + REST service with deterministic reconciliation and regression tests (`CI` green); sleep and health hand-offs added in 2026-11; bounded English rules in [Draft PR #6](https://github.com/Jasonatafricanow/Statebar-mcp/pull/6) |
+| **[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine)** | Track 1 | Research engineering, v1 closed | Engineering closure tagged `v1.0.0` on 2026-09-09 with 139 tests ([release record](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine/blob/master/docs/releases/v1/LCE_V1_RELEASE_RECORD.md)); later LCE work continues inside MR-Mem (Path A); `scripts/verify.py`, trajectory runtime Path B, no-future / negative controls, retained negative results, Public Verification CI; external empirical validation remains open |
+| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | Track 1 | Complete, in daily use | Acceptance D1–D12 passed and tagged `v0.1.0-rc1` (2026-08-16); closed on 2026-08-30 with 116 tests after six review rounds; MCP + REST service with deterministic reconciliation and regression tests (`CI` green); sleep and health hand-offs added in 2026-11; bounded English rules in [Draft PR #6](https://github.com/Jasonatafricanow/Statebar-mcp/pull/6) |
 | **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | Track 1 | Modular backend / integration in progress | Modular `workdesk` SQLite backend, delegation engine, 5-view dashboard, and `pi-workbot` reference on `main` with **183 passing offline tests** (`quality` CI green); live Telegram bot token deployment and `MR-Mem` pointer consumer remain open |
-| **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)** | Track 1 | Infrastructure project | Capability filtering, credential-scoped health, pre/post-commit stream fallback, `pytest` suite (`CI` green) |
+| **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)** | Track 1 | Infrastructure project | Capability filtering, credential-scoped health, pre/post-commit stream fallback, `pytest` suite (`CI` green); [Gate D acceptance](https://github.com/Jasonatafricanow/AutoRoute-Gateway/blob/main/docs/ACCEPTANCE_GATE_D.md) 10/10 against a live five-upstream chain (2026-08-16) |
 | **[LocalModelService](https://github.com/Jasonatafricanow/LocalModelService)** | Track 1 | Infrastructure project | OpenAI-compatible + native chat/streaming endpoints, owner-partitioned sessions, auth/bind regressions (`CI` green); installer/WhatsApp modules remain prototype scope |
 | **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** | Track 1 | Tested local-first MCP + workbench | Compact 3-tool MCP server, 4-view `facetide-web` workbench, synthetic-contract tests for optional read-only `MR-Mem` adapter (`Python CI` green); live production validation open |
 | **[Atlas](https://github.com/Jasonatafricanow/Atlas)** | Track 1 | Data-free corpus framework | Offline M1/M2 SQLite graph storage, entity index, static lens UI, read-only `MR-Mem` reader, pre-commit leak scanner (`leak-scan` CI green) |
 | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** | Track 1 | Tested portfolio prototype | Compact 4-tool everyday MCP contract, SQLite dashboard, multi-timezone Node tests (`Node tests` green); live NAS/Agent usability validation open |
 | **[MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat)** | Track 1 | Product prototype | Bounded 3D prototype driven by mock activity events (`CI` green); live `Mind-Runtime` wiring intentionally unbuilt |
 | **[TradingWEB](https://github.com/Jasonatafricanow/TradingWEB)** | Track 2 | Operational engineering | Transactional order/payment/inventory backend, unit + browser + migration checks (`quality gate` & `verification` green); live payment integration & public demo remain outside public CI |
-| **[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS)** | Track 2 | Operational client | Offline-first POS sync with `client_ref` idempotency, hardware adapters, quality gate green; full field-hardware matrix unverified by public CI alone |
+| **[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS)** | Track 2 | Feature-complete client | Built as 14 tasks in 2026-07: offline-first sync with `client_ref` idempotency, atomic returns, PIN and approvals, shift cash audit, hardware adapters (quality gate green); Android first-frame median 333 → 274.5 ms over 20 interleaved cold starts and ARM64 APK −59.3% ([report](https://github.com/Jasonatafricanow/TradingWEB-POS/blob/main/docs/performance/2026-08-09-low-end-android-results.md)); 2–3 GB tablets and a live [single-store pilot](https://github.com/Jasonatafricanow/TradingWEB-POS/blob/main/docs/单店试点验收清单.md) not yet run |
 | **[ShopifyDataBridge](https://github.com/Jasonatafricanow/ShopifyDataBridge)** | Track 2 | Migration boundary | Authenticated CSV sender preserving Shopify source IDs with receiver-owned validation (`CI` green) |
 
 ---
