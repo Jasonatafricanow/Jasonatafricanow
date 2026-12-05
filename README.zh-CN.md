@@ -9,7 +9,7 @@
 
 > **只看一个仓库，就看 [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem/blob/main/README.zh-CN.md)。** AML 2026 第二轮 Full 赛道官方成绩：综合 **59.78**（第 **26** 名），记忆治理**并列第 4**（D1 新值覆盖旧值 `77.6`，D2 矛盾消解 `76.4`），约 3 亿 token 总花费约 **¥135**。
 >
-> **只看一份文档，就看[工程案例集](docs/CASE-STUDIES.zh-CN.md)**：七个短案例，每个讲清问题、当时的判断、证据和纠正。
+> **只看一份文档，就看[工程案例集](docs/CASE-STUDIES.zh-CN.md)**：九个短案例，每个讲清问题、当时的判断、证据和纠正。
 
 MR-Mem 做的事，用一个例子说（消息是编的，字段名是真实的）：
 

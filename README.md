@@ -8,7 +8,7 @@ My work centers on a single question across both tracks: **how stateful systems 
 
 > **If you read one repository, read [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem).** Official AML 2026 Round 2 Full track: **59.78** overall (**#26**), **tied #4** on memory governance (D1 override `77.6`, D2 contradiction `76.4`), for about **¥135** across ~300M tokens.
 >
-> **If you read one document, read the [Engineering Case Studies](docs/CASE-STUDIES.md)**: seven short cases of a problem, the judgment made, the evidence, and what was corrected.
+> **If you read one document, read the [Engineering Case Studies](docs/CASE-STUDIES.md)**: nine short cases of a problem, the judgment made, the evidence, and what was corrected.
 
 What MR-Mem does, in one example (messages made up; field names are the real ones):
 
