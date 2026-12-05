@@ -284,7 +284,7 @@ cloud instance, 31 h 39 min. Overall 59.78, rank 26; memory-governance D1 and D2
 
 ---
 
-*About authorship.* Much of the code in these repositories was written with AI coding
-assistants, and commits say so. The judgments above (what counts as authority, what to
-measure, what to abandon) are mine, and the logs linked in each case record them as they
-were made.
+*How this was built.* Much of the code was written with AI coding assistants under my
+direction; commit trailers record where. Each case links the log or review where the
+decision (what counts as authority, what to measure, what to drop) was written down at the
+time, so it can be checked rather than taken on trust.
