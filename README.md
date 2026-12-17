@@ -2,11 +2,15 @@
 
 [中文](README.zh-CN.md) · Contact: [JSCSR.Moz@gmail.com](mailto:JSCSR.Moz@gmail.com)
 
+[![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-4%20Servers-0A66C2)](https://registry.modelcontextprotocol.io/v0.1/servers?search=Jasonatafricanow)
+[![M8ven Verified Publisher](https://img.shields.io/badge/M8ven-Verified%20Publisher%20%C2%B7%205%20Live-059669)](https://m8ven.ai/publisher/jasonatafricanow)
+[![Glama Claimed](https://img.shields.io/badge/Glama-4%20Claimed%20MCPs-2563EB)](https://glama.ai/mcp/servers/@Jasonatafricanow/MR-Mem)
+
 **AI-native system architecture, agent infrastructure & foundational research** alongside **end-to-end operational software delivery**.
 
 My work centers on a single question across both tracks: **how stateful systems preserve authority, provenance, and recovery across failures, retries, and time**. Rather than treating larger prompts or looser abstractions as substitutes for contracts, these repositories separate probabilistic generation from deterministic state transitions.
 
-> **If you read one repository, read [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem).** Official AML 2026 Round 2 Full track: **59.78** overall (**#26**), **tied #4** on memory governance (D1 override `77.6`, D2 contradiction `76.4`), for about **¥135** across ~300M tokens.
+> **If you read one repository, read [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** (AML 2026 Round 2 Full track: **59.78** overall / **#26**, **tied #4** on D1 & D2 memory governance for **¥135**; now `TrueSpan v0.4.4` with zero-output abstention gate & co-located forget redaction) — or **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** (cloud-free Mi Band 11 personal terminal, SPPv2 direct Bluetooth, 10 ms IBI / 1 Hz motion HMM sleep calibration audited on 220.4 h clinical PSG, and 3-tool `miband-mcp`).
 >
 > **If you read one document, read the [Engineering Case Studies](docs/CASE-STUDIES.md)**: nine short cases of a problem, the judgment made, the evidence, and what was corrected.
 
@@ -58,12 +62,15 @@ flowchart TB
     SB["Statebar-mcp<br/>short-lived current state"]
     GW["AutoRoute-Gateway<br/>LLM routing and fallback"]
     LMS["LocalModelService<br/>local inference"]
+    MB["<b>miband11-personal-terminal</b><br/>cloud-free Mi Band 11 · SPPv2 · 3-tool MCP"]
     APPS["facetide-mcp · Atlas ·<br/>Nutrition-Tracker-MCP · MR-Habitat<br/>local-first applications"]
     WB -->|bounded context| MRM
     MR -->|memory subsystem extracted into| MRM
     MRM -->|Lines feed| LCE
     MR -.->|current state| SB
     GW -.->|local upstream| LMS
+    MB -->|scoped health memory & state| MRM
+    MB -.->|live observations| SB
     APPS -.->|facetide: optional read-only adapter| MRM
   end
 ```
@@ -85,6 +92,7 @@ Shipped every month since May. Default branches look short because long local hi
 | Sep | LCE `v1.0.0` (09-09, 139 tests); MR-Mem split out of Mind-Runtime |
 | Oct | AML 2026 submission frozen; Nutrition-Tracker-MCP and Atlas started |
 | Nov | AML leaderboard 59.78 (#26, D1/D2 tied #4); Agent-WorkBench built and deployed |
+| Dec | **miband11-personal-terminal `v2.2.0`** (cloud-free Mi Band 11 SPPv2 Kotlin bridge, 10 ms IBI / 1 Hz motion HMM sleep calibration audited on PhysioNet Walch 2019 N=31 / 220.4 h PSG, Lua/LVGL watchface & 4 Vela QuickApps, 3-tool `miband-mcp` with 6-layer guardrails); **MR-Mem TrueSpan `v0.4.1 → v0.4.4`** (zero-output `gemini-decision-1` abstention gate `F1=0.957` / `-32.3%` readout tokens at `$0.00038`/query, `Real-30` `93.36%` context compression, `18/18` zero-leak co-located redaction, `17.8x` concurrent search P50 speedup); **4 MCP servers** published to **Official MCP Registry** (GHCR OCI + OIDC) & **Glama** (`author:claimed`), **5 repos** verified live on **M8ven** |
 
 ## Core Invariants
 
@@ -134,11 +142,12 @@ This diagram defines **ownership boundaries**, not a claim that every repository
 - **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)** — Capability-aware multi-provider and multi-credential LLM gateway enforcing `provider != credential != model`, capability filtering before scoring, credential-scoped health, and strict pre-commit vs. post-commit streaming fallback semantics.
 - **[LocalModelService](https://github.com/Jasonatafricanow/LocalModelService)** — Local-first FastAPI inference service around Ollama exposing OpenAI-compatible chat/streaming/vision/tool APIs, bearer-authenticated owner-partitioned sessions, loopback-by-default binding, and WhatsApp/installer-USB appliance adapters.
 
-### Applied Local-First Agent Workbenches & Prototypes
+### Applied Local-First Agent Workbenches & Hardware Edge
 
-- **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** — Local-first MCP server (compact 3-tool core reflection contract) and 4-view web workbench (`facetide-web`) for evidence-backed periodic personal reflection, with an optional read-only `MR-Mem` AML adapter.
+- **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** — Cloud-free Xiaomi Smart Band 11 personal terminal & local-first AI health pipeline (`v2.2.0`): zero-dependency Kotlin SPPv2 direct Bluetooth bridge, `SleepDetails v6` 10 ms beat-to-beat IBI + 1 Hz motion extraction, HMM + Viterbi sleep calibration audited on PhysioNet Walch (2019, N=31 / 220.4 h clinical PSG), custom Lua/LVGL watchface + 4 Vela QuickApps, Health Connect v2 sync, and a zero-dependency 3-tool MCP server (`miband-mcp`) wired to MR-Mem & Statebar-MCP behind 6-layer safety guardrails.
+- **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** — Local-first MCP server (compact 3-tool core reflection contract, Official MCP Registry + M8ven Sandbox Verified) and 4-view web workbench (`facetide-web`) for evidence-backed periodic personal reflection, with an optional read-only `MR-Mem` export adapter.
 - **[Atlas](https://github.com/Jasonatafricanow/Atlas)** — Data-free personal text corpus framework with SQLite offline graph storage, entity resolution, pre-send leak-prevention hooks, static lens UI, and a read-only `MR-Mem` reader.
-- **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** — Local-first, Agent-first household nutrition and health ledger backed by SQLite, supporting attributed estimates, audit-backed corrections, a compact 4-tool everyday MCP contract, and an explicit trusted-household NAS boundary.
+- **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** — Local-first, Agent-first household nutrition and health ledger backed by SQLite (Official MCP Registry `v5.6.0`), supporting attributed estimates, audit-backed corrections, a compact 2-tool everyday MCP contract with opt-in household packs, and an explicit trusted-household NAS boundary.
 - **[MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat)** — Bounded 3D spatial agent-presence experiment projecting runtime activity into a lightweight environment using procedural assets and mock events without granting the visualization cognition ownership.
 
 ---
@@ -159,16 +168,17 @@ Each repository maintains its own verification surface and explicit limitations.
 
 | Repository | Track | Stage | Public Evidence & Boundaries |
 | --- | --- | --- | --- |
-| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | Track 1 | Working implementation / research | AML 2026 Round 2 official score **59.78** (**#26** overall, **tied #4** D1/D2 governance); local BEAM/PersonaMem-v2 readout evaluations; `quality`, `privacy` and Path-A CI green; WorkBench scoped host adapter merged ([PR #22](https://github.com/Jasonatafricanow/MR-Mem/pull/22)); real host admission and cross-agent recall still open |
+| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | Track 1 | Production sidecar / research (`v0.4.4`) | AML 2026 Round 2 official score **59.78** (**#26**, **tied #4** D1/D2 governance, ¥135); Gen-2 TrueSpan `v0.4.4` with `gemini-decision-1` abstention gate (`Abstain F1=0.957`, `-32.3%` SLQ-60 readout tokens), `18/18` zero-leak co-located redaction, `17.8x` concurrent search P50 speedup, Official MCP Registry (`v0.4.4`) + Glama + M8ven Live, `quality` & `privacy` CI green; Path B active inspiration in silent observation |
+| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | Track 1 | In daily personal use (`v2.2.0`) | Cloud-free Mi Band 11 (`4.100.161`) SPPv2 Kotlin bridge + NAS SQLite + Health Connect v2 + `miband-mcp` 3-tool server; **106 passing tests**, PhysioNet Walch 2019 (N=31 / 220.4 h) clinical PSG 31-fold LOSO audit; 48–72 h OTA-free phone-master battery baseline & multi-sport outdoor GPS verification in progress |
 | **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** | Track 1 | Research harness / pre-production | Persistent SQLite state, runtime bindings, restart/certification suites, read-only Observation Window; `quality` CI green on `main`; WorkBench event vs. Host Run boundary merged ([PR #67](https://github.com/Jasonatafricanow/Mind-Runtime/pull/67)); live causal experience-to-behavior validation remains open |
 | **[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine)** | Track 1 | Research engineering, v1 closed | Engineering closure tagged `v1.0.0` on 2026-09-09 with 139 tests ([release record](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine/blob/master/docs/releases/v1/LCE_V1_RELEASE_RECORD.md)); later LCE work continues inside MR-Mem (Path A); `scripts/verify.py`, trajectory runtime Path B, no-future / negative controls, retained negative results, Public Verification CI; external empirical validation remains open |
-| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | Track 1 | Complete, in daily use | Acceptance D1–D12 passed and tagged `v0.1.0-rc1` (2026-08-16); closed on 2026-08-30 with 116 tests after six review rounds; MCP + REST service with deterministic reconciliation and regression tests (`CI` green); sleep and health hand-offs added in 2026-11; bounded English rules in [Draft PR #6](https://github.com/Jasonatafricanow/Statebar-mcp/pull/6) |
-| **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | Track 1 | Modular backend / integration in progress | Modular `workdesk` SQLite backend, delegation engine, 5-view dashboard, and `pi-workbot` reference on `main` with **183 passing offline tests** (`quality` CI green); live Telegram bot token deployment and `MR-Mem` pointer consumer remain open |
+| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | Track 1 | Complete, in daily use (`v0.2.0`) | Acceptance D1–D12 passed; **346 passing tests** (`CI` + wheel cold-start gate green); zero-dependency MCP stdio + REST with deterministic reconciliation, sleep-aware semantic time, and synonym/symptom dedup; listed on Official MCP Registry, Glama & M8ven Live |
+| **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | Track 1 | Deployed daily backend (`v0.2.1`) | Modular `workdesk` SQLite backend, progressive delegation (`ADR-0003`), 5-view dashboard, and multi-device host bridges on `main` with **329 passing offline tests** (`quality` CI green); M8ven Live Verified Publisher |
 | **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)** | Track 1 | Infrastructure project | Capability filtering, credential-scoped health, pre/post-commit stream fallback, `pytest` suite (`CI` green); [Gate D acceptance](https://github.com/Jasonatafricanow/AutoRoute-Gateway/blob/main/docs/ACCEPTANCE_GATE_D.md) 10/10 against a live five-upstream chain (2026-08-16) |
 | **[LocalModelService](https://github.com/Jasonatafricanow/LocalModelService)** | Track 1 | Infrastructure project | OpenAI-compatible + native chat/streaming endpoints, owner-partitioned sessions, auth/bind regressions (`CI` green); installer/WhatsApp modules remain prototype scope |
-| **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** | Track 1 | Tested local-first MCP + workbench | Compact 3-tool MCP server, 4-view `facetide-web` workbench, synthetic-contract tests for optional read-only `MR-Mem` adapter (`Python CI` green); live production validation open |
+| **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** | Track 1 | Tested local-first MCP + workbench (`v0.6.1`) | Compact 3-tool MCP server, 4-view `facetide-web` workbench, read-only `MR-Mem` export adapter (`Python CI` green); Official MCP Registry + Glama + M8ven `Code + Sandbox + Live` Verified |
 | **[Atlas](https://github.com/Jasonatafricanow/Atlas)** | Track 1 | Data-free corpus framework | Offline M1/M2 SQLite graph storage, entity index, static lens UI, read-only `MR-Mem` reader, pre-commit leak scanner (`leak-scan` CI green) |
-| **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** | Track 1 | Tested portfolio prototype | Compact 4-tool everyday MCP contract, SQLite dashboard, multi-timezone Node tests (`Node tests` green); live NAS/Agent usability validation open |
+| **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** | Track 1 | In daily household use (`v5.6.0`) | Compact 2-tool everyday MCP contract + opt-in household packs, SQLite dashboard, **182 passing tests** across multi-timezone Node 22/24 CI & tarball cold-start gate; Official MCP Registry + Glama + M8ven Live |
 | **[MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat)** | Track 1 | Product prototype | Bounded 3D prototype driven by mock activity events (`CI` green); live `Mind-Runtime` wiring intentionally unbuilt |
 | **[TradingWEB](https://github.com/Jasonatafricanow/TradingWEB)** | Track 2 | Operational engineering | Transactional order/payment/inventory backend, unit + browser + migration checks (`quality gate` & `verification` green); live payment integration & public demo remain outside public CI |
 | **[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS)** | Track 2 | Feature-complete client | Built as 14 tasks in 2026-07: offline-first sync with `client_ref` idempotency, atomic returns, PIN and approvals, shift cash audit, hardware adapters (quality gate green); Android first-frame median 333 → 274.5 ms over 20 interleaved cold starts and ARM64 APK −59.3% ([report](https://github.com/Jasonatafricanow/TradingWEB-POS/blob/main/docs/performance/2026-08-09-low-end-android-results.md)); 2–3 GB tablets and a live [single-store pilot](https://github.com/Jasonatafricanow/TradingWEB-POS/blob/main/docs/单店试点验收清单.md) not yet run |

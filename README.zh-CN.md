@@ -2,12 +2,16 @@
 
 [English](README.md) · 联系方式：[JSCSR.Moz@gmail.com](mailto:JSCSR.Moz@gmail.com)
 
+[![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-4%20Servers-0A66C2)](https://registry.modelcontextprotocol.io/v0.1/servers?search=Jasonatafricanow)
+[![M8ven Verified Publisher](https://img.shields.io/badge/M8ven-Verified%20Publisher%20%C2%B7%205%20Live-059669)](https://m8ven.ai/publisher/jasonatafricanow)
+[![Glama Claimed](https://img.shields.io/badge/Glama-4%20Claimed%20MCPs-2563EB)](https://glama.ai/mcp/servers/@Jasonatafricanow/MR-Mem)
+
 **AI-native 系统架构、Agent 基础设施与基础研究**，同时做**端到端的业务软件交付**。
 
 两条线都围绕同一个问题：**有状态的系统如何在失败、重试和时间流逝中守住权威、溯源和恢复**。
 这些仓库不靠更长的提示词或更松的抽象来代替契约，而是把概率性的生成和确定性的状态变更分开。
 
-> **只看一个仓库，就看 [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem/blob/main/README.zh-CN.md)。** AML 2026 第二轮 Full 赛道官方成绩：综合 **59.78**（第 **26** 名），记忆治理**并列第 4**（D1 新值覆盖旧值 `77.6`，D2 矛盾消解 `76.4`），约 3 亿 token 总花费约 **¥135**。
+> **只看一个仓库，就看 [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem/blob/main/README.zh-CN.md)**（AML 2026 第二轮 Full 赛道综合 **59.78** / 第 **26** 名，记忆治理 D1/D2 **并列第 4**，全程仅耗 **¥135**；现已演进至 `TrueSpan v0.4.4` 含零输出拒答门与同段遗忘脱敏）——或看 **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)**（无云小米手环 11 个人终端：SPPv2 蓝牙直连、10 ms IBI / 1 Hz 腕动 HMM 睡眠校准经 220.4 h 临床 PSG 验证、以及极简 3 工具 `miband-mcp`）。
 >
 > **只看一份文档，就看[工程案例集](docs/CASE-STUDIES.zh-CN.md)**：九个短案例，每个讲清问题、当时的判断、证据和纠正。
 
@@ -59,12 +63,15 @@ flowchart TB
     SB["Statebar-mcp<br/>短时当前状态"]
     GW["AutoRoute-Gateway<br/>LLM 路由与 fallback"]
     LMS["LocalModelService<br/>本地推理"]
+    MB["<b>miband11-personal-terminal</b><br/>无云小米手环 11 · SPPv2 · 3 工具 MCP"]
     APPS["facetide-mcp · Atlas ·<br/>Nutrition-Tracker-MCP · MR-Habitat<br/>本地优先应用"]
     WB -->|有边界的上下文| MRM
     MR -->|记忆子系统抽出为| MRM
     MRM -->|Line 供给| LCE
     MR -.->|当前状态| SB
     GW -.->|本地上游| LMS
+    MB -->|作用域隔离健康记忆| MRM
+    MB -.->|实时观测事件| SB
     APPS -.->|facetide：可选只读适配器| MRM
   end
 ```
@@ -86,6 +93,7 @@ flowchart TB
 | 9 月 | LCE `v1.0.0`（09-09，139 个测试）；MR-Mem 从 Mind-Runtime 拆出 |
 | 10 月 | AML 2026 参赛版本冻结；Nutrition-Tracker-MCP、Atlas 开始 |
 | 11 月 | AML 榜单 59.78（第 26 名，D1/D2 并列第 4）；Agent-WorkBench 搭建并部署 |
+| 12 月 | **miband11-personal-terminal `v2.2.0`**（无云小米手环 11 SPPv2 Kotlin 无头桥、10 ms 逐拍 IBI / 1 Hz 腕动 HMM 睡眠校准并完成 PhysioNet Walch 2019 31 例 / 220.4 h 临床 PSG 交叉验证、Lua/LVGL 自定义表盘与 4 套 Vela 快应用、3 工具 `miband-mcp` 与 6 重护栏闭环）；**MR-Mem TrueSpan `v0.4.1 → v0.4.4`**（零输出 `gemini-decision-1` 拒答门 `Abstain F1=0.957` / `SLQ-60` 读出省 `32.3%` token、`Real-30` 压缩 `93.36%` 上下文、同段遗忘 `[REDACTED]` `18/18` 零泄露、三锁并发搜索 P50 提速 `17.8x`）；**4 个 MCP 仓全员上架 Official MCP Registry**（GHCR OCI + OIDC）并完成 **Glama** 认领，**5 个仓接入 M8ven Verified Publisher** 实时重扫 |
 
 ## 第一条线：AI-native 系统
 
@@ -102,11 +110,12 @@ flowchart TB
 - **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)**：按能力过滤的多供应商、多凭证 LLM 网关，区分流式提交前后的 fallback 语义。
 - **[LocalModelService](https://github.com/Jasonatafricanow/LocalModelService)**：围绕 Ollama 的本地优先推理服务，提供 OpenAI 兼容接口。
 
-**本地优先的 Agent 应用与原型**
+**本地优先的 Agent 应用与穿戴边缘系统**
 
-- **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)**：有证据支撑的个人反思 MCP 服务和四视图 Web 工作台。
+- **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)**：无云小米手环 11 个人终端与本地 AI 健康数字孪生管线（`v2.2.0`），涵盖零依赖 Kotlin SPPv2 蓝牙直连、10 ms IBI / 1 Hz 腕动 HMM 睡眠校准（经 220.4 h 临床 PSG 验证）、Lua/LVGL 表盘与 4 套 Vela 快应用、Health Connect v2 同步及 3 工具 `miband-mcp` 主动干预闭环。
+- **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)**：有证据支撑的个人反思 MCP 服务（精简 3 工具契约，已上架 Official MCP Registry 并通过 M8ven 沙盒验证）和四视图 Web 工作台。
 - **[Atlas](https://github.com/Jasonatafricanow/Atlas)**：不含数据的个人文本语料框架：基于证据的抽取、离线 SQLite 图、实体消解。
-- **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)**：Agent 优先的家庭营养账本，修正可追溯。
+- **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)**：Agent 优先的家庭营养与健康 SQLite 账本（已上架 Official MCP Registry `v5.6.0`），支持极简 2 工具日常契约与可追溯修订。
 - **[MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat)**：3D Agent 在场感原型。
 
 ## 第二条线：商业系统交付
