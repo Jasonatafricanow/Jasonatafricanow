@@ -6,16 +6,20 @@
 [![M8ven Verified Publisher](https://img.shields.io/badge/M8ven-Verified%20Publisher%20%C2%B7%205%20Live-059669)](https://m8ven.ai/publisher/jasonatafricanow)
 [![Glama Claimed](https://img.shields.io/badge/Glama-4%20Claimed%20MCPs-2563EB)](https://glama.ai/mcp/servers/@Jasonatafricanow/MR-Mem)
 
-**AI-native 系统架构、Agent 基础设施与基础研究**，同时做**端到端的业务软件交付**。
+**AI-native 系统架构、本地优先 Agent 基础设施与穿戴边缘终端**，同时深耕**端到端事务型商业软件交付**。
 
-两条线都围绕同一个问题：**有状态的系统如何在失败、重试和时间流逝中守住权威、溯源和恢复**。
-这些仓库不靠更长的提示词或更松的抽象来代替契约，而是把概率性的生成和确定性的状态变更分开。
+所有仓库围绕同一个工程核心问题：**有状态的系统如何在失败、重试与时间流逝中守住权威、溯源和可恢复性**——不靠更长的提示词替代契约，而是把概率性生成与确定性状态变更彻底分开。
 
-> **只看一个仓库，就看 [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem/blob/main/README.zh-CN.md)**（AML 2026 第二轮 Full 赛道综合 **59.78** / 第 **26** 名，记忆治理 D1/D2 **并列第 4**，全程仅耗 **¥135**；现已演进至 `TrueSpan v0.4.4` 含零输出拒答门与同段遗忘脱敏）——或看 **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)**（无云小米手环 11 个人终端：SPPv2 蓝牙直连、10 ms IBI / 1 Hz 腕动 HMM 睡眠校准经 220.4 h 临床 PSG 验证、以及极简 3 工具 `miband-mcp`）。
->
-> **只看一份文档，就看[工程案例集](docs/CASE-STUDIES.zh-CN.md)**：九个短案例，每个讲清问题、当时的判断、证据和纠正。
+---
 
-MR-Mem 做的事，用一个例子说（消息是编的，字段名是真实的）：
+## 从这里开始：两个旗舰代表作
+
+### 1. [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem/blob/main/README.zh-CN.md) — 本地优先、以原话为权威的语义记忆引擎（`v0.4.4`）
+
+原始对话留在本地 SQLite WAL 作为事实权威；编译生成的语义块（**SB**）、时间线（**Line**）与 **LCE** 段始终是可回溯的投影，靠双向索引追回精确原句。
+
+- **公开榜与成本**：AML 2026 第二轮 Full 赛道官方成绩综合 **59.78**（第 **26** 名），记忆治理 **并列第 4**（D1 新值覆盖 `77.6`、D2 矛盾消解 `76.4`），跑完约 3 亿 token 全程仅耗 **¥135**（`feat/aml-20261013`）。
+- **二代 TrueSpan（`v0.4.4`）**：零输出 `gemini-decision-1` 拒答门（`Companion-18` `Abstain F1 = 0.957`、`SLQ-60` 下游读出省 `32.3%` token，单次仅 `$0.00038`）、`Real-30` 上下文压缩 `93.36%`、同段遗忘实体 `[REDACTED]` 脱敏 `18/18` 零泄露、三锁并发拆分使 `sleep()` 负载下搜索 P50 提速 `17.8×`。
 
 ```text
 原文   r12 [2026-03-02 10:05 用户] 测试覆盖率现在 65%。
@@ -29,108 +33,135 @@ D2     读出开头加一条：【记忆检索的说明：……人自己的说�
        记忆侧只把矛盾摆出来，不替人裁决
 ```
 
-这些仓库里的术语：**SB**＝语义块，一件正在聊的事 · **Line**＝这件事随时间怎么推进 · **段**＝Line 上已经结束的一截，只总结一次 · **Path A**＝MR-Mem 把结束的线程作为 Line 交给 LCE · **Path B**＝LCE 自己从语义块里长出 Line。
+### 2. [miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/README.zh-CN.md) — 无云小米手环 11 个人终端与本地 AI 健康管线（`v2.2.0`）
+
+<p align="center">
+  <a href="https://github.com/Jasonatafricanow/miband11-personal-terminal">
+    <img src="https://raw.githubusercontent.com/Jasonatafricanow/miband11-personal-terminal/main/docs/screenshots/hero-watchface.png" alt="小米手环 11 个人中枢 v4.16 晨雾瓷白自定义表盘" width="760">
+  </a>
+</p>
+
+基于小米手环 11 原厂固件（`4.100.161`），**零硬刷、零破坏、100% 可一键恢复官方状态**：零依赖 Kotlin SPPv2 手机直连桥、无额外耗电拆包 `SleepDetails v6` **10 ms 逐拍 IBI** 与 **1 Hz 腕动**、**HMM + Viterbi** 睡眠校准经 **PhysioNet Walch（2019，31 例 / 220.4 h 临床 PSG）** 31 折交叉验证、纯 Python 表盘 V2 Lua/LVGL 编译器 + 4 套 Vela 快应用、Google Health Connect v2 同步，以及 6 重护栏保护的极简 3 工具 **`miband-mcp`**（**106** 项单测通过，1 条命令零凭证可复现闭环演示）。
+
+> **想看真实踩坑与判断依据？** 直接读 **[工程案例集](docs/CASE-STUDIES.zh-CN.md)**：九个真实短案例，逐一还原问题、判断、实测证据与纠正动作。
+
+---
+
+## 已上架的 MCP 工具生态
+
+4 个独立 MCP 服务均已正式上架 **Official MCP Registry**（GHCR OCI + GitHub Actions OIDC）、在 **Glama** 完成维护者认领（`License A`），并接入 **M8ven Verified Publisher** 每次提交自动重扫：
+
+| 服务 | 核心定位 | 机构收录与验证 |
+| --- | --- | --- |
+| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)**（`v0.4.4`） | 以原话为权威的语义记忆引擎（`memory_add/search/sleep/discover/purge`） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fmr-mem/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/mr-mem) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/MR-Mem) |
+| **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)**（`v0.6.1`） | 证据驱动的周期个人反思（极简 3 工具闭环 + 四视图工作台） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Ffacetide-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/facetide-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/facetide-mcp) |
+| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)**（`v0.2.0`） | 零依赖短时当前状态层（确定性对账 + 睡眠生物日语义时间） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fstatebar-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/statebar-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Statebar-mcp) |
+| **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)**（`v5.6.0`） | Agent 优先的家庭营养与健康 SQLite 账本（极简 2 工具 + 本地看板） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fnutrition-tracker-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/nutrition-tracker-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Nutrition-Tracker-MCP) |
+| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)**（`v2.2.0`） | 穿戴体征与主动健康 3 工具 MCP（`miband.query / memory / intervene`） | [协议契约与一键演示](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/AI_AGENT_CLOSED_LOOP.md) |
+
+---
+
+## 系统架构全景
+
+```mermaid
+flowchart TB
+  subgraph T1["第一条线 · AI-Native 个人系统栈与穿戴边缘"]
+    direction TB
+    WB["<b>Agent-WorkBench</b><br/>SQL 任务权威 · 渐进委派 · 唤醒账本"]
+    MRM["<b>MR-Mem</b><br/>以原话为权威的语义记忆 · TrueSpan v0.4.4"]
+    LCE["LCE<br/>纵向认知研究"]
+    MR["Mind-Runtime<br/>认知与情感状态运行时"]
+    SB["Statebar-mcp<br/>确定性当前状态层"]
+    MB["<b>miband11-personal-terminal</b><br/>无云小米手环 11 · SPPv2 · HMM 睡眠 · 3 工具 MCP"]
+    APPS["facetide-mcp · Nutrition-Tracker-MCP ·<br/>Atlas · MR-Habitat"]
+    INFRA["AutoRoute-Gateway · LocalModelService<br/>多路路由、fallback 与本地推理"]
+    WB -->|授权上下文| MRM
+    MR -->|记忆子系统抽出为| MRM
+    MRM -->|Line 供给| LCE
+    MR -.->|当前状态| SB
+    MB -->|作用域隔离记忆与物理回滚| MRM
+    MB -->|实时观测事件| SB
+    APPS -.->|只读导出与健康钩子| MRM
+  end
+  subgraph T2["第二条线 · 商业系统交付"]
+    direction TB
+    TW["<b>TradingWEB</b><br/>店面与运营后台"]
+    POS["TradingWEB-POS<br/>离线优先移动 POS"]
+    SDB["ShopifyDataBridge<br/>迁移发送端"]
+    POS --> TW
+    SDB --> TW
+  end
+```
+
+<sub>实线代表已落地的接口契约，虚线代表可选适配器或演进中的边界。每个仓库均可独立运行，也可在 `Agent-WorkBench` 中通过 Docker Compose 联合编排。</sub>
 
 ---
 
 ## 这个作品集想证明什么
 
-| 能力 | 去哪里看 | 一条证据 |
+| 能力 | 去哪里看 | 一条硬证据 |
 | --- | --- | --- |
-| **架构设计** | [MR-Mem ADR-0001](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/ADR-0001-SIDECAR-MEMORY-BOUNDARY.md) · [AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway#request-flow) · [Agent-WorkBench ADR](https://github.com/Jasonatafricanow/Agent-WorkBench/tree/main/docs) | 所有仓库共用一条规则：原文是权威，模型产出只是投影。流式 fallback 只在客户端看到第一个片段之前合法（[案例 6](docs/CASE-STUDIES.zh-CN.md#6-流式输出里fallback-在哪一刻失去合法性)）。 |
-| **对 AI 系统的理解** | [MR-Mem 结果与成本](https://github.com/Jasonatafricanow/MR-Mem#aml-2026-results-and-cost) · [技术报告](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md) | 理解一次、不再重读：实际 ¥135，开发期估算 ¥3,000–5,000（[案例 7](docs/CASE-STUDIES.zh-CN.md#7-135-跑完-3-亿-token-的评测)）。助手自己说的话不算事实（[案例 1](docs/CASE-STUDIES.zh-CN.md#1-助手的计划被当成了事实)）。 |
-| **发现并纠正错误** | [MR-Mem 开发日志](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/DEVLOG.md) · [LCE：流水线为什么改](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine#why-the-pipeline-changed) | 复盘发现读出层丢了原话：证据召回 51.8% → 89.4%（[案例 2](docs/CASE-STUDIES.zh-CN.md#2-设计这么写读出却那么做)）。一个 CI 全绿的重写在审计后被放弃（[案例 4](docs/CASE-STUDIES.zh-CN.md#4-放弃一个-ci-全绿的重写)）。 |
-| **诚实地测量** | [MR-Mem 技术报告 §3.7](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md) · [LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine) | 先测出答题噪声（同一读出 59.5 对 57.2），每组比较答两遍；没有结论的实验如实记为 NO-CONCLUSION（[案例 3](docs/CASE-STUDIES.zh-CN.md#3-在答题噪声里做测量)）。 |
-
-## 仓库之间的关系
-
-```mermaid
-flowchart TB
-  subgraph T2["第二条线 · 商业交付"]
-    direction TB
-    TW["<b>TradingWEB</b><br/>店面与运营后台"]
-    POS["TradingWEB-POS<br/>离线优先 POS"]
-    SDB["ShopifyDataBridge<br/>迁移发送端"]
-    POS --> TW
-    SDB --> TW
-  end
-  subgraph T1["第一条线 · AI-native 系统"]
-    direction TB
-    WB["Agent-WorkBench<br/>任务、事件、委派"]
-    MRM["<b>MR-Mem</b>（从这里开始）<br/>以原文为权威的语义记忆"]
-    LCE["LCE<br/>纵向认知研究"]
-    MR["Mind-Runtime<br/>Agent 状态运行时"]
-    SB["Statebar-mcp<br/>短时当前状态"]
-    GW["AutoRoute-Gateway<br/>LLM 路由与 fallback"]
-    LMS["LocalModelService<br/>本地推理"]
-    MB["<b>miband11-personal-terminal</b><br/>无云小米手环 11 · SPPv2 · 3 工具 MCP"]
-    APPS["facetide-mcp · Atlas ·<br/>Nutrition-Tracker-MCP · MR-Habitat<br/>本地优先应用"]
-    WB -->|有边界的上下文| MRM
-    MR -->|记忆子系统抽出为| MRM
-    MRM -->|Line 供给| LCE
-    MR -.->|当前状态| SB
-    GW -.->|本地上游| LMS
-    MB -->|作用域隔离健康记忆| MRM
-    MB -.->|实时观测事件| SB
-    APPS -.->|facetide：可选只读适配器| MRM
-  end
-```
-
-实线是已实现的连接，虚线是可选或进行中的集成。图表示所有权边界，不代表它们是一个整体部署。
+| **系统与边界设计** | [MR-Mem ADR-0001](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/ADR-0001-SIDECAR-MEMORY-BOUNDARY.md) · [AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway#request-flow) · [Agent-WorkBench ADR](https://github.com/Jasonatafricanow/Agent-WorkBench/tree/main/docs) | 全栈共用铁律：原文是权威，模型产出只是投影。流式 fallback 在客户端看到首个片段那一刻即失去合法性（[案例 6](docs/CASE-STUDIES.zh-CN.md#6-流式输出里fallback-在哪一刻失去合法性)）。 |
+| **AI 成本与检索经济学** | [MR-Mem 结果与成本](https://github.com/Jasonatafricanow/MR-Mem#aml-2026-results-and-cost) · [技术报告](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md) | 理解一次、绝不重读：实际花费 **¥135**，对比开发期估算 ¥3,000–5,000（[案例 7](docs/CASE-STUDIES.zh-CN.md#7-135-跑完-3-亿-token-的评测)）。助手自说自话绝不准入事实库（[案例 1](docs/CASE-STUDIES.zh-CN.md#1-助手的计划被当成了事实)）。 |
+| **排错审计与工程克制** | [MR-Mem 开发日志](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/DEVLOG.md) · [LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine#why-the-pipeline-changed) | 复盘揪出读出层丢原话，证据召回 `51.8% → 89.4%`（[案例 2](docs/CASE-STUDIES.zh-CN.md#2-设计这么写读出却那么做)）；审计后主动放弃一套 CI 全绿的重写（[案例 4](docs/CASE-STUDIES.zh-CN.md#4-放弃一个-ci-全绿的重写)）。 |
+| **诚实地测量** | [MR-Mem 技术报告 §3.7](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md) · [PSG 临床验证](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/PSG_VALIDATION_REPORT.md) | 先测出同读出答题噪声（`59.5 vs 57.2`，[案例 3](docs/CASE-STUDIES.zh-CN.md#3-在答题噪声里做测量)）；220.4 h 临床 PSG 31 折交叉验证如实公开清醒过平滑与固件边界。 |
 
 ---
 
 ## 2026 交付时间线
 
-从 5 月起每个月都有交付。默认分支提交看起来少，是因为本地的长历史在发布前被 squash，或者放在 `archive/*` 分支上。
+自 2026 年 5 月起保持逐月稳定交付（部分早期本地长历史在公开前经过 squash 或归档）：
 
-| 月份 | 交付 |
+| 月份 | 核心交付里程碑 |
 | --- | --- |
-| 5 月 | TradingWEB 一周内从 v0.3 做到 v0.5（权限、认证、多 SKU、调拨、批量导入导出）；ShopifyDataBridge、LocalModelService 开始 |
-| 6 月 | TradingWEB 设计系统、后台重构、支付校验、Shopify 导入接收端 |
-| 7 月 | TradingWEB-POS 分 14 个任务完成（07-11 → 07-25）：离线同步状态机、原子退换货、PIN、审批、班次现金审计 |
-| 8 月 | POS 性能优化（首帧 333 → 274.5 ms，APK 小 59.3%）；Statebar `v0.1.0-rc1`；AutoRoute-Gateway 通过 Gate D 验收；Mind-Runtime 公开；08-30 收口 11 个仓库 |
-| 9 月 | LCE `v1.0.0`（09-09，139 个测试）；MR-Mem 从 Mind-Runtime 拆出 |
-| 10 月 | AML 2026 参赛版本冻结；Nutrition-Tracker-MCP、Atlas 开始 |
-| 11 月 | AML 榜单 59.78（第 26 名，D1/D2 并列第 4）；Agent-WorkBench 搭建并部署 |
-| 12 月 | **miband11-personal-terminal `v2.2.0`**（无云小米手环 11 SPPv2 Kotlin 无头桥、10 ms 逐拍 IBI / 1 Hz 腕动 HMM 睡眠校准并完成 PhysioNet Walch 2019 31 例 / 220.4 h 临床 PSG 交叉验证、Lua/LVGL 自定义表盘与 4 套 Vela 快应用、3 工具 `miband-mcp` 与 6 重护栏闭环）；**MR-Mem TrueSpan `v0.4.1 → v0.4.4`**（零输出 `gemini-decision-1` 拒答门 `Abstain F1=0.957` / `SLQ-60` 读出省 `32.3%` token、`Real-30` 压缩 `93.36%` 上下文、同段遗忘 `[REDACTED]` `18/18` 零泄露、三锁并发搜索 P50 提速 `17.8x`）；**4 个 MCP 仓全员上架 Official MCP Registry**（GHCR OCI + OIDC）并完成 **Glama** 认领，**5 个仓接入 M8ven Verified Publisher** 实时重扫 |
+| **5 月** | `TradingWEB` 一周内从 v0.3 推进至 v0.5（RBAC、认证、多 SKU、调拨、批量导入导出）；启动 `ShopifyDataBridge` 与 `LocalModelService` |
+| **6 月** | `TradingWEB` 设计系统、后台重构、支付校验、Shopify 导入接收端 |
+| **7 月** | `TradingWEB-POS` 分 14 个任务完成（07-11 → 07-25）：离线同步状态机、原子退换货、PIN 审批、班次现金审计 |
+| **8 月** | POS 性能优化（首帧 `333 → 274.5 ms`，ARM64 APK `-59.3%`）；`Statebar` v0.1.0-rc1；`AutoRoute-Gateway` Gate D 10/10；`Mind-Runtime` 公开；收口 11 仓 |
+| **9 月** | `LCE v1.0.0` 工程封板（139 测试）；`MR-Mem` 从 `Mind-Runtime` 独立拆出 |
+| **10 月** | AML 2026 参赛版本冻结（`feat/aml-20261013`）；启动 `Nutrition-Tracker-MCP` 与 `Atlas` |
+| **11 月** | AML 2026 公开榜 **59.78**（第 26 名，D1/D2 并列第 4）；搭建并部署 `Agent-WorkBench` 与 `facetide-mcp` |
+| **12 月** | **`miband11-personal-terminal v2.2.0`**（无云小米手环 11 SPPv2、10 ms IBI / 1 Hz HMM 睡眠 + PhysioNet 220.4 h 临床 PSG 验证、表盘/4 套快应用、3 工具 MCP）；**`MR-Mem TrueSpan v0.4.1 → v0.4.4`**（零输出拒答门、同段脱敏、三锁并发）；**4 个 MCP 仓上架 Official MCP Registry 与 Glama**，**5 仓接入 M8ven Verified Publisher 实时监控** |
 
-## 第一条线：AI-native 系统
+---
 
-**记忆、认知与状态权威**
+## 全量仓库与验证矩阵
 
-- **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)**：原文是事实权威，对话被编译成可追溯的语义块（SB）、Line 和 LCE 段；每个派生摘要都能追回原文。
-- **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)**：跨轮次、跨重启的 Agent 状态运行时；模型可以提议，持久状态只由运行时代码写入；支持提交/回滚和重启恢复。
-- **[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine)**：从语义块编译和修订长期轨迹，不允许派生结构把自己当成新证据；保留负结果和负对照。
-- **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)**：MCP + REST 的短时当前状态服务，用来源校验和确定性对账防止“聊到”被当成“发生”。
+| 仓库 | 分层 | 当前阶段 | 公开验证证据与坦诚边界 |
+| --- | --- | --- | --- |
+| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | 记忆与状态 | 生产 sidecar（`v0.4.4`） | AML 2026 **59.78**（#26，D1/D2 并列 #4，¥135）；TrueSpan `v0.4.4`（拒答 `F1=0.957`、`18/18` 零泄露脱敏、`17.8×` 并发提速），`quality`/`privacy` CI 全绿，官方注册表 + Glama + M8ven Live；Path B 主动灵感仍在静默观测 |
+| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | 穿戴边缘 | 每日实机自用（`v2.2.0`） | 无云小米手环 11（`4.100.161`）SPPv2 手机桥 + NAS SQLite + Health Connect v2 + 3 工具 `miband-mcp`；**106 单测** + 220.4 h 临床 PSG 验证；48–72 h 无 OTA 净续航基线与多运动户外 GPS 进行中 |
+| **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | 协作编排 | 每日部署后端（`v0.2.1`） | SQLite `BEGIN IMMEDIATE` 任务/事件/渐进委派权威（`ADR-0003`）、五视图看板、跨设备宿主桥、**329 离线单测**（`quality` CI 全绿）、M8ven Live |
+| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | 记忆与状态 | 日常使用（`v0.2.0`） | 零依赖 MCP stdio + REST 短时状态、睡眠生物日、**346 单测**（`CI` + Wheel 冷启动门禁全绿）、官方注册表 + Glama + M8ven Live |
+| **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** | 本地应用 | 已测 MCP + 工作台（`v0.6.1`） | 极简 3 工具个人反思契约 + 四视图 `facetide-web` + 只读 MR-Mem 导出适配（`Python CI` 全绿）；官方注册表 + Glama + M8ven `Code + Sandbox + Live` |
+| **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** | 本地应用 | 家庭日常使用（`v5.6.0`） | 2 工具日常契约 + 可选家庭包 + SQLite 看板、**182 单测**（Node 22/24 多时区 CI + Tarball 冷启动门禁全绿）；官方注册表 + Glama + M8ven Live |
+| **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** | 记忆与状态 | 研究运行时 | 持久化 Soul/Body 边界、提交/回滚恢复、只读观察窗（`quality` CI 全绿）；实时因果经验-行为验证开放中 |
+| **[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine)** | 记忆与状态 | v1 工程封板（`v1.0.0`） | 139 单测、无未来泄露与负对照验证、保留负结果；后续纵向能力并入 MR-Mem 演进 |
+| **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)** | 模型基建 | 基础设施 | 多供应商/多凭证路由（`provider != credential != model`）、Gate D 10/10 验收（`CI` 全绿） |
+| **[LocalModelService](https://github.com/Jasonatafricanow/LocalModelService)** | 模型基建 | 基础设施 | 面向 Ollama 的本地优先 FastAPI OpenAI 兼容层、默认回环鉴权与会话隔离（`CI` 全绿） |
+| **[Atlas](https://github.com/Jasonatafricanow/Atlas)** | 本地应用 | 无数据语料框架 | 离线 SQLite 图存储、实体索引、提交前泄露扫描（`leak-scan` CI 全绿）、MR-Mem 只读读取器 |
+| **[MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat)** | 原型 | 有界 3D 原型 | Mock 事件驱动的轻量化空间在场实验（`CI` 全绿）；刻意保持纯投影边界 |
+| **[TradingWEB](https://github.com/Jasonatafricanow/TradingWEB)** | 商业交付 | 生产向工程 | 店面与运营后台：行锁库存、整数分位金额、RBAC/审计、POS 与迁移准入契约（`CI` 全绿） |
+| **[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS)** | 商业交付 | 功能完备客户端 | 离线优先 Android POS（`client_ref` 幂等、原子退货、交接班现金审计）；首帧 `333 → 274.5 ms`，APK `-59.3%` |
+| **[ShopifyDataBridge](https://github.com/Jasonatafricanow/ShopifyDataBridge)** | 商业交付 | 迁移边界 | 保留稳定 Shopify 源 ID 的鉴权 CSV 迁移发送端，写入完全由接收端把关（`CI` 全绿） |
 
-**工作流协调与模型基础设施**
+---
 
-- **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)**：面向多 Agent 宿主的 SQL 任务、承诺、渐进委派和唤醒事件工作台。
-- **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)**：按能力过滤的多供应商、多凭证 LLM 网关，区分流式提交前后的 fallback 语义。
-- **[LocalModelService](https://github.com/Jasonatafricanow/LocalModelService)**：围绕 Ollama 的本地优先推理服务，提供 OpenAI 兼容接口。
+## 核心不变量与工程理念
 
-**本地优先的 Agent 应用与穿戴边缘系统**
-
-- **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)**：无云小米手环 11 个人终端与本地 AI 健康数字孪生管线（`v2.2.0`），涵盖零依赖 Kotlin SPPv2 蓝牙直连、10 ms IBI / 1 Hz 腕动 HMM 睡眠校准（经 220.4 h 临床 PSG 验证）、Lua/LVGL 表盘与 4 套 Vela 快应用、Health Connect v2 同步及 3 工具 `miband-mcp` 主动干预闭环。
-- **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)**：有证据支撑的个人反思 MCP 服务（精简 3 工具契约，已上架 Official MCP Registry 并通过 M8ven 沙盒验证）和四视图 Web 工作台。
-- **[Atlas](https://github.com/Jasonatafricanow/Atlas)**：不含数据的个人文本语料框架：基于证据的抽取、离线 SQLite 图、实体消解。
-- **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)**：Agent 优先的家庭营养与健康 SQLite 账本（已上架 Official MCP Registry `v5.6.0`），支持极简 2 工具日常契约与可追溯修订。
-- **[MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat)**：3D Agent 在场感原型。
-
-## 第二条线：商业系统交付
-
-- **[TradingWEB](https://github.com/Jasonatafricanow/TradingWEB)**：店面与运营后台，统一线上订单、门店销售、库存和支付。
-- **[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS)**：离线优先的移动 POS，用幂等键同步，适配扫码枪和打印机。
-- **[ShopifyDataBridge](https://github.com/Jasonatafricanow/ShopifyDataBridge)**：Shopify CSV 迁移发送端，写入由接收端负责。
-
-成熟度和每个仓库的验证范围见英文版的 [Maturity & Verification Matrix](README.md#maturity--verification-matrix)；两条线的设计演变见 [Architecture Notes](ARCHITECTURE-JOURNEY.md)。
-
-## 工程理念
+```text
+temporary work  != committed effect
+parsed input    != admitted state
+candidate       != accepted state
+retrieval       != authority
+projection      != source of truth
+```
 
 > **为原始问题而建，而不是为可用的最大能力而建。**
 
 1. **先有契约，再谈能力。** 在 AI-native 软件里多生成一层很便宜；证明一次状态变更、一道准入或一个恢复边界确有必要，系统才可靠。
 2. **不确定的事就让它保持不确定。** 返回 `unknown`、拒绝弱证据、暴露流式失败，都比让一个顺手的猜测跨重启留存更安全。
-3. **恢复语义决定设计。** 重试、离线队列、中断的运行、来源修订和回放测试，揭示状态到底意味着什么。
+3. **恢复语义决定设计。** 重试、离线队列、中断的运行、来源修订和回放测试，揭示状态到底意味着什么——无论在实体门店 POS 还是长生命周期 Agent 上都是如此。
 4. **用更强的模型重新检验抽象。** 模型能力翻倍时，脆弱的提示词脚手架应该消失，而保护事实权威、可审计和可回滚的边界必须留下。
+
+延伸阅读：**[两条主线的架构演变笔记](ARCHITECTURE-JOURNEY.md)** · **[九个工程案例集](docs/CASE-STUDIES.zh-CN.md)**。
