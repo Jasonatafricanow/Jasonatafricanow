@@ -2,9 +2,9 @@
 
 [English](README.md) · 联系方式：[JSCSR.Moz@gmail.com](mailto:JSCSR.Moz@gmail.com)
 
-[![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-4%20Live-0A66C2?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers?search=Jasonatafricanow)
+[![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-5%20Live-0A66C2?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers?search=Jasonatafricanow)
 [![PyPI](https://img.shields.io/badge/PyPI-3%20Packages%20Live-3775A9?style=flat-square&logo=pypi&logoColor=white)](https://pypi.org/user/jiasenwang/)
-[![M8ven Verified Publisher](https://img.shields.io/badge/M8ven-Verified%20Publisher%20%C2%B7%205%20Live-059669?style=flat-square)](https://m8ven.ai/publisher/jasonatafricanow)
+[![M8ven Verified Publisher](https://img.shields.io/badge/M8ven-Verified%20Publisher%20%C2%B7%206%20Live-059669?style=flat-square)](https://m8ven.ai/publisher/jasonatafricanow)
 [![Glama Claimed](https://img.shields.io/badge/Glama-4%20Claimed%20MCPs-2563EB?style=flat-square)](https://glama.ai/mcp/servers/@Jasonatafricanow/MR-Mem)
 
 **AI-native 系统架构、本地优先 Agent 基础设施与穿戴边缘终端**，同时深耕**端到端事务型商业软件交付**。
@@ -19,9 +19,9 @@
 
 原始对话留在本地 SQLite WAL 作为事实权威；编译产出的语义块（**SB**）只充当可追溯指针，随时拉回精确原句——零静默覆盖，告别黑盒 RAG。
 
-| AML 2026 记忆治理 | 零泄露遗忘与拒答 | 全赛道实测成本 |
+| AML 2026 第二轮（Full 赛道） | 零泄露遗忘与拒答 | 原始输入语料实测成本 |
 | :---: | :---: | :---: |
-| **并列第 4**（综合 `59.78` · D1 `77.6` / D2 `76.4`） | **`18 / 18`** 同段 `[REDACTED]` 零泄露 · `Abstain F1 = 0.957` | **¥135** 跑完约 3 亿 token（并发搜索 P50 提速 `17.8×`） |
+| **`59.78`** · 距开源第 1（`61.22`）仅 **`1.44` 分** · 距总榜第 2（`64.32`）仅 **`4.54` 分** · **D1/D2 并列第 4** | **`18 / 18`** 同段 `[REDACTED]` 零泄露 · `Abstain F1 = 0.957` | **¥135**（约 ¥0.45/百万原始输入）跑完 **~3 亿原始输入语料 token**（`32` 源 / `6,000+` 实例，非缓存口径） |
 
 <p align="center">
   <a href="https://github.com/Jasonatafricanow/MR-Mem/blob/main/README.zh-CN.md">
@@ -57,7 +57,7 @@
 | **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** | [![PyPI](https://img.shields.io/pypi/v/facetide-mcp?style=flat-square&color=3775A9&label=)](https://pypi.org/project/facetide-mcp/) | 证据驱动的周期个人反思（极简 3 工具闭环 + 四视图工作台） | [PyPI](https://pypi.org/project/facetide-mcp/) · [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Ffacetide-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/facetide-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/facetide-mcp) |
 | **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | [![PyPI](https://img.shields.io/pypi/v/statebar-mcp?style=flat-square&color=3775A9&label=)](https://pypi.org/project/statebar-mcp/) | 零依赖短时当前状态层（确定性对账 + 睡眠生物日语义时间） | [PyPI](https://pypi.org/project/statebar-mcp/) · [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fstatebar-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/statebar-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Statebar-mcp) |
 | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** | [![Release](https://img.shields.io/github/v/release/Jasonatafricanow/Nutrition-Tracker-MCP?style=flat-square&color=0284C7&label=)](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP/releases) | Agent 优先的家庭营养与健康 SQLite 账本（极简 2 工具 + 本地看板） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fnutrition-tracker-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/nutrition-tracker-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Nutrition-Tracker-MCP) |
-| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | [![Release](https://img.shields.io/github/v/release/Jasonatafricanow/miband11-personal-terminal?style=flat-square&color=0284C7&label=)](https://github.com/Jasonatafricanow/miband11-personal-terminal/releases) | 穿戴体征与主动健康 3 工具 MCP（`miband.query / memory / intervene`） | [协议契约与一键演示](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/AI_AGENT_CLOSED_LOOP.md) |
+| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | [![Release](https://img.shields.io/github/v/release/Jasonatafricanow/miband11-personal-terminal?style=flat-square&color=0284C7&label=)](https://github.com/Jasonatafricanow/miband11-personal-terminal/releases) | 穿戴体征与主动健康 3 工具 MCP（`miband.query / memory / intervene`） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fmiband-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/miband11-personal-terminal) · [一键演示](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/AI_AGENT_CLOSED_LOOP.md) |
 
 ---
 
@@ -117,7 +117,7 @@ flowchart TB
 
 | 仓库 | 分层 | 当前阶段 | 公开验证证据与坦诚边界 |
 | --- | --- | --- | --- |
-| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | 记忆与状态 | 生产 sidecar | AML 2026 **59.78**（#26，D1/D2 并列 #4，¥135）；TrueSpan（拒答 `F1=0.957`、`18/18` 零泄露脱敏、`17.8×` 并发提速、`span_assets`、`session_search`、`defer_compile`、`export_timeline` 与 `>110×` `project_tree`），`quality`/`privacy` CI 全绿，PyPI + 官方注册表 + Glama + M8ven Live；Path B 主动灵感仍在静默观测 |
+| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | 记忆与状态 | 生产 sidecar | AML 2026 **59.78**（第一梯队密集区：距开源第 1 `61.22` 仅 `1.44` 分、距总榜第 2 `64.32` 仅 `4.54` 分、D1/D2 并列第 4；单台免费 7.8 GB 机器 **¥135** 跑完 ~3 亿原始输入语料 token）；TrueSpan（拒答 `F1=0.957`、`18/18` 零泄露脱敏、`17.8×` 并发提速、`span_assets`、`session_search`、`defer_compile`、`export_timeline` 与 `>110×` `project_tree`），`quality`/`privacy` CI 全绿，PyPI + 官方注册表 + Glama + M8ven Live；Path B 主动灵感仍在静默观测 |
 | **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | 穿戴边缘 | 每日实机自用 | 无云小米手环 11（`4.100.161`）SPPv2 手机桥 + 睡眠 v2.1（305.4 h 双临床 PSG 验证）+ 自适应 SmartSpO2 + 运动 v3 + 多用户 Clinical Ledger RBAC + 3 工具 `miband-mcp`；**187 单测**（`CI` 全绿）；48–72 h 无 OTA 净续航基线进行中 |
 | **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | 协作编排 | 每日部署后端 | SQLite `BEGIN IMMEDIATE` Schema v31 任务/事件/渐进委派权威（`ADR-0003`）、MR-Mem `task_memory_links` 与 `pipeline_export_timeline`、Statebar DND 桥接、五视图看板、**463 离线单测**（`quality` CI 全绿）、M8ven Live |
 | **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | 记忆与状态 | 日常使用 | 零依赖 MCP stdio + REST 短时状态、严格准入 + TTL 清理 + `/v1/signals`、睡眠生物日、**375 单测**（`CI` + Wheel 冷启动门禁全绿）、PyPI + 官方注册表 + Glama + M8ven Live |

@@ -35,6 +35,7 @@ MCP_REGISTRY_SERVERS = {
     "Statebar-mcp": "statebar-mcp",
     "facetide-mcp": "facetide-mcp",
     "Nutrition-Tracker-MCP": "nutrition-tracker-mcp",
+    "miband11-personal-terminal": "miband-mcp",
 }
 
 

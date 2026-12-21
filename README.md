@@ -2,9 +2,9 @@
 
 [简体中文](README.zh-CN.md) · Contact: [JSCSR.Moz@gmail.com](mailto:JSCSR.Moz@gmail.com)
 
-[![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-4%20Live-0A66C2?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers?search=Jasonatafricanow)
+[![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-5%20Live-0A66C2?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers?search=Jasonatafricanow)
 [![PyPI](https://img.shields.io/badge/PyPI-3%20Packages%20Live-3775A9?style=flat-square&logo=pypi&logoColor=white)](https://pypi.org/user/jiasenwang/)
-[![M8ven Verified Publisher](https://img.shields.io/badge/M8ven-Verified%20Publisher%20%C2%B7%205%20Live-059669?style=flat-square)](https://m8ven.ai/publisher/jasonatafricanow)
+[![M8ven Verified Publisher](https://img.shields.io/badge/M8ven-Verified%20Publisher%20%C2%B7%206%20Live-059669?style=flat-square)](https://m8ven.ai/publisher/jasonatafricanow)
 [![Glama Claimed](https://img.shields.io/badge/Glama-4%20Claimed%20MCPs-2563EB?style=flat-square)](https://glama.ai/mcp/servers/@Jasonatafricanow/MR-Mem)
 
 **AI-native system architecture, local-first agent infrastructure & wearable telemetry** alongside **end-to-end transactional software delivery.**
@@ -19,9 +19,9 @@ One engineering question runs through every repository here: **how stateful syst
 
 Raw human messages stay the factual authority in local SQLite WAL; compiled semantic blocks (**SB**s) act only as traceable pointers back to exact original quotes — zero silent overwrite, zero black-box RAG.
 
-| AML 2026 Governance | Zero-Leak Forgetting | Full Benchmark Cost |
+| AML 2026 Cycle 2 (Full Track) | Zero-Leak Forgetting | Raw Input Corpus Cost |
 | :---: | :---: | :---: |
-| **Tied #4** (`59.78` overall · D1 `77.6` / D2 `76.4`) | **`18 / 18`** co-located `[REDACTED]` · `Abstain F1 = 0.957` | **¥135** across ~300M tokens (`17.8×` search P50 speedup) |
+| **`59.78`** · **1.44 pts off OS #1** (`61.22`) · **4.54 pts off #2** (`64.32`) · **D1/D2 tied #4** | **`18 / 18`** co-located `[REDACTED]` · `Abstain F1 = 0.957` | **¥135** (~¥0.45/1M) across **~300M raw input corpus tokens** (`32` sources, `6,000+` instances) |
 
 <p align="center">
   <a href="https://github.com/Jasonatafricanow/MR-Mem">
@@ -57,7 +57,7 @@ All standalone MCP servers are distributed via **Official MCP Registry** (OIDC +
 | **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** | [![PyPI](https://img.shields.io/pypi/v/facetide-mcp?style=flat-square&color=3775A9&label=)](https://pypi.org/project/facetide-mcp/) | Evidence-backed personal reflection (3-tool loop + 4-view workbench) | [PyPI](https://pypi.org/project/facetide-mcp/) · [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Ffacetide-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/facetide-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/facetide-mcp) |
 | **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | [![PyPI](https://img.shields.io/pypi/v/statebar-mcp?style=flat-square&color=3775A9&label=)](https://pypi.org/project/statebar-mcp/) | Zero-dep short-lived current state (deterministic reconciler + biological day) | [PyPI](https://pypi.org/project/statebar-mcp/) · [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fstatebar-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/statebar-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Statebar-mcp) |
 | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** | [![Release](https://img.shields.io/github/v/release/Jasonatafricanow/Nutrition-Tracker-MCP?style=flat-square&color=0284C7&label=)](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP/releases) | Agent-first household SQLite nutrition ledger (2-tool everyday contract + dashboard) | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fnutrition-tracker-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/nutrition-tracker-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Nutrition-Tracker-MCP) |
-| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | [![Release](https://img.shields.io/github/v/release/Jasonatafricanow/miband11-personal-terminal?style=flat-square&color=0284C7&label=)](https://github.com/Jasonatafricanow/miband11-personal-terminal/releases) | Embedded 3-tool wearable telemetry MCP (`miband.query / memory / intervene`) | [MCP Spec & 1-Command Demo](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/AI_AGENT_CLOSED_LOOP.md) |
+| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | [![Release](https://img.shields.io/github/v/release/Jasonatafricanow/miband11-personal-terminal?style=flat-square&color=0284C7&label=)](https://github.com/Jasonatafricanow/miband11-personal-terminal/releases) | Embedded 3-tool wearable telemetry MCP (`miband.query / memory / intervene`) | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fmiband-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/miband11-personal-terminal) · [1-Cmd Demo](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/AI_AGENT_CLOSED_LOOP.md) |
 
 ---
 
@@ -119,7 +119,7 @@ Each repository maintains explicit maturity labels and open boundaries based on 
 
 | Repository | Layer | Stage | Verified Evidence & Open Boundaries |
 | --- | --- | --- | --- |
-| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | Memory & State | Production sidecar | AML 2026 **59.78** (#26, D1/D2 tied #4, ¥135); TrueSpan (`Abstain F1=0.957`, `18/18` zero-leak redaction, `17.8×` search P50 speedup, `span_assets`, `session_search`, `defer_compile`, `export_timeline` & `>110×` `project_tree`), `quality` & `privacy` CI green, PyPI + Official Registry + Glama + M8ven Live; Path B active inspiration in silent observation |
+| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | Memory & State | Production sidecar | AML 2026 **59.78** (1.44 pts off OS #1 `61.22`, 4.54 pts off #2 `64.32`, D1/D2 tied #4; ¥135 across ~300M raw input corpus tokens on one 7.8 GB VM); TrueSpan (`Abstain F1=0.957`, `18/18` zero-leak redaction, `17.8×` search P50 speedup, `span_assets`, `session_search`, `defer_compile`, `export_timeline` & `>110×` `project_tree`), `quality` & `privacy` CI green, PyPI + Official Registry + Glama + M8ven Live; Path B active inspiration in silent observation |
 | **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | Wearable Edge | Daily personal use | Zero-cloud Mi Band 11 (`4.100.161`) SPPv2 Kotlin bridge + Sleep v2.1 (305.4 h dual PSG audit) + adaptive SmartSpO2 + Pro Sports v3 + multi-user Clinical Ledger RBAC + 3-tool `miband-mcp`; **187 tests** (`CI` green); 48–72 h clean battery baseline in progress |
 | **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | Coordination | Daily deployed backend | SQLite `BEGIN IMMEDIATE` Schema v31 task/event/delegation authority (`ADR-0003`), MR-Mem `task_memory_links` & `pipeline_export_timeline`, Statebar DND bridge, 5-view dashboard, **463 offline tests** (`quality` CI green), M8ven Live |
 | **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | Memory & State | Daily use | Zero-dep MCP stdio + REST short-lived state, strict admission + TTL pruning + `/v1/signals`, sleep-aware biological day, **375 tests** (`CI` + wheel cold-start gate green), PyPI + Official Registry + Glama + M8ven Live |
