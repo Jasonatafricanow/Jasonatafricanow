@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
-"""Verify GitHub Releases, PyPI packages, and Official MCP Registry stay aligned with Profile READMEs."""
+"""Verify GitHub Releases, PyPI packages, and Official MCP Registry stay aligned,
+and confirm Profile READMEs reference every tracked repository (with live version badges)."""
 
 from __future__ import annotations
 
@@ -64,20 +65,22 @@ def main() -> int:
         tag = rel["tag_name"]
         ver = tag.lstrip("v")
 
+        repo_link_re = re.compile(
+            rf"\*\*\[{re.escape(repo)}\]\(https://github\.com/{OWNER}/{re.escape(repo)}"
+        )
         for fname, text in readmes.items():
-            pattern = re.compile(
-                rf"\*\*\[{re.escape(repo)}\]\([^)]+\)\*\*[^\n]*`{re.escape(tag)}`"
-            )
-            if not pattern.search(text):
-                errors.append(
-                    f"{fname}: missing aligned row for {repo} at {tag}"
-                )
+            if not repo_link_re.search(text):
+                errors.append(f"{fname}: missing portfolio entry for {repo}")
 
         if repo in PYPI_PACKAGES:
             pkg = PYPI_PACKAGES[repo]
             pypi_ver = fetch_json(f"https://pypi.org/pypi/{pkg}/json")["info"]["version"]
             if pypi_ver != ver:
                 errors.append(f"PyPI {pkg}: live={pypi_ver} != GitHub release {tag}")
+            badge_snippet = f"img.shields.io/pypi/v/{pkg}"
+            for fname, text in readmes.items():
+                if badge_snippet not in text:
+                    errors.append(f"{fname}: missing dynamic PyPI badge for {pkg}")
 
         if repo in MCP_REGISTRY_SERVERS:
             srv = MCP_REGISTRY_SERVERS[repo]
@@ -87,7 +90,9 @@ def main() -> int:
             )
             reg_ver = reg.get("server", reg).get("version")
             if reg_ver != ver:
-                errors.append(f"Official MCP Registry {srv}: live={reg_ver} != GitHub release {tag}")
+                errors.append(
+                    f"Official MCP Registry {srv}: live={reg_ver} != GitHub release {tag}"
+                )
 
         print(f"OK  {repo:28s} release={tag}")
 
