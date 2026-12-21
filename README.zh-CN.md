@@ -33,7 +33,7 @@ D2     读出开头加一条：【记忆检索的说明：……人自己的说�
        记忆侧只把矛盾摆出来，不替人裁决
 ```
 
-### 2. [miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/README.zh-CN.md) — 无云小米手环 11 个人终端与本地 AI 健康管线（`v2.2.0`）
+### 2. [miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/README.zh-CN.md) — 无云小米手环 11 个人终端与本地 AI 健康管线（`v2.5.1`）
 
 <p align="center">
   <a href="https://github.com/Jasonatafricanow/miband11-personal-terminal">
@@ -41,7 +41,7 @@ D2     读出开头加一条：【记忆检索的说明：……人自己的说�
   </a>
 </p>
 
-基于小米手环 11 原厂固件（`4.100.161`），**零硬刷、零破坏、100% 可一键恢复官方状态**：零依赖 Kotlin SPPv2 手机直连桥、无额外耗电拆包 `SleepDetails v6` **10 ms 逐拍 IBI** 与 **1 Hz 腕动**、**HMM + Viterbi** 睡眠校准经 **PhysioNet Walch（2019，31 例 / 220.4 h 临床 PSG）** 31 折交叉验证、纯 Python 表盘 V2 Lua/LVGL 编译器 + 4 套 Vela 快应用、Google Health Connect v2 同步，以及 6 重护栏保护的极简 3 工具 **`miband-mcp`**（**106** 项单测通过，1 条命令零凭证可复现闭环演示）。
+基于小米手环 11 原厂固件（`4.100.161`），**零硬刷、零破坏、100% 可一键恢复官方状态**：零依赖 Kotlin SPPv2 手机直连桥、无额外耗电拆包 `SleepDetails v6` **10 ms 逐拍 IBI** 与 **1 Hz 腕动**、**睡眠分期算法 v2.1（HMM + Viterbi + 40 ms 光学滑移 SQI）**经 **305.4 h 双临床 PSG 基准（含 PhysioNet Walch 2019）**验证、双档自适应 SmartSpO2 与零耗电 4 信号生病预警、8 年多端主库合拢 + 运动科学栈 v3（`pro_sports.py`）、纯 Python 表盘 V2 Lua/LVGL 编译器 + 4 套 Vela 快应用、多用户 HMAC RBAC Clinical Ledger 看板、Google Health Connect v2 同步，以及 6 重护栏保护的极简 3 工具 **`miband-mcp`**（**187** 项单测通过，1 条命令零凭证可复现闭环演示）。
 
 > **想看真实踩坑与判断依据？** 直接读 **[工程案例集](docs/CASE-STUDIES.zh-CN.md)**：九个真实短案例，逐一还原问题、判断、实测证据与纠正动作。
 
@@ -55,9 +55,9 @@ D2     读出开头加一条：【记忆检索的说明：……人自己的说�
 | --- | --- | --- |
 | **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)**（`v0.4.6`） | 以原话为权威的语义记忆引擎（`memory_add/search/session_search/sleep/discover/purge`） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fmr-mem/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/mr-mem) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/MR-Mem) |
 | **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)**（`v0.6.1`） | 证据驱动的周期个人反思（极简 3 工具闭环 + 四视图工作台） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Ffacetide-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/facetide-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/facetide-mcp) |
-| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)**（`v0.2.0`） | 零依赖短时当前状态层（确定性对账 + 睡眠生物日语义时间） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fstatebar-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/statebar-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Statebar-mcp) |
+| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)**（`v0.2.1`） | 零依赖短时当前状态层（确定性对账 + 睡眠生物日语义时间） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fstatebar-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/statebar-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Statebar-mcp) |
 | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)**（`v5.6.0`） | Agent 优先的家庭营养与健康 SQLite 账本（极简 2 工具 + 本地看板） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fnutrition-tracker-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/nutrition-tracker-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Nutrition-Tracker-MCP) |
-| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)**（`v2.2.0`） | 穿戴体征与主动健康 3 工具 MCP（`miband.query / memory / intervene`） | [协议契约与一键演示](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/AI_AGENT_CLOSED_LOOP.md) |
+| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)**（`v2.5.1`） | 穿戴体征与主动健康 3 工具 MCP（`miband.query / memory / intervene`） | [协议契约与一键演示](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/AI_AGENT_CLOSED_LOOP.md) |
 
 ---
 
@@ -121,7 +121,7 @@ flowchart TB
 | **9 月** | `LCE v1.0.0` 工程封板（139 测试）；`MR-Mem` 从 `Mind-Runtime` 独立拆出 |
 | **10 月** | AML 2026 参赛版本冻结（`feat/aml-20261013`）；启动 `Nutrition-Tracker-MCP` 与 `Atlas` |
 | **11 月** | AML 2026 公开榜 **59.78**（第 26 名，D1/D2 并列第 4）；搭建并部署 `Agent-WorkBench` 与 `facetide-mcp` |
-| **12 月** | **`miband11-personal-terminal v2.2.0`**（无云小米手环 11 SPPv2、10 ms IBI / 1 Hz HMM 睡眠 + PhysioNet 220.4 h 临床 PSG 验证、表盘/4 套快应用、3 工具 MCP）；**`MR-Mem TrueSpan v0.4.1 → v0.4.6`**（零输出拒答门、同段脱敏、三锁并发、`span_assets`、原生 `session_search`、主动拉取/提交睡眠协议与 `>110×` `project_tree` 融合）；**4 个 MCP 仓上架 Official MCP Registry 与 Glama**，**5 仓接入 M8ven Verified Publisher 实时监控** |
+| **12 月** | **`miband11-personal-terminal v2.2.0 → v2.5.1`**（无云小米手环 11 SPPv2、睡眠 v2.1 + 305.4 h 双临床 PSG 验证、自适应 SmartSpO2 与零耗电生病预警、运动科学栈 v3、4 套快应用、多用户 Clinical Ledger RBAC 与 3 工具 MCP）；**`MR-Mem TrueSpan v0.4.1 → v0.4.6`**（零输出拒答门、同段脱敏、三锁并发、`span_assets`、原生 `session_search`、主动拉取/提交睡眠协议与 `>110×` `project_tree` 融合）；**`Agent-WorkBench v0.3.0 → v0.3.1`**（Schema v31、MR-Mem 双流时间线桥接、Statebar DND）；**`Statebar-mcp v0.2.1`**；**4 个 MCP 仓上架 Official MCP Registry 与 Glama**，**5 仓接入 M8ven Verified Publisher 实时监控** |
 
 ---
 
@@ -130,9 +130,9 @@ flowchart TB
 | 仓库 | 分层 | 当前阶段 | 公开验证证据与坦诚边界 |
 | --- | --- | --- | --- |
 | **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | 记忆与状态 | 生产 sidecar（`v0.4.6`） | AML 2026 **59.78**（#26，D1/D2 并列 #4，¥135）；TrueSpan `v0.4.6`（拒答 `F1=0.957`、`18/18` 零泄露脱敏、`17.8×` 并发提速、`span_assets`、`session_search`、`defer_compile`、`export_timeline` 与 `>110×` `project_tree`），`quality`/`privacy` CI 全绿，官方注册表 + Glama + M8ven Live；Path B 主动灵感仍在静默观测 |
-| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | 穿戴边缘 | 每日实机自用（`v2.2.0`） | 无云小米手环 11（`4.100.161`）SPPv2 手机桥 + NAS SQLite + Health Connect v2 + 3 工具 `miband-mcp`；**106 单测** + 220.4 h 临床 PSG 验证；48–72 h 无 OTA 净续航基线与多运动户外 GPS 进行中 |
-| **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | 协作编排 | 每日部署后端（`v0.2.1`） | SQLite `BEGIN IMMEDIATE` 任务/事件/渐进委派权威（`ADR-0003`）、五视图看板、跨设备宿主桥、**329 离线单测**（`quality` CI 全绿）、M8ven Live |
-| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | 记忆与状态 | 日常使用（`v0.2.0`） | 零依赖 MCP stdio + REST 短时状态、睡眠生物日、**346 单测**（`CI` + Wheel 冷启动门禁全绿）、官方注册表 + Glama + M8ven Live |
+| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | 穿戴边缘 | 每日实机自用（`v2.5.1`） | 无云小米手环 11（`4.100.161`）SPPv2 手机桥 + 睡眠 v2.1（305.4 h 双临床 PSG 验证）+ 自适应 SmartSpO2 + 运动 v3 + 多用户 Clinical Ledger RBAC + 3 工具 `miband-mcp`；**187 单测**；48–72 h 无 OTA 净续航基线进行中 |
+| **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | 协作编排 | 每日部署后端（`v0.3.1`） | SQLite `BEGIN IMMEDIATE` Schema v31 任务/事件/渐进委派权威（`ADR-0003`）、MR-Mem `task_memory_links` 与 `pipeline_export_timeline`、Statebar DND 桥接、五视图看板、**463 离线单测**（`quality` CI 全绿）、M8ven Live |
+| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | 记忆与状态 | 日常使用（`v0.2.1`） | 零依赖 MCP stdio + REST 短时状态、严格准入 + TTL 清理 + `/v1/signals`、睡眠生物日、**346 单测**（`CI` + Wheel 冷启动门禁全绿）、官方注册表 + Glama + M8ven Live |
 | **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** | 本地应用 | 已测 MCP + 工作台（`v0.6.1`） | 极简 3 工具个人反思契约 + 四视图 `facetide-web` + 只读 MR-Mem 导出适配（`Python CI` 全绿）；官方注册表 + Glama + M8ven `Code + Sandbox + Live` |
 | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** | 本地应用 | 家庭日常使用（`v5.6.0`） | 2 工具日常契约 + 可选家庭包 + SQLite 看板、**182 单测**（Node 22/24 多时区 CI + Tarball 冷启动门禁全绿）；官方注册表 + Glama + M8ven Live |
 | **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** | 记忆与状态 | 研究运行时 | 持久化 Soul/Body 边界、提交/回滚恢复、只读观察窗（`quality` CI 全绿）；实时因果经验-行为验证开放中 |
@@ -144,6 +144,17 @@ flowchart TB
 | **[TradingWEB](https://github.com/Jasonatafricanow/TradingWEB)** | 商业交付 | 生产向工程 | 店面与运营后台：行锁库存、整数分位金额、RBAC/审计、POS 与迁移准入契约（`CI` 全绿） |
 | **[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS)** | 商业交付 | 功能完备客户端 | 离线优先 Android POS（`client_ref` 幂等、原子退货、交接班现金审计）；首帧 `333 → 274.5 ms`，APK `-59.3%` |
 | **[ShopifyDataBridge](https://github.com/Jasonatafricanow/ShopifyDataBridge)** | 商业交付 | 迁移边界 | 保留稳定 Shopify 源 ID 的鉴权 CSV 迁移发送端，写入完全由接收端把关（`CI` 全绿） |
+
+---
+
+## 开源 Fork 改进与上游贡献
+
+保留的两个公开 Fork 均包含面向日常真实生产痛点的深度系统级改造（非简单克隆）：
+
+| Fork 仓库（上游） | 技术栈 | 核心改造内容与上游贡献 |
+| --- | --- | --- |
+| **[trove](https://github.com/Jasonatafricanow/trove)**（`RAINAZE/trove`，`main` 领先 18 个提交） | Swift · Metal · Rust · Docker | **五阶段架构扩展**（详见 [`CHANGELOG.md`](https://github.com/Jasonatafricanow/trove/blob/main/CHANGELOG.md)）：① 统一 `StorageProvider` 抽象，新增 **SMB NAS、WebDAV（`PROPFIND` + HTTP Range）与 Google Drive（OAuth PKCE + Drive v3 Change-Token 增量同步）** 远程冷源，配跨平台本地盘 `STATE_DIR` 挂载护栏与有界本地 LRU 流式缓存；② **外置 GPU 分类打标工作台**（远端推理协议、动态 SQLite 元数据 Schema 引擎、独立 Docker GPU Worker、Colab L4 24 小时断连安全 SQLite Drive 热备 + vLLM `guided_json` 与原生 macOS UI）；③ 1:1 边界内人像裁切防拉伸、跨 Rust `meta_probe` 与 Swift 64 字节魔数嗅探的伪装后缀动图 WebP/GIF/APNG/AVIF 全链路兼容、同秒 XMP 对账及 Xcode 16.4 / Swift 6.1 BC7 修复。已向上游提 PR：[`RAINAZE/trove#1`](https://github.com/RAINAZE/trove/pull/1)、[`RAINAZE/trove#2`](https://github.com/RAINAZE/trove/pull/2)。 |
+| **[deskflow](https://github.com/Jasonatafricanow/deskflow/tree/perf/png-clipboard-opt)**（`deskflow/deskflow`，分支 `perf/png-clipboard-opt`，标签 `v1.27.0-opt2..opt4`） | C++ · Win32 · OpenSSL TLS 1.3 | **低延迟 Win32 剪贴板与跨机大文件传输改造**（+3,200+ 行 C++ 实现与单测）：① **PNG 剪贴板直通优化**（zlib Level-1 压缩、延迟 DIB 渲染、序号缓存、`BI_BITFIELDS` 直读与 64 KB TLS 分片写，`d0f350d`、`3394ecd`）；② **Win32 混合文件传输**（`8b8cb64`，`MSWindowsFileTransferManager`）：`<= 50 MiB` 走控制通道内联剪贴板传输，`> 50 MiB` 启动**临时本机 TLS 1.3 局域网服务端**（内存态 P-256 ECDSA 证书 + 256 位随机令牌），仅经加密控制通道下发 ~300 字节引用，接收端在独立后台剪贴板线程注册 **Windows 延迟渲染（`CF_HDROP = nullptr`）**——不阻塞键鼠钩子，用户按下 `Ctrl+V` 前零字节传输。 |
 
 ---
 

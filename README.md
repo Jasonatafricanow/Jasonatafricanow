@@ -33,7 +33,7 @@ D2       readout opens with "[Note from the memory search: … the person's own 
          + both quotes; memory shows the conflict and does not pick a winner
 ```
 
-### 2. [miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal) — Cloud-Free Mi Band 11 Terminal & AI Health Pipeline (`v2.2.0`)
+### 2. [miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal) — Cloud-Free Mi Band 11 Terminal & AI Health Pipeline (`v2.5.1`)
 
 <p align="center">
   <a href="https://github.com/Jasonatafricanow/miband11-personal-terminal">
@@ -41,7 +41,7 @@ D2       readout opens with "[Note from the memory search: … the person's own 
   </a>
 </p>
 
-Strictly **non-destructive & 100% reversible** on stock Mi Band 11 firmware (`4.100.161`, zero flashing/rooting): zero-dependency Kotlin SPPv2 Bluetooth bridge, hidden `SleepDetails v6` **10 ms beat-to-beat IBI** & **1 Hz motion** extraction, **HMM + Viterbi** sleep calibration audited on **PhysioNet Walch (2019, N=31 / 220.4 h clinical PSG)**, pure-Python WatchFace V2 Lua/LVGL compiler + 4 Vela QuickApps, Health Connect v2 sync, and a 3-tool **`miband-mcp`** server behind 6-layer guardrails (`106` passing tests, 1-command zero-API-key demo).
+Strictly **non-destructive & 100% reversible** on stock Mi Band 11 firmware (`4.100.161`, zero flashing/rooting): zero-dependency Kotlin SPPv2 Bluetooth bridge, hidden `SleepDetails v6` **10 ms beat-to-beat IBI** & **1 Hz motion** extraction, **Sleep Staging v2.1 (HMM + Viterbi + 40 ms optical-slip SQI)** audited on **305.4 h dual clinical PSG benchmarks (including PhysioNet Walch 2019)**, dual-tier adaptive SmartSpO2 with zero-drain 4-signal illness vigilance, 8-year multi-device archive + Pro Sports v3 (`pro_sports.py`), pure-Python WatchFace V2 Lua/LVGL compiler + 4 Vela QuickApps, multi-user HMAC RBAC Clinical Ledger UI, Health Connect v2 sync, and a 3-tool **`miband-mcp`** server behind 6-layer guardrails (**`187` passing tests**, 1-command zero-API-key demo).
 
 > **Prefer real engineering post-mortems?** Read **[Engineering Case Studies](docs/CASE-STUDIES.md)** — nine concise cases documenting a real failure, the judgment made, the evidence, and what was corrected.
 
@@ -55,9 +55,9 @@ All four standalone MCP servers are live on the **Official MCP Registry** (GHCR 
 | --- | --- | --- |
 | **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** (`v0.4.6`) | Source-backed semantic memory (`memory_add/search/session_search/sleep/discover/purge`) | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fmr-mem/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/mr-mem) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/MR-Mem) |
 | **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** (`v0.6.1`) | Evidence-backed personal reflection (compact 3-tool loop + 4-view workbench) | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Ffacetide-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/facetide-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/facetide-mcp) |
-| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** (`v0.2.0`) | Zero-dep short-lived current state (deterministic reconciliation + biological day) | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fstatebar-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/statebar-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Statebar-mcp) |
+| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** (`v0.2.1`) | Zero-dep short-lived current state (deterministic reconciliation + biological day) | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fstatebar-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/statebar-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Statebar-mcp) |
 | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** (`v5.6.0`) | Agent-first household SQLite nutrition ledger (2-tool everyday contract + dashboard) | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fnutrition-tracker-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/nutrition-tracker-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Nutrition-Tracker-MCP) |
-| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** (`v2.2.0`) | Embedded 3-tool wearable telemetry MCP (`miband.query / memory / intervene`) | [MCP Spec & 1-Command Demo](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/AI_AGENT_CLOSED_LOOP.md) |
+| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** (`v2.5.1`) | Embedded 3-tool wearable telemetry MCP (`miband.query / memory / intervene`) | [MCP Spec & 1-Command Demo](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/AI_AGENT_CLOSED_LOOP.md) |
 
 ---
 
@@ -121,7 +121,7 @@ Shipped continuously every month since May 2026 (earlier local histories were sq
 | **Sep** | `LCE v1.0.0` engineering closure (139 tests); `MR-Mem` extracted as standalone sidecar from `Mind-Runtime` |
 | **Oct** | Frozen AML 2026 submission (`feat/aml-20261013`); launched `Nutrition-Tracker-MCP` & `Atlas` |
 | **Nov** | AML 2026 official leaderboard **59.78** (#26, D1/D2 tied #4); built & deployed `Agent-WorkBench` and `facetide-mcp` |
-| **Dec** | **`miband11-personal-terminal v2.2.0`** (cloud-free Mi Band 11 SPPv2, 10 ms IBI / 1 Hz HMM sleep + PhysioNet 220.4 h PSG audit, Lua watchface & 4 QuickApps, 3-tool MCP); **`MR-Mem TrueSpan v0.4.1 → v0.4.6`** (abstention gate, co-located redaction, three-lock concurrency, `span_assets`, native `session_search`, pull/commit sleep protocol & `>110×` `project_tree` fusion); **4 MCPs published to Official MCP Registry & Glama**, **5 repos M8ven Verified Publisher Live** |
+| **Dec** | **`miband11-personal-terminal v2.2.0 → v2.5.1`** (cloud-free Mi Band 11 SPPv2, Sleep v2.1 + 305.4 h dual PSG audit, adaptive SmartSpO2 & illness vigilance, Pro Sports v3, 4 QuickApps, multi-user Clinical Ledger RBAC & 3-tool MCP); **`MR-Mem TrueSpan v0.4.1 → v0.4.6`** (abstention gate, co-located redaction, three-lock concurrency, `span_assets`, native `session_search`, pull/commit sleep protocol & `>110×` `project_tree` fusion); **`Agent-WorkBench v0.3.0 → v0.3.1`** (Schema v31, MR-Mem timeline bridge, Statebar DND); **`Statebar-mcp v0.2.1`**; **4 MCPs published to Official MCP Registry & Glama**, **5 repos M8ven Verified Publisher Live** |
 
 ---
 
@@ -132,9 +132,9 @@ Each repository maintains explicit maturity labels and open boundaries based on 
 | Repository | Layer | Stage | Verified Evidence & Open Boundaries |
 | --- | --- | --- | --- |
 | **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | Memory & State | Production sidecar (`v0.4.6`) | AML 2026 **59.78** (#26, D1/D2 tied #4, ¥135); TrueSpan `v0.4.6` (`Abstain F1=0.957`, `18/18` zero-leak redaction, `17.8×` search P50 speedup, `span_assets`, `session_search`, `defer_compile`, `export_timeline` & `>110×` `project_tree`), `quality` & `privacy` CI green, Official Registry + Glama + M8ven Live; Path B active inspiration in silent observation |
-| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | Wearable Edge | Daily personal use (`v2.2.0`) | Zero-cloud Mi Band 11 (`4.100.161`) SPPv2 Kotlin bridge + NAS SQLite + Health Connect v2 + 3-tool `miband-mcp`; **106 tests** + PhysioNet Walch 2019 (220.4 h) clinical PSG audit; 48–72 h clean battery baseline & multi-sport outdoor GPS in progress |
-| **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | Coordination | Daily deployed backend (`v0.2.1`) | SQLite `BEGIN IMMEDIATE` task/event/delegation authority (`ADR-0003`), 5-view work/life dashboard, multi-device bridges, **329 offline tests** (`quality` CI green), M8ven Live |
-| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | Memory & State | Daily use (`v0.2.0`) | Zero-dep MCP stdio + REST short-lived state, sleep-aware biological day, **346 tests** (`CI` + wheel cold-start gate green), Official Registry + Glama + M8ven Live |
+| **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | Wearable Edge | Daily personal use (`v2.5.1`) | Zero-cloud Mi Band 11 (`4.100.161`) SPPv2 Kotlin bridge + Sleep v2.1 (305.4 h dual PSG audit) + adaptive SmartSpO2 + Pro Sports v3 + multi-user Clinical Ledger RBAC + 3-tool `miband-mcp`; **187 tests**; 48–72 h clean battery baseline in progress |
+| **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | Coordination | Daily deployed backend (`v0.3.1`) | SQLite `BEGIN IMMEDIATE` Schema v31 task/event/delegation authority (`ADR-0003`), MR-Mem `task_memory_links` & `pipeline_export_timeline`, Statebar DND bridge, 5-view dashboard, **463 offline tests** (`quality` CI green), M8ven Live |
+| **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | Memory & State | Daily use (`v0.2.1`) | Zero-dep MCP stdio + REST short-lived state, strict admission + TTL pruning + `/v1/signals`, sleep-aware biological day, **346 tests** (`CI` + wheel cold-start gate green), Official Registry + Glama + M8ven Live |
 | **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** | Local-First App | Tested MCP + workbench (`v0.6.1`) | Compact 3-tool periodic reflection contract + 4-view `facetide-web` + read-only MR-Mem export adapter (`Python CI` green); Official Registry + Glama + M8ven `Code + Sandbox + Live` |
 | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** | Local-First App | Daily household use (`v5.6.0`) | 2-tool everyday MCP contract + opt-in packs + SQLite dashboard, **182 tests** across Node 22/24 CI & tarball cold-start gate; Official Registry + Glama + M8ven Live |
 | **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** | Memory & State | Research harness | Persistent Soul/Body boundary, commit/abort turn recovery, Observation Window (`quality` CI green); live causal experience-to-behavior validation open |
@@ -146,6 +146,17 @@ Each repository maintains explicit maturity labels and open boundaries based on 
 | **[TradingWEB](https://github.com/Jasonatafricanow/TradingWEB)** | Track 2 Commerce | Operational engineering | Storefront & ops backend: row-locked inventory, integer minor-unit money, RBAC/audit, POS & migration contracts (`CI` green) |
 | **[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS)** | Track 2 Commerce | Feature-complete client | Offline-first Android POS (`client_ref` idempotency, atomic returns, shift cash audit); first frame `333 → 274.5 ms`, APK `-59.3%` |
 | **[ShopifyDataBridge](https://github.com/Jasonatafricanow/ShopifyDataBridge)** | Track 2 Commerce | Migration boundary | Authenticated CSV migration sender preserving stable Shopify source IDs with receiver-owned admission (`CI` green) |
+
+---
+
+## Open-Source Forks & Upstream Contributions
+
+Two retained public forks carry substantive systems engineering extensions built for daily personal production use (rather than cosmetic copies):
+
+| Fork (Upstream) | Stack | Key Fork Improvements & Upstream Links |
+| --- | --- | --- |
+| **[trove](https://github.com/Jasonatafricanow/trove)** (`RAINAZE/trove`, +18 commits on `main`) | Swift · Metal · Rust · Docker | **5-phase architecture extension** ([`CHANGELOG.md`](https://github.com/Jasonatafricanow/trove/blob/main/CHANGELOG.md)): (1) unified `StorageProvider` for **SMB NAS, WebDAV (`PROPFIND` + HTTP Range), and Google Drive (OAuth PKCE + Change-Token sync)** with cross-platform local-only `STATE_DIR` mount guard & bounded LRU media cache; (2) **External GPU Taxonomy & Tagging Workbench** (remote inference protocol, dynamic SQLite schema engine, standalone Docker GPU worker + Colab L4 24h-safe SQLite Drive hot-backup + vLLM `guided_json`, native macOS UI); (3) 1:1 in-bounds face crop fix, disguised/fake-extension animated WebP/GIF/APNG/AVIF support across Rust `meta_probe` & Swift 64-byte magic-header sniffer, same-tick XMP reconcile, and Xcode 16.4 / Swift 6.1 BC7 fixes. Upstream PRs: [`RAINAZE/trove#1`](https://github.com/RAINAZE/trove/pull/1), [`RAINAZE/trove#2`](https://github.com/RAINAZE/trove/pull/2). |
+| **[deskflow](https://github.com/Jasonatafricanow/deskflow/tree/perf/png-clipboard-opt)** (`deskflow/deskflow`, branch `perf/png-clipboard-opt`, tags `v1.27.0-opt2..opt4`) | C++ · Win32 · OpenSSL TLS 1.3 | **Low-latency Win32 clipboard & large-file transfer** (+3.2k LOC C++ + unit tests): (1) direct **PNG clipboard passthrough** with zlib level-1 compression, delayed DIB rendering, sequence caching, direct `BI_BITFIELDS` reading, and 64 KB TLS socket writes (`d0f350d`, `3394ecd`); (2) **hybrid Win32 file transfer** (`8b8cb64`, `MSWindowsFileTransferManager`): inline clipboard transfer for `<= 50 MiB` and an **ephemeral local TLS 1.3 LAN server** (in-memory P-256 ECDSA cert + 256-bit random token) with **Windows delayed rendering (`CF_HDROP = nullptr`)** on a dedicated clipboard thread for `> 50 MiB` — zero hook blocking and zero LAN bytes transferred until `Ctrl+V`. |
 
 ---
 
