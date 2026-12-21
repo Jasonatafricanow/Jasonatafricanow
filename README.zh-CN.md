@@ -14,12 +14,12 @@
 
 ## 从这里开始：两个旗舰代表作
 
-### 1. [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem/blob/main/README.zh-CN.md) — 本地优先、以原话为权威的语义记忆引擎（`v0.4.4`）
+### 1. [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem/blob/main/README.zh-CN.md) — 本地优先、以原话为权威的语义记忆引擎（`v0.4.6`）
 
 原始对话留在本地 SQLite WAL 作为事实权威；编译生成的语义块（**SB**）、时间线（**Line**）与 **LCE** 段始终是可回溯的投影，靠双向索引追回精确原句。
 
 - **公开榜与成本**：AML 2026 第二轮 Full 赛道官方成绩综合 **59.78**（第 **26** 名），记忆治理 **并列第 4**（D1 新值覆盖 `77.6`、D2 矛盾消解 `76.4`），跑完约 3 亿 token 全程仅耗 **¥135**（`feat/aml-20261013`）。
-- **二代 TrueSpan（`v0.4.4`）**：零输出 `gemini-decision-1` 拒答门（`Companion-18` `Abstain F1 = 0.957`、`SLQ-60` 下游读出省 `32.3%` token，单次仅 `$0.00038`）、`Real-30` 上下文压缩 `93.36%`、同段遗忘实体 `[REDACTED]` 脱敏 `18/18` 零泄露、三锁并发拆分使 `sleep()` 负载下搜索 P50 提速 `17.8×`。
+- **二代 TrueSpan（`v0.4.6`）**：零输出 `gemini-decision-1` 拒答门（`Companion-18` `Abstain F1 = 0.957`、`SLQ-60` 下游读出省 `32.3%` token，单次仅 `$0.00038`）、`Real-30` 上下文压缩 `93.36%`、同段遗忘实体 `[REDACTED]` 脱敏 `18/18` 零泄露、三锁并发拆分使 `sleep()` 负载下搜索 P50 提速 `17.8×`，并合流 `v0.4.5–v0.4.6` 的 Gate-2 遗忘补完、零二进制 `span_assets`、原生零 LLM `session_search`、`defer_compile` 快落盘、主动拉取/提交睡眠协议 `/v1/memory/sleep/{prepare,commit}`、向量化 `project_tree`（`>110×` 提速）与 `/v1/memory/export_timeline`。
 
 ```text
 原文   r12 [2026-03-02 10:05 用户] 测试覆盖率现在 65%。
@@ -53,7 +53,7 @@ D2     读出开头加一条：【记忆检索的说明：……人自己的说�
 
 | 服务 | 核心定位 | 机构收录与验证 |
 | --- | --- | --- |
-| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)**（`v0.4.4`） | 以原话为权威的语义记忆引擎（`memory_add/search/sleep/discover/purge`） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fmr-mem/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/mr-mem) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/MR-Mem) |
+| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)**（`v0.4.6`） | 以原话为权威的语义记忆引擎（`memory_add/search/session_search/sleep/discover/purge`） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fmr-mem/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/mr-mem) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/MR-Mem) |
 | **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)**（`v0.6.1`） | 证据驱动的周期个人反思（极简 3 工具闭环 + 四视图工作台） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Ffacetide-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/facetide-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/facetide-mcp) |
 | **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)**（`v0.2.0`） | 零依赖短时当前状态层（确定性对账 + 睡眠生物日语义时间） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fstatebar-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/statebar-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Statebar-mcp) |
 | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)**（`v5.6.0`） | Agent 优先的家庭营养与健康 SQLite 账本（极简 2 工具 + 本地看板） | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fnutrition-tracker-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/nutrition-tracker-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Nutrition-Tracker-MCP) |
@@ -68,7 +68,7 @@ flowchart TB
   subgraph T1["第一条线 · AI-Native 个人系统栈与穿戴边缘"]
     direction TB
     WB["<b>Agent-WorkBench</b><br/>SQL 任务权威 · 渐进委派 · 唤醒账本"]
-    MRM["<b>MR-Mem</b><br/>以原话为权威的语义记忆 · TrueSpan v0.4.4"]
+    MRM["<b>MR-Mem</b><br/>以原话为权威的语义记忆 · TrueSpan v0.4.6"]
     LCE["LCE<br/>纵向认知研究"]
     MR["Mind-Runtime<br/>认知与情感状态运行时"]
     SB["Statebar-mcp<br/>确定性当前状态层"]
@@ -121,7 +121,7 @@ flowchart TB
 | **9 月** | `LCE v1.0.0` 工程封板（139 测试）；`MR-Mem` 从 `Mind-Runtime` 独立拆出 |
 | **10 月** | AML 2026 参赛版本冻结（`feat/aml-20261013`）；启动 `Nutrition-Tracker-MCP` 与 `Atlas` |
 | **11 月** | AML 2026 公开榜 **59.78**（第 26 名，D1/D2 并列第 4）；搭建并部署 `Agent-WorkBench` 与 `facetide-mcp` |
-| **12 月** | **`miband11-personal-terminal v2.2.0`**（无云小米手环 11 SPPv2、10 ms IBI / 1 Hz HMM 睡眠 + PhysioNet 220.4 h 临床 PSG 验证、表盘/4 套快应用、3 工具 MCP）；**`MR-Mem TrueSpan v0.4.1 → v0.4.4`**（零输出拒答门、同段脱敏、三锁并发）；**4 个 MCP 仓上架 Official MCP Registry 与 Glama**，**5 仓接入 M8ven Verified Publisher 实时监控** |
+| **12 月** | **`miband11-personal-terminal v2.2.0`**（无云小米手环 11 SPPv2、10 ms IBI / 1 Hz HMM 睡眠 + PhysioNet 220.4 h 临床 PSG 验证、表盘/4 套快应用、3 工具 MCP）；**`MR-Mem TrueSpan v0.4.1 → v0.4.6`**（零输出拒答门、同段脱敏、三锁并发、`span_assets`、原生 `session_search`、主动拉取/提交睡眠协议与 `>110×` `project_tree` 融合）；**4 个 MCP 仓上架 Official MCP Registry 与 Glama**，**5 仓接入 M8ven Verified Publisher 实时监控** |
 
 ---
 
@@ -129,7 +129,7 @@ flowchart TB
 
 | 仓库 | 分层 | 当前阶段 | 公开验证证据与坦诚边界 |
 | --- | --- | --- | --- |
-| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | 记忆与状态 | 生产 sidecar（`v0.4.4`） | AML 2026 **59.78**（#26，D1/D2 并列 #4，¥135）；TrueSpan `v0.4.4`（拒答 `F1=0.957`、`18/18` 零泄露脱敏、`17.8×` 并发提速），`quality`/`privacy` CI 全绿，官方注册表 + Glama + M8ven Live；Path B 主动灵感仍在静默观测 |
+| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | 记忆与状态 | 生产 sidecar（`v0.4.6`） | AML 2026 **59.78**（#26，D1/D2 并列 #4，¥135）；TrueSpan `v0.4.6`（拒答 `F1=0.957`、`18/18` 零泄露脱敏、`17.8×` 并发提速、`span_assets`、`session_search`、`defer_compile`、`export_timeline` 与 `>110×` `project_tree`），`quality`/`privacy` CI 全绿，官方注册表 + Glama + M8ven Live；Path B 主动灵感仍在静默观测 |
 | **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | 穿戴边缘 | 每日实机自用（`v2.2.0`） | 无云小米手环 11（`4.100.161`）SPPv2 手机桥 + NAS SQLite + Health Connect v2 + 3 工具 `miband-mcp`；**106 单测** + 220.4 h 临床 PSG 验证；48–72 h 无 OTA 净续航基线与多运动户外 GPS 进行中 |
 | **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | 协作编排 | 每日部署后端（`v0.2.1`） | SQLite `BEGIN IMMEDIATE` 任务/事件/渐进委派权威（`ADR-0003`）、五视图看板、跨设备宿主桥、**329 离线单测**（`quality` CI 全绿）、M8ven Live |
 | **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | 记忆与状态 | 日常使用（`v0.2.0`） | 零依赖 MCP stdio + REST 短时状态、睡眠生物日、**346 单测**（`CI` + Wheel 冷启动门禁全绿）、官方注册表 + Glama + M8ven Live |

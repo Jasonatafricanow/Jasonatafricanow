@@ -14,12 +14,12 @@ One core engineering question runs through every repository here: **how stateful
 
 ## Start Here — Two Flagship Systems
 
-### 1. [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) — Local-First, Source-Backed Semantic Memory (`v0.4.4`)
+### 1. [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) — Local-First, Source-Backed Semantic Memory (`v0.4.6`)
 
 Raw human messages stay the factual authority in SQLite WAL; compiled semantic blocks (**SB**s), **Lines**, and **LCE** stretches stay traceable projections with bidirectional pointers back to exact original spans.
 
 - **Public benchmark & cost**: Official AML 2026 Round 2 Full track **59.78** overall (**#26**), **tied #4** on memory governance (D1 override `77.6`, D2 contradiction `76.4`), at **¥135** total spend across ~300M tokens (`feat/aml-20261013`).
-- **Gen-2 TrueSpan (`v0.4.4`)**: Zero-output `gemini-decision-1` abstention gate (`Abstain F1 = 0.957` on `Companion-18`, `-32.3%` readout tokens on `SLQ-60` at `$0.00038`/query), `Real-30` `93.36%` context compression, `18/18` zero-leak co-located `[REDACTED]` forgetting, and `17.8×` concurrent search P50 speedup under `sleep()` load.
+- **Gen-2 TrueSpan (`v0.4.6`)**: Zero-output `gemini-decision-1` abstention gate (`Abstain F1 = 0.957` on `Companion-18`, `-32.3%` readout tokens on `SLQ-60` at `$0.00038`/query), `Real-30` `93.36%` context compression, `18/18` zero-leak co-located `[REDACTED]` forgetting, `17.8×` concurrent search P50 speedup under `sleep()` load, plus `v0.4.5–v0.4.6` Gate-2 forget closure, zero-binary `span_assets`, native zero-LLM `session_search`, `defer_compile` fast WAL persist, pull/commit `/v1/memory/sleep/{prepare,commit}`, vectorized `>110×` `project_tree` fusion, and `/v1/memory/export_timeline`.
 
 ```text
 raw      r12 [2026-03-02 10:05 Person] Test coverage is at 65% now.
@@ -53,7 +53,7 @@ All four standalone MCP servers are live on the **Official MCP Registry** (GHCR 
 
 | Server | Purpose | Registry & Trust Links |
 | --- | --- | --- |
-| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** (`v0.4.4`) | Source-backed semantic memory (`memory_add/search/sleep/discover/purge`) | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fmr-mem/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/mr-mem) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/MR-Mem) |
+| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** (`v0.4.6`) | Source-backed semantic memory (`memory_add/search/session_search/sleep/discover/purge`) | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fmr-mem/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/mr-mem) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/MR-Mem) |
 | **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** (`v0.6.1`) | Evidence-backed personal reflection (compact 3-tool loop + 4-view workbench) | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Ffacetide-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/facetide-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/facetide-mcp) |
 | **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** (`v0.2.0`) | Zero-dep short-lived current state (deterministic reconciliation + biological day) | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fstatebar-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/statebar-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Statebar-mcp) |
 | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** (`v5.6.0`) | Agent-first household SQLite nutrition ledger (2-tool everyday contract + dashboard) | [Official Registry](https://registry.modelcontextprotocol.io/v0.1/servers/io.github.Jasonatafricanow%2Fnutrition-tracker-mcp/versions/latest) · [M8ven](https://m8ven.ai/mcp/jasonatafricanow/nutrition-tracker-mcp) · [Glama](https://glama.ai/mcp/servers/@Jasonatafricanow/Nutrition-Tracker-MCP) |
@@ -68,7 +68,7 @@ flowchart TB
   subgraph T1["Track 1 · AI-Native Personal Stack & Wearable Edge"]
     direction TB
     WB["<b>Agent-WorkBench</b><br/>SQL task authority · delegation · wake ledger"]
-    MRM["<b>MR-Mem</b><br/>source-backed semantic memory · TrueSpan v0.4.4"]
+    MRM["<b>MR-Mem</b><br/>source-backed semantic memory · TrueSpan v0.4.6"]
     LCE["LCE<br/>longitudinal cognition research"]
     MR["Mind-Runtime<br/>cognitive & affective harness"]
     SB["Statebar-mcp<br/>deterministic current state"]
@@ -121,7 +121,7 @@ Shipped continuously every month since May 2026 (earlier local histories were sq
 | **Sep** | `LCE v1.0.0` engineering closure (139 tests); `MR-Mem` extracted as standalone sidecar from `Mind-Runtime` |
 | **Oct** | Frozen AML 2026 submission (`feat/aml-20261013`); launched `Nutrition-Tracker-MCP` & `Atlas` |
 | **Nov** | AML 2026 official leaderboard **59.78** (#26, D1/D2 tied #4); built & deployed `Agent-WorkBench` and `facetide-mcp` |
-| **Dec** | **`miband11-personal-terminal v2.2.0`** (cloud-free Mi Band 11 SPPv2, 10 ms IBI / 1 Hz HMM sleep + PhysioNet 220.4 h PSG audit, Lua watchface & 4 QuickApps, 3-tool MCP); **`MR-Mem TrueSpan v0.4.1 → v0.4.4`** (abstention gate, co-located redaction, three-lock concurrency); **4 MCPs published to Official MCP Registry & Glama**, **5 repos M8ven Verified Publisher Live** |
+| **Dec** | **`miband11-personal-terminal v2.2.0`** (cloud-free Mi Band 11 SPPv2, 10 ms IBI / 1 Hz HMM sleep + PhysioNet 220.4 h PSG audit, Lua watchface & 4 QuickApps, 3-tool MCP); **`MR-Mem TrueSpan v0.4.1 → v0.4.6`** (abstention gate, co-located redaction, three-lock concurrency, `span_assets`, native `session_search`, pull/commit sleep protocol & `>110×` `project_tree` fusion); **4 MCPs published to Official MCP Registry & Glama**, **5 repos M8ven Verified Publisher Live** |
 
 ---
 
@@ -131,7 +131,7 @@ Each repository maintains explicit maturity labels and open boundaries based on 
 
 | Repository | Layer | Stage | Verified Evidence & Open Boundaries |
 | --- | --- | --- | --- |
-| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | Memory & State | Production sidecar (`v0.4.4`) | AML 2026 **59.78** (#26, D1/D2 tied #4, ¥135); TrueSpan `v0.4.4` (`Abstain F1=0.957`, `18/18` zero-leak redaction, `17.8×` search P50 speedup), `quality` & `privacy` CI green, Official Registry + Glama + M8ven Live; Path B active inspiration in silent observation |
+| **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | Memory & State | Production sidecar (`v0.4.6`) | AML 2026 **59.78** (#26, D1/D2 tied #4, ¥135); TrueSpan `v0.4.6` (`Abstain F1=0.957`, `18/18` zero-leak redaction, `17.8×` search P50 speedup, `span_assets`, `session_search`, `defer_compile`, `export_timeline` & `>110×` `project_tree`), `quality` & `privacy` CI green, Official Registry + Glama + M8ven Live; Path B active inspiration in silent observation |
 | **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | Wearable Edge | Daily personal use (`v2.2.0`) | Zero-cloud Mi Band 11 (`4.100.161`) SPPv2 Kotlin bridge + NAS SQLite + Health Connect v2 + 3-tool `miband-mcp`; **106 tests** + PhysioNet Walch 2019 (220.4 h) clinical PSG audit; 48–72 h clean battery baseline & multi-sport outdoor GPS in progress |
 | **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | Coordination | Daily deployed backend (`v0.2.1`) | SQLite `BEGIN IMMEDIATE` task/event/delegation authority (`ADR-0003`), 5-view work/life dashboard, multi-device bridges, **329 offline tests** (`quality` CI green), M8ven Live |
 | **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | Memory & State | Daily use (`v0.2.0`) | Zero-dep MCP stdio + REST short-lived state, sleep-aware biological day, **346 tests** (`CI` + wheel cold-start gate green), Official Registry + Glama + M8ven Live |
