@@ -23,21 +23,6 @@
 
 ---
 
-## 同一条铁律，在六个层级上的同构落地
-
-为什么同时做路由网关、穿戴蓝牙协议、记忆内核、多 Agent 看板、生活应用与线下 POS？因为每一层都在回答同一个本质问题——**谁拥有状态权威、什么只是派生投影、重试与回滚在哪一刻依然合法**：
-
-| 架构层级 | 核心系统矛盾 | 划下的边界契约 | 对应仓库与真实踩坑案例 |
-| :--- | :--- | :--- | :--- |
-| **L0 · 模型与推理底座** | 多供应商限流、流式中断污染输出 | 凭据级健康隔离；流式 fallback **仅在首个客户端分片发出前合法** | **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)** · **[LocalModelService](https://github.com/Jasonatafricanow/LocalModelService)** · [案例 6](docs/CASE-STUDIES.zh-CN.md#6-流式输出里fallback-在哪一刻失去合法性) |
-| **L1 · 物理边缘与感知** | 原厂云端锁死原始传感器且血氧狂掉电 | 零刷机 `SPPv2` 直连夺回原始数据主权 + 6 重安全护栏与 Owner 签发记忆回滚 | **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** · [PSG 临床验证](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/PSG_VALIDATION_REPORT.md) |
-| **L2 · 双态权威内核** | 摘要覆盖事实、矛盾被抹平、遗忘泄露 | **长时记忆**（`MR-Mem`）：SQLite WAL 原文是权威，语义块只是指针；**短时态**（`Statebar`）：模型只提案，Python 对账 + 睡眠生物日裁决 | **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** · **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** · **[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine)** · [案例 1–5, 7](docs/CASE-STUDIES.zh-CN.md) |
-| **L3 · 编排与控制面** | 多 Agent 并发写竞争、中断留下半提交状态 | SQLite `BEGIN IMMEDIATE` 任务/委派权威（`ADR-0003`）+ 显式提交/回滚轮次边界 | **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** · **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** · **[MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat)** · [案例 8](docs/CASE-STUDIES.zh-CN.md#8-一条只在-sqlite-锁下成立的规则) |
-| **L4 · 有界领域应用** | AI 应用擅自覆写用户记录或代人打分 | 修订而非覆盖、照片估算须确认（`Nutrition`）；AI 起草 7+2 证据、**只有人能打分**（`facetide`）；无原文溯源拒绝合并（`Atlas`） | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** · **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** · **[Atlas](https://github.com/Jasonatafricanow/Atlas)** |
-| **Track 2 · 商业事务** | 门店断网成交、重试扣重、脏 CSV 污染库存 | 行锁库存与整数分位金额、离线 `client_ref` 幂等、接收端独占准入写入权 | **[TradingWEB](https://github.com/Jasonatafricanow/TradingWEB)** · **[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS)** · **[ShopifyDataBridge](https://github.com/Jasonatafricanow/ShopifyDataBridge)** · [案例 9](docs/CASE-STUDIES.zh-CN.md#9-离线成交是事实不是待发请求) |
-
----
-
 ## 深水区工程实证（两大旗舰代表作）
 
 架构图只有落到公开榜单、真实硬件噪声与严苛成本里才算算数。以下两个核心仓展示了从顶层契约一路打穿到底层算法与协议的工程深度：
@@ -69,6 +54,21 @@
     <img src="https://raw.githubusercontent.com/Jasonatafricanow/miband11-personal-terminal/main/docs/screenshots/hero-watchface.png" alt="小米手环 11 个人中枢晨雾瓷白自定义表盘" width="760">
   </a>
 </p>
+
+---
+
+## 同一条铁律，在六个层级上的同构落地
+
+展开到全盘视角，这 18 个仓并非互相割裂的副业——每一层都在回答同一个本质问题：**谁拥有状态权威、什么只是派生投影、重试与回滚在哪一刻依然合法**：
+
+| 架构层级 | 核心系统矛盾 | 划下的边界契约 | 对应仓库与真实踩坑案例 |
+| :--- | :--- | :--- | :--- |
+| **L0 · 模型与推理底座** | 多供应商限流、流式中断污染输出 | 凭据级健康隔离；流式 fallback **仅在首个客户端分片发出前合法** | **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)** · **[LocalModelService](https://github.com/Jasonatafricanow/LocalModelService)** · [案例 6](docs/CASE-STUDIES.zh-CN.md#6-流式输出里fallback-在哪一刻失去合法性) |
+| **L1 · 物理边缘与感知** | 原厂云端锁死原始传感器且血氧狂掉电 | 零刷机 `SPPv2` 直连夺回原始数据主权 + 6 重安全护栏与 Owner 签发记忆回滚 | **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** · [PSG 临床验证](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/PSG_VALIDATION_REPORT.md) |
+| **L2 · 双态权威内核** | 摘要覆盖事实、矛盾被抹平、遗忘泄露 | **长时记忆**（`MR-Mem`）：SQLite WAL 原文是权威，语义块只是指针；**短时态**（`Statebar`）：模型只提案，Python 对账 + 睡眠生物日裁决 | **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** · **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** · **[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine)** · [案例 1–5, 7](docs/CASE-STUDIES.zh-CN.md) |
+| **L3 · 编排与控制面** | 多 Agent 并发写竞争、中断留下半提交状态 | SQLite `BEGIN IMMEDIATE` 任务/委派权威（`ADR-0003`）+ 显式提交/回滚轮次边界 | **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** · **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** · **[MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat)** · [案例 8](docs/CASE-STUDIES.zh-CN.md#8-一条只在-sqlite-锁下成立的规则) |
+| **L4 · 有界领域应用** | AI 应用擅自覆写用户记录或代人打分 | 修订而非覆盖、照片估算须确认（`Nutrition`）；AI 起草 7+2 证据、**只有人能打分**（`facetide`）；无原文溯源拒绝合并（`Atlas`） | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** · **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** · **[Atlas](https://github.com/Jasonatafricanow/Atlas)** |
+| **Track 2 · 商业事务** | 门店断网成交、重试扣重、脏 CSV 污染库存 | 行锁库存与整数分位金额、离线 `client_ref` 幂等、接收端独占准入写入权 | **[TradingWEB](https://github.com/Jasonatafricanow/TradingWEB)** · **[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS)** · **[ShopifyDataBridge](https://github.com/Jasonatafricanow/ShopifyDataBridge)** · [案例 9](docs/CASE-STUDIES.zh-CN.md#9-离线成交是事实不是待发请求) |
 
 ---
 

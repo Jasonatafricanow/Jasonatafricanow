@@ -22,7 +22,7 @@
   <!-- Canvas -->
   <rect width="1120" height="696" rx="16" fill="url(#canvasBg)"/>
   <rect width="1120" height="696" rx="16" fill="url(#grid)"/>
-  <rect x="0.75" y="0.75" width="1118.5" height="694.5" rx="15.25" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+  <rect x="0.75" y="0.75" width="1118.5" height="694.5" rx="15.25" fill="none" stroke="#334155" stroke-width="1.5"/>
 
   <!-- Header -->
   <text x="32" y="38" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="800" letter-spacing="-0.01em">SYSTEMATIC ENGINEERING LANDSCAPE · 18 REPOSITORIES, ONE ARCHITECTURE</text>

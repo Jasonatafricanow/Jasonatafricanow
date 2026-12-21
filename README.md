@@ -23,21 +23,6 @@ Every repository here — across a **5-layer local-first personal AI stack**, an
 
 ---
 
-## One Invariant, Six Isomorphic Boundaries
-
-These are not disconnected side projects — each layer solves the same systems problem (**who owns state authority, what may be derived, and when recovery stays legal**) at a different abstraction boundary:
-
-| Layer | Core Systems Tension | Boundary Contract | Repositories & Real Post-Mortems |
-| :--- | :--- | :--- | :--- |
-| **L0 · Inference Plane** | Provider rate limits & mid-stream drops corrupt responses | Credential-scoped health; fallback is legal **only before the first client chunk emits** | **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)** · **[LocalModelService](https://github.com/Jasonatafricanow/LocalModelService)** · [Case 6](docs/CASE-STUDIES.md#6-where-fallback-stops-being-legal-in-a-stream) |
-| **L1 · Physical Edge** | Vendor clouds lock raw wearable data & burn battery | Zero-flash stock `SPPv2` bridge → local SQLite vault + 6-layer guardrails & owner-certified memory writeback | **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** · [PSG Audit](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/PSG_VALIDATION_REPORT.md) |
-| **L2 · Authority Kernel** | LLM summaries drift, hide conflicts & leak forgotten facts | **Long-term** (`MR-Mem`): raw SQLite WAL is authority, blocks stay pointers. **Now** (`Statebar`): models propose, Python reconciler + sleep-aligned biological day decide | **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** · **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** · **[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine)** · [Cases 1–5, 7](docs/CASE-STUDIES.md) |
-| **L3 · Control Plane** | Multi-agent writes & retries race or leave half-committed turns | SQLite `BEGIN IMMEDIATE` task/delegation ledger (`ADR-0003`) + explicit commit/abort turn recovery | **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** · **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** · **[MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat)** · [Case 8](docs/CASE-STUDIES.md#8-a-rule-that-held-only-because-of-sqlites-lock) |
-| **L4 · Domain Surfaces** | AI apps silently overwrite user records or fabricate scores | Revisions over overwrites, photo estimates need approval (`Nutrition`), AI drafts 7+2 but **only the user scores** (`facetide`), no source span = no merge (`Atlas`) | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** · **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** · **[Atlas](https://github.com/Jasonatafricanow/Atlas)** |
-| **Track 2 · Commerce** | Offline checkouts, retries & dirty CSVs corrupt inventory | Row-locked inventory & integer money, offline `client_ref` idempotency, receiver-owned migration admission | **[TradingWEB](https://github.com/Jasonatafricanow/TradingWEB)** · **[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS)** · **[ShopifyDataBridge](https://github.com/Jasonatafricanow/ShopifyDataBridge)** · [Case 9](docs/CASE-STUDIES.md#9-an-offline-sale-is-a-fact-not-a-request) |
-
----
-
 ## Deep-Dive Proof Points (Two Flagships)
 
 Architecture diagrams are cheap unless the bottom layers hold up under real benchmarks, noisy sensors, and strict cost budgets. Two repositories show the engineering depth end-to-end:
@@ -69,6 +54,21 @@ Strictly **non-destructive & 100% reversible** on stock Xiaomi Smart Band 11 fir
     <img src="https://raw.githubusercontent.com/Jasonatafricanow/miband11-personal-terminal/main/docs/screenshots/hero-watchface.png" alt="Personal Hub custom Lua/LVGL watchface on stock Xiaomi Smart Band 11 firmware" width="760">
   </a>
 </p>
+
+---
+
+## One Invariant, Six Isomorphic Boundaries
+
+Across every layer above, the repositories are not disconnected side projects — each solves the same systems problem (**who owns state authority, what may be derived, and when recovery stays legal**) at a different abstraction boundary:
+
+| Layer | Core Systems Tension | Boundary Contract | Repositories & Real Post-Mortems |
+| :--- | :--- | :--- | :--- |
+| **L0 · Inference Plane** | Provider rate limits & mid-stream drops corrupt responses | Credential-scoped health; fallback is legal **only before the first client chunk emits** | **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)** · **[LocalModelService](https://github.com/Jasonatafricanow/LocalModelService)** · [Case 6](docs/CASE-STUDIES.md#6-where-fallback-stops-being-legal-in-a-stream) |
+| **L1 · Physical Edge** | Vendor clouds lock raw wearable data & burn battery | Zero-flash stock `SPPv2` bridge → local SQLite vault + 6-layer guardrails & owner-certified memory writeback | **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** · [PSG Audit](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/PSG_VALIDATION_REPORT.md) |
+| **L2 · Authority Kernel** | LLM summaries drift, hide conflicts & leak forgotten facts | **Long-term** (`MR-Mem`): raw SQLite WAL is authority, blocks stay pointers. **Now** (`Statebar`): models propose, Python reconciler + sleep-aligned biological day decide | **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** · **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** · **[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine)** · [Cases 1–5, 7](docs/CASE-STUDIES.md) |
+| **L3 · Control Plane** | Multi-agent writes & retries race or leave half-committed turns | SQLite `BEGIN IMMEDIATE` task/delegation ledger (`ADR-0003`) + explicit commit/abort turn recovery | **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** · **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** · **[MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat)** · [Case 8](docs/CASE-STUDIES.md#8-a-rule-that-held-only-because-of-sqlites-lock) |
+| **L4 · Domain Surfaces** | AI apps silently overwrite user records or fabricate scores | Revisions over overwrites, photo estimates need approval (`Nutrition`), AI drafts 7+2 but **only the user scores** (`facetide`), no source span = no merge (`Atlas`) | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** · **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** · **[Atlas](https://github.com/Jasonatafricanow/Atlas)** |
+| **Track 2 · Commerce** | Offline checkouts, retries & dirty CSVs corrupt inventory | Row-locked inventory & integer money, offline `client_ref` idempotency, receiver-owned migration admission | **[TradingWEB](https://github.com/Jasonatafricanow/TradingWEB)** · **[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS)** · **[ShopifyDataBridge](https://github.com/Jasonatafricanow/ShopifyDataBridge)** · [Case 9](docs/CASE-STUDIES.md#9-an-offline-sale-is-a-fact-not-a-request) |
 
 ---
 
