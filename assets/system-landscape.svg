@@ -1,0 +1,190 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 696" width="1120" height="696" role="img" aria-label="Jiasen Wang Systematic Engineering Landscape: 5-layer local-first personal AI stack, transactional commerce track, and cross-platform systems forks">
+  <defs>
+    <linearGradient id="canvasBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070C17"/>
+      <stop offset="55%" stop-color="#0B1325"/>
+      <stop offset="100%" stop-color="#080E1C"/>
+    </linearGradient>
+    <linearGradient id="kernelBorder" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#60A5FA"/>
+      <stop offset="100%" stop-color="#A78BFA"/>
+    </linearGradient>
+    <linearGradient id="invBg" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#0F1D36"/>
+      <stop offset="50%" stop-color="#15203B"/>
+      <stop offset="100%" stop-color="#0F1D36"/>
+    </linearGradient>
+    <pattern id="grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#94A3B8" stroke-opacity="0.045" stroke-width="1"/>
+    </pattern>
+  </defs>
+
+  <!-- Canvas -->
+  <rect width="1120" height="696" rx="16" fill="url(#canvasBg)"/>
+  <rect width="1120" height="696" rx="16" fill="url(#grid)"/>
+  <rect x="0.75" y="0.75" width="1118.5" height="694.5" rx="15.25" fill="none" stroke="#1E293B" stroke-width="1.5"/>
+
+  <!-- Header -->
+  <text x="32" y="38" fill="#F8FAFC" font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="19" font-weight="800" letter-spacing="-0.01em">SYSTEMATIC ENGINEERING LANDSCAPE · 18 REPOSITORIES, ONE ARCHITECTURE</text>
+  <text x="32" y="60" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, Segoe UI, Helvetica, Arial, sans-serif" font-size="12.5">Separating replaceable models &amp; noisy physical edges from deterministic state authority — across personal AI infra, commerce, and native systems.</text>
+  <rect x="898" y="20" width="190" height="28" rx="14" fill="#172554" stroke="#3B82F6" stroke-width="1"/>
+  <text x="993" y="38.5" text-anchor="middle" fill="#93C5FD" font-family="ui-monospace, Consolas, monospace" font-size="11" font-weight="700">AUTHORITY-FIRST DESIGN</text>
+
+  <!-- ==================== LEFT MAIN TRACK: 5-LAYER AI STACK ==================== -->
+  <rect x="28" y="80" width="744" height="534" rx="14" fill="#0A1120" stroke="#1E293B" stroke-width="1.2"/>
+  <rect x="44" y="92" width="386" height="22" rx="11" fill="#0F223A" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="237" y="106.5" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700">TRACK 1 · 5-LAYER LOCAL-FIRST PERSONAL AI &amp; DIGITAL TWIN STACK</text>
+  <text x="756" y="106.5" text-anchor="end" fill="#64748B" font-family="ui-monospace, Consolas, monospace" font-size="10">Standalone per layer · Composable via Docker Compose</text>
+
+  <!-- L4: Bounded Domain Surfaces -->
+  <rect x="44" y="124" width="712" height="80" rx="10" fill="#091D1A" stroke="#059669" stroke-opacity="0.65" stroke-width="1.2"/>
+  <rect x="54" y="132" width="28" height="18" rx="4" fill="#065F46"/>
+  <text x="68" y="144.5" text-anchor="middle" fill="#A7F3D0" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="800">L4</text>
+  <text x="90" y="145" fill="#6EE7B7" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700">BOUNDED DOMAIN SURFACES</text>
+  <text x="744" y="145" text-anchor="end" fill="#64748B" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.5">Each surface owns one contract; never overwrites upstream authority</text>
+
+  <rect x="54" y="156" width="224" height="40" rx="7" fill="#0D2823" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="64" y="173" fill="#ECFDF5" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">Nutrition-Tracker-MCP</text>
+  <text x="64" y="189" fill="#A7F3D0" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">2-tool ledger · revisions, photo confirm</text>
+
+  <rect x="288" y="156" width="224" height="40" rx="7" fill="#0D2823" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="298" y="173" fill="#ECFDF5" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">facetide-mcp</text>
+  <text x="298" y="189" fill="#A7F3D0" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">Model drafts 7+2 · only user scores</text>
+
+  <rect x="522" y="156" width="224" height="40" rx="7" fill="#0D2823" stroke="#10B981" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="532" y="173" fill="#ECFDF5" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">Atlas</text>
+  <text x="532" y="189" fill="#A7F3D0" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">Evidence-gated graph · zero corpus</text>
+
+  <!-- Connector L4 -> L3/L2 -->
+  <line x1="110" y1="204" x2="110" y2="222" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.5"/>
+  <line x1="690" y1="204" x2="690" y2="222" stroke="#34D399" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="400" y="216" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="9.5">MCP stdio · read-only exports · summary API</text>
+
+  <!-- L3: Runtime & Multi-Agent Control Plane -->
+  <rect x="44" y="222" width="712" height="80" rx="10" fill="#1E170B" stroke="#D97706" stroke-opacity="0.65" stroke-width="1.2"/>
+  <rect x="54" y="230" width="28" height="18" rx="4" fill="#78350F"/>
+  <text x="68" y="242.5" text-anchor="middle" fill="#FDE68A" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="800">L3</text>
+  <text x="90" y="243" fill="#FCD34D" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700">MULTI-AGENT CONTROL PLANE &amp; COGNITIVE RUNTIME</text>
+  <text x="744" y="243" text-anchor="end" fill="#64748B" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.5">Transactional task coordination, turn recovery &amp; projection</text>
+
+  <rect x="54" y="254" width="268" height="40" rx="7" fill="#2A1F0E" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="64" y="271" fill="#FFFBEB" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">Agent-WorkBench</text>
+  <text x="64" y="287" fill="#FDE68A" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">SQL BEGIN IMMEDIATE authority · Compose hub</text>
+
+  <rect x="332" y="254" width="224" height="40" rx="7" fill="#2A1F0E" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="342" y="271" fill="#FFFBEB" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">Mind-Runtime</text>
+  <text x="342" y="287" fill="#FDE68A" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">Soul/Body boundary · commit/abort turns</text>
+
+  <rect x="566" y="254" width="180" height="40" rx="7" fill="#2A1F0E" stroke="#F59E0B" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="576" y="271" fill="#FFFBEB" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">MR-Habitat</text>
+  <text x="576" y="287" fill="#FDE68A" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">Projection-only 3D presence</text>
+
+  <!-- Connector L3 -> L2 -->
+  <line x1="110" y1="302" x2="110" y2="320" stroke="#F59E0B" stroke-opacity="0.6" stroke-width="1.5"/>
+  <line x1="690" y1="302" x2="690" y2="320" stroke="#F59E0B" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="400" y="314" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="9.5">scoped grants · timeline bridges · DND / current-state queries</text>
+
+  <!-- L2: Dual-Horizon State & Memory Authority Kernel (Hero Layer) -->
+  <rect x="44" y="320" width="712" height="90" rx="10" fill="#0E1A33" stroke="url(#kernelBorder)" stroke-width="1.6"/>
+  <rect x="54" y="329" width="28" height="18" rx="4" fill="#1E3A8A"/>
+  <text x="68" y="341.5" text-anchor="middle" fill="#DBEAFE" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="800">L2</text>
+  <text x="90" y="342" fill="#93C5FD" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="800">DUAL-HORIZON STATE &amp; MEMORY AUTHORITY KERNEL</text>
+  <text x="744" y="342" text-anchor="end" fill="#A5B4FC" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.5">Long-term provenance separated from short-lived state</text>
+
+  <rect x="54" y="354" width="320" height="46" rx="7" fill="#13254A" stroke="#60A5FA" stroke-opacity="0.65" stroke-width="1.1"/>
+  <text x="64" y="372" fill="#F8FAFC" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="800">MR-Mem (Long-Term Authority)</text>
+  <text x="64" y="389" fill="#BFDBFE" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">Raw SQLite WAL + SB pointers · AML 59.78 · ¥135 / 300M</text>
+
+  <rect x="384" y="354" width="222" height="46" rx="7" fill="#12283C" stroke="#38BDF8" stroke-opacity="0.55" stroke-width="1"/>
+  <text x="394" y="372" fill="#F8FAFC" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">Statebar-mcp (Now)</text>
+  <text x="394" y="389" fill="#BAE6FD" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">Sleep-cut biological day · 0-dep gate</text>
+
+  <rect x="616" y="354" width="130" height="46" rx="7" fill="#1C193E" stroke="#A78BFA" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="626" y="372" fill="#EDE9FE" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">LCE</text>
+  <text x="626" y="389" fill="#C4B5FD" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">Longitudinal R&amp;D</text>
+
+  <!-- Connector L1 <-> L2 -->
+  <line x1="110" y1="410" x2="110" y2="428" stroke="#22D3EE" stroke-opacity="0.65" stroke-width="1.5"/>
+  <line x1="690" y1="410" x2="690" y2="428" stroke="#22D3EE" stroke-opacity="0.65" stroke-width="1.5"/>
+  <text x="400" y="422" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="9.5">scoped health memory · physical /purge rollback · live sleep/vitals</text>
+
+  <!-- L1: Physical Edge & Wearable Sovereignty -->
+  <rect x="44" y="428" width="712" height="80" rx="10" fill="#0B1F2C" stroke="#06B6D4" stroke-opacity="0.68" stroke-width="1.2"/>
+  <rect x="54" y="436" width="28" height="18" rx="4" fill="#155E75"/>
+  <text x="68" y="448.5" text-anchor="middle" fill="#CFFAFE" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="800">L1</text>
+  <text x="90" y="449" fill="#67E8F9" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700">PHYSICAL EDGE &amp; WEARABLE SOVEREIGNTY</text>
+  <text x="744" y="449" text-anchor="end" fill="#64748B" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.5">Reclaiming raw hardware signals without vendor clouds or flashing</text>
+
+  <rect x="54" y="460" width="692" height="38" rx="7" fill="#0E2B3B" stroke="#22D3EE" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="66" y="476.5" fill="#ECFEFF" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="800">miband11-personal-terminal</text>
+  <text x="278" y="476.5" fill="#A5F3FC" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.5">Stock FW 4.100.161 · SPPv2 BT · 10ms IBI &amp; 305.4h PSG HMM sleep</text>
+  <text x="66" y="491" fill="#67E8F9" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">Adaptive illness SpO2 · Lua/LVGL watchface compiler + 4 Vela QuickApps · 3-tool governed miband-mcp (6-layer guardrails)</text>
+
+  <!-- Connector L0 -> Stack -->
+  <line x1="110" y1="508" x2="110" y2="526" stroke="#818CF8" stroke-opacity="0.6" stroke-width="1.5"/>
+  <line x1="690" y1="508" x2="690" y2="526" stroke="#818CF8" stroke-opacity="0.6" stroke-width="1.5"/>
+  <text x="400" y="520" text-anchor="middle" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="9.5">OpenAI-compatible inference plane · replaceable models</text>
+
+  <!-- L0: Model & Inference Plane -->
+  <rect x="44" y="526" width="712" height="76" rx="10" fill="#13162D" stroke="#6366F1" stroke-opacity="0.6" stroke-width="1.2"/>
+  <rect x="54" y="534" width="28" height="18" rx="4" fill="#312E81"/>
+  <text x="68" y="546.5" text-anchor="middle" fill="#E0E7FF" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="800">L0</text>
+  <text x="90" y="547" fill="#A5B4FC" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="11.5" font-weight="700">MODEL &amp; INFERENCE INFRASTRUCTURE</text>
+  <text x="744" y="547" text-anchor="end" fill="#64748B" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.5">Replaceable compute never owns business authority</text>
+
+  <rect x="54" y="556" width="356" height="36" rx="7" fill="#1B1F3F" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="64" y="572" fill="#EEF2FF" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">AutoRoute-Gateway</text>
+  <text x="64" y="586" fill="#C7D2FE" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">Credential-scoped health · pre-commit streaming fallback only</text>
+
+  <rect x="420" y="556" width="326" height="36" rx="7" fill="#1B1F3F" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1"/>
+  <text x="430" y="572" fill="#EEF2FF" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="700">LocalModelService</text>
+  <text x="430" y="586" fill="#C7D2FE" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">Local Ollama OpenAI wrapper · loopback auth &amp; isolation</text>
+
+  <!-- ==================== RIGHT WING A: TRANSACTIONAL COMMERCE ==================== -->
+  <rect x="788" y="80" width="304" height="292" rx="14" fill="#0C111E" stroke="#334155" stroke-width="1.2"/>
+  <rect x="802" y="92" width="234" height="22" rx="11" fill="#2A171C" stroke="#FB7185" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="919" y="106.5" text-anchor="middle" fill="#FDA4AF" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700">TRACK 2 · TRANSACTIONAL COMMERCE</text>
+  <text x="804" y="131" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.5">Same state-authority discipline proved in retail:</text>
+
+  <rect x="802" y="144" width="276" height="58" rx="8" fill="#171625" stroke="#FB7185" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="814" y="164" fill="#FFF1F2" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">TradingWEB</text>
+  <text x="814" y="180" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">Single business authority: row-locked stock,</text>
+  <text x="814" y="194" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">integer minor-unit money, RBAC &amp; audit log.</text>
+
+  <line x1="940" y1="202" x2="940" y2="218" stroke="#FB7185" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <rect x="802" y="218" width="276" height="60" rx="8" fill="#171625" stroke="#FB7185" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="814" y="238" fill="#FFF1F2" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">TradingWEB-POS</text>
+  <text x="814" y="254" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">Offline-first Android POS: client_ref idempotency,</text>
+  <text x="814" y="268" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">atomic returns, 274.5ms first frame, APK -59.3%.</text>
+
+  <line x1="940" y1="278" x2="940" y2="294" stroke="#FB7185" stroke-opacity="0.55" stroke-width="1.5"/>
+
+  <rect x="802" y="294" width="276" height="62" rx="8" fill="#171625" stroke="#FB7185" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="814" y="314" fill="#FFF1F2" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">ShopifyDataBridge</text>
+  <text x="814" y="330" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">Authenticated migration sender: parsed != admitted,</text>
+  <text x="814" y="344" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">stable source IDs with receiver-owned writes.</text>
+
+  <!-- ==================== RIGHT WING B: NATIVE SYSTEMS FORKS ==================== -->
+  <rect x="788" y="388" width="304" height="226" rx="14" fill="#0C111E" stroke="#334155" stroke-width="1.2"/>
+  <rect x="802" y="400" width="256" height="22" rx="11" fill="#1E1B3A" stroke="#C084FC" stroke-opacity="0.5" stroke-width="1"/>
+  <text x="930" y="414.5" text-anchor="middle" fill="#E9D5FF" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700">SYSTEMS &amp; CROSS-PLATFORM FORKS</text>
+  <text x="804" y="439" fill="#94A3B8" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.5">Low-level C++, Swift, Rust &amp; GPU engineering:</text>
+
+  <rect x="802" y="452" width="276" height="68" rx="8" fill="#16142A" stroke="#C084FC" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="814" y="472" fill="#FAF5FF" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">deskflow</text>
+  <text x="886" y="472" fill="#D8B4FE" font-family="ui-monospace, Consolas, monospace" font-size="10">C++ · Win32 · TLS 1.3</text>
+  <text x="814" y="489" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">Direct PNG clipboard passthrough + &gt;50 MiB</text>
+  <text x="814" y="504" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">ephemeral TLS LAN server w/ CF_HDROP delay.</text>
+
+  <rect x="802" y="532" width="276" height="68" rx="8" fill="#16142A" stroke="#C084FC" stroke-opacity="0.4" stroke-width="1"/>
+  <text x="814" y="552" fill="#FAF5FF" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">trove</text>
+  <text x="862" y="552" fill="#D8B4FE" font-family="ui-monospace, Consolas, monospace" font-size="10">Swift · Rust · Docker GPU</text>
+  <text x="814" y="569" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">SMB/WebDAV/GDrive StorageProvider, GPU/L4</text>
+  <text x="814" y="584" fill="#CBD5E1" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10">vLLM taxonomy workbench &amp; upstream PRs #1/#2.</text>
+
+  <!-- ==================== BOTTOM INVARIANT BAR ==================== -->
+  <rect x="28" y="630" width="1064" height="46" rx="10" fill="url(#invBg)" stroke="#38BDF8" stroke-opacity="0.35" stroke-width="1"/>
+  <text x="48" y="657" fill="#38BDF8" font-family="ui-monospace, Consolas, monospace" font-size="11.5" font-weight="800">SHARED INVARIANTS</text>
+  <text x="206" y="657" fill="#E2E8F0" font-family="ui-monospace, Consolas, monospace" font-size="11.5">temporary != committed   ·   parsed != admitted   ·   candidate != accepted   ·   projection != source of truth</text>
+</svg>
