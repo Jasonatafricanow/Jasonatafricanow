@@ -11,8 +11,11 @@ import sys
 import urllib.request
 from pathlib import Path
 
-OWNER = "Jasonatafricanow"
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+from check_portfolio_offline import check_offline_parity, load_readmes  # noqa: E402
+
+OWNER = "Jasonatafricanow"
 
 RELEASE_REPOS = [
     "MR-Mem",
@@ -52,13 +55,11 @@ def fetch_json(url: str, *, github: bool = False) -> dict:
 
 
 def main() -> int:
-    readmes = {
-        name: (ROOT / name).read_text(encoding="utf-8")
-        for name in ("README.md", "README.zh-CN.md")
-    }
-    errors: list[str] = []
+    readmes = load_readmes(ROOT)
+    errors: list[str] = check_offline_parity(ROOT, readmes)
+    repos = () if "--offline" in sys.argv[1:] else RELEASE_REPOS
 
-    for repo in RELEASE_REPOS:
+    for repo in repos:
         rel = fetch_json(
             f"https://api.github.com/repos/{OWNER}/{repo}/releases/latest",
             github=True,
@@ -103,7 +104,7 @@ def main() -> int:
             print(f"  - {err}", file=sys.stderr)
         return 1
 
-    print("\nAll portfolio Releases, PyPI packages, MCP Registry entries, and Profile READMEs are aligned.")
+    print("\nAll checked portfolio artifacts and Profile READMEs are aligned.")
     return 0
 
 

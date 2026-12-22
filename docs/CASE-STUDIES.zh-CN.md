@@ -290,7 +290,7 @@ flowchart LR
 ```mermaid
 flowchart LR
   S["离线销售<br/>（货已交出）"] --> Q["收银端队列"]
-  Q --> R补传时库存不足？
+  Q --> R{"补传时库存不足？"}
   R -->|"修复前"| X["订单和付款回滚，<br/>收银端搁置：这笔销售丢了"]:::bad
   R -->|"修复后"| B["照常入账，门店库存可为负"]:::good
   B --> T["inventory_shortfall<br/>待办交给人处理"]
