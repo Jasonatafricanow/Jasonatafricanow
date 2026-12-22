@@ -20,7 +20,9 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.12"
+      - name: Check offline Mermaid and README/SVG parity
+        run: python -B scripts/check_portfolio_offline.py
       - name: Check Releases, PyPI, MCP Registry, and Profile README parity
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-        run: python scripts/check_portfolio_sync.py
+        run: python -B scripts/check_portfolio_sync.py
