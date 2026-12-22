@@ -339,7 +339,7 @@ where the data lives makes it a fact, not a convention.
 ```mermaid
 flowchart LR
   S["Offline sale<br/>(goods handed over)"] --> Q["Till queue"]
-  Q --> RReplay: stock short?
+  Q --> R{"Replay: stock short?"}
   R -->|"before"| X["Order + payment rolled back,<br/>till parks it: sale lost"]:::bad
   R -->|"after"| B["Booked; store stock goes negative"]:::good
   B --> T["inventory_shortfall task<br/>for a person"]

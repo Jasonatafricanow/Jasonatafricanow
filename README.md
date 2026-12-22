@@ -13,7 +13,7 @@ Every repository here — across a **5-layer local-first personal AI stack**, an
 
 ---
 
-## The System Landscape — 18 Repositories, One Architecture
+## The System Landscape — 17 Repositories, One Architecture
 
 <p align="center">
   <img src="assets/system-landscape.svg" alt="Systematic Engineering Landscape: 5-layer local-first personal AI stack (L0–L4), transactional commerce track, and C++/Swift/Rust systems forks" width="960">
