@@ -34,7 +34,7 @@
   <rect x="28" y="80" width="744" height="640" rx="14" fill="#0A1120" stroke="#1E293B" stroke-width="1.2"/>
   <rect x="44" y="92" width="400" height="22" rx="11" fill="#0F223A" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
   <text x="244" y="106.5" text-anchor="middle" fill="#7DD3FC" font-family="ui-monospace, Consolas, monospace" font-size="10.5" font-weight="700">TRACK 1 · 5-LAYER LOCAL-FIRST PERSONAL AI &amp; DIGITAL TWIN STACK</text>
-  <text x="756" y="107" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="10.5">Standalone per layer · Composable via Docker Compose</text>
+  <text x="756" y="107" text-anchor="end" fill="#94A3B8" font-family="ui-monospace, Consolas, monospace" font-size="10.5">Standalone per layer · Core 7-repo Compose hub</text>
 
   <!-- L4: Bounded Domain Surfaces, Unified Gateways & Cognitive Apps (3x2 grid) -->
   <rect x="44" y="124" width="712" height="182" rx="10" fill="#091D1A" stroke="#059669" stroke-opacity="0.7" stroke-width="1.2"/>
@@ -65,7 +65,7 @@
 
   <rect x="404" y="254" width="342" height="42" rx="7" fill="#0D2B28" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.1"/>
   <text x="416" y="271.5" fill="#ECFDF5" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="800">Greystone-Manor</text>
-  <text x="416" y="288" fill="#A7F3D0" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.2">Epistemic game harness · 6 MR-Mem shards, forgets &amp; as_of</text>
+  <text x="416" y="288" fill="#A7F3D0" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.2">Epistemic game · 6 MR-Mem shards + Mind-Runtime</text>
 
   <!-- Connector L4 -> L3/L2 -->
   <line x1="110" y1="306" x2="110" y2="326" stroke="#34D399" stroke-opacity="0.65" stroke-width="1.5"/>
@@ -81,7 +81,7 @@
 
   <rect x="54" y="358" width="286" height="42" rx="7" fill="#2A1F0E" stroke="#F59E0B" stroke-opacity="0.5" stroke-width="1"/>
   <text x="64" y="375.5" fill="#FFFBEB" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">Agent-WorkBench</text>
-  <text x="64" y="392" fill="#FDE68A" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.2">SQL BEGIN IMMEDIATE · ADR-0003/0004 · Compose</text>
+  <text x="64" y="392" fill="#FDE68A" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.2">SQL v33 · ADR-0003/04/08 · 532 tests · Compose</text>
 
   <rect x="350" y="358" width="214" height="42" rx="7" fill="#2A1F0E" stroke="#F59E0B" stroke-opacity="0.5" stroke-width="1"/>
   <text x="360" y="375.5" fill="#FFFBEB" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="700">Mind-Runtime</text>
@@ -130,7 +130,7 @@
   <rect x="54" y="572" width="692" height="39" rx="7" fill="#0E2B3B" stroke="#22D3EE" stroke-opacity="0.5" stroke-width="1"/>
   <text x="66" y="588.5" fill="#ECFEFF" font-family="ui-monospace, Consolas, monospace" font-size="12" font-weight="800">miband11-personal-terminal</text>
   <text x="278" y="588.5" fill="#A5F3FC" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.5">Stock FW 4.100.161 · SPPv2 BT · 10ms IBI &amp; 305.4h PSG HMM sleep</text>
-  <text x="66" y="603.5" fill="#67E8F9" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.2">Adaptive illness SpO2 · Lua/LVGL watchface compiler + 4 Vela QuickApps · 3-tool governed miband-mcp (198 tests)</text>
+  <text x="66" y="603.5" fill="#67E8F9" font-family="ui-sans-serif, -apple-system, Segoe UI, sans-serif" font-size="10.2">Adaptive illness SpO2 · Lua/LVGL watchface compiler + 4 Vela QuickApps · 3-tool governed miband-mcp (201 tests)</text>
 
   <!-- Connector L0 -> Stack -->
   <line x1="110" y1="620" x2="110" y2="640" stroke="#818CF8" stroke-opacity="0.65" stroke-width="1.5"/>

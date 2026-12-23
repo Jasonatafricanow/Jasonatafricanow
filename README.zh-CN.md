@@ -19,7 +19,7 @@
   <img src="assets/system-landscape.svg" alt="系统化开发版图：20 个仓库涵盖 5 层本地优先个人 AI 系统栈（L0–L4）、统一移动/Web 控制面、认知游戏验证基座、事务型商业交付线与底层跨端系统改造" width="960">
 </p>
 
-<sub>主线（Track 1）的每一层均可独立运行，也可在 <a href="https://github.com/Jasonatafricanow/Agent-WorkBench">Agent-WorkBench</a> 中通过 Docker Compose 编排为完整自托管宿主；商业线（Track 2）展示了这套状态权威范式在实体零售场景中的先行验证，原生系统 Fork 则把同样的边界与通路治理思路延伸到跨机剪贴板/文件传输与远程 GPU 媒体索引场景。完整演进见 <a href="ARCHITECTURE-JOURNEY.md">ARCHITECTURE-JOURNEY.md</a>。</sub>
+<sub>主线（Track 1）的每一层均可独立运行；核心 7 仓服务端在 <a href="https://github.com/Jasonatafricanow/Agent-WorkBench">Agent-WorkBench</a> 中通过 Docker Compose 一键编排为常驻本地宿主，边缘穿戴、移动端与认知应用按需接入。商业线（Track 2）展示了这套状态权威范式在实体零售场景中的先行验证，原生系统 Fork 则把同样的边界与通路治理思路延伸到跨机剪贴板/文件传输与远程 GPU 媒体索引场景。完整演进见 <a href="ARCHITECTURE-JOURNEY.md">ARCHITECTURE-JOURNEY.md</a>。</sub>
 
 ---
 
@@ -33,7 +33,7 @@
 
 | AML 2026 第二轮（Full 赛道） | 二代 TrueSpan 盲测实证 | 治理契约与极致成本 |
 | :---: | :---: | :---: |
-| **`59.78`** · 距开源第 1（`61.22`）仅 **`1.44` 分** · 距总榜第 2（`64.32`）仅 **`4.54` 分** · **D1/D2 并列第 4** | `SLQ-60` 双盲 **`82.76%` vs `69.64%`**（`0/60` 过时污染）· `Real-30` 上下文压缩 **`93.36%`**（`28.4k` vs `428k`） | **`18 / 18`** `[REDACTED]` 零泄露 · `Abstain F1: 0.957` · Mode A 内联编译 **`-93.75%`** LLM 调用 · **¥135** / `~3 亿` 原始输入语料 token |
+| **`59.78`**（**#26** · 第一梯队密集区：距开源第 1 `61.22` 仅 **`1.44` 分** · 距总榜第 2 `64.32` 仅 **`4.54` 分** · **D1/D2 并列第 4**） | `SLQ-60` 双盲 **`82.76%` vs `69.64%`**（`0/60` 过时污染）· `Real-30 (n=3)` 上下文压缩 **`93.36%`**（`28.4k` vs `428k`） | **`18 / 18`** `[REDACTED]` 零泄露 · `Abstain F1: 0.957` · Mode A 内联编译 **`-93.75%`** LLM 调用 · **¥135** / `~3 亿` 原始输入语料 token |
 
 <p align="center">
   <a href="https://github.com/Jasonatafricanow/MR-Mem/blob/main/README.zh-CN.md">
@@ -47,7 +47,7 @@
 
 | 零破坏硬件主权 | 双临床 PSG 睡眠验证 | 治理型 AI 闭环 |
 | :---: | :---: | :---: |
-| **零刷机** · 原厂 `4.100.161` · 8 年三端无损主库 | **305.4 h** 双 PSG 基准（Walch 2019 + SLPDB） | **3 工具 `miband-mcp`** · 6 重护栏 · **198 项单测** |
+| **零刷机** · 原厂 `4.100.161` · 8 年三端无损主库 | **305.4 h** 双 PSG 基准（Walch 2019 + SLPDB） | **3 工具 `miband-mcp`** · 6 重护栏 · **201 项单测** |
 
 <p align="center">
   <a href="https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/README.zh-CN.md">
@@ -57,11 +57,11 @@
 
 ### 3. [Greystone-Manor](https://github.com/Jasonatafricanow/Greystone-Manor/blob/main/README.zh-CN.md) [![Release](https://img.shields.io/github/v/release/Jasonatafricanow/Greystone-Manor?style=flat-square&color=0284C7&label=)](https://github.com/Jasonatafricanow/Greystone-Manor/releases) — L4 认知记忆游戏基座参考实现
 
-证明 `MR-Mem` 远不止于聊天 RAG：一款纯本地可玩的本格推理游戏，**6 名嫌疑人严格物理隔离（`per_user` 独立 SQLite 分片）**，每一句谎言、认知修正、红笔指证与不可逆黑笔涂黑全部直接运行在真实 `MR-Mem` 治理原语（`after` / `updates` / `contradicts` / `forgets` / `as_of` / `sleep_prepare`）之上，并配内置 `MR-Mem X-Ray` 实时透视图谱。
+证明 `MR-Mem` + `Mind-Runtime` 远不止于聊天 RAG：一款纯本地可玩的本格推理游戏（`v0.2.0`），**6 名嫌疑人严格物理隔离（`per_user` 独立 SQLite 分片）**，进程内接入 **`Mind-Runtime` + `ActionArbiter`** 驱动嫌疑人自主行动，每一句谎言、认知修正、红笔指证与不可逆黑笔涂黑全部直接运行在真实 `MR-Mem` 治理原语（`after` / `updates` / `contradicts` / `forgets` / `as_of` / `sleep_prepare`）之上，并配内置双页签 **`MR-Mem` + `Mind-Runtime` X-Ray** 实时透视图谱。
 
-| 多租户记忆底座 | 实时可观测性与延迟 | 自动化与盲测验证 |
+| 多租户记忆与心智底座 | 实时可观测性与延迟 | 自动化与盲测验证 |
 | :---: | :---: | :---: |
-| **6 物理隔离 SQLite 分片** · 零修改上游 `MR-Mem` · 中英实时无损切换 | **`< 40 ms`** 内置状态感知引擎（可选挂本地 Ollama）· 四色 `X-Ray` + `as_of` 切片 | **16/16** 真 `MR-Mem` 全分支回归 · 4 轮 Chromium 盲玩压测 |
+| **6 物理隔离 SQLite 分片** + 进程内 `Mind-Runtime` 与 `ActionArbiter` · 零修改上游 · 中英实时切换 | **`< 40 ms`** 内置状态感知引擎（可选挂本地 Ollama）· 双页签 **`MR-Mem` + `Mind-Runtime` X-Ray** + `as_of` | **16 + 9** 真 `MR-Mem` 与 `Mind-Runtime` 对抗回归 · Chromium 盲玩压测 |
 
 <p align="center">
   <a href="https://github.com/Jasonatafricanow/Greystone-Manor/blob/main/README.zh-CN.md">
@@ -88,7 +88,7 @@
 
 ## 对外暴露的标准化 MCP 协议面
 
-系统栈的 L1、L2、L4 共有 5 个独立层对外提供标准 **MCP stdio / OCI** 契约——全部上架 **Official MCP Registry**，Python 服务全量接入 **PyPI OIDC**，并接入 **M8ven Verified Publisher** 与 **Glama** 持续核验：
+系统栈的 L1、L2、L4 共有 5 个独立层对外提供标准 **MCP stdio / OCI** 契约——全部上架 **Official MCP Registry**（`5` 仓），Python 服务全量接入 **PyPI OIDC**（`3` 包），接入 **Glama**（`4` 仓认领）与 **M8ven Verified Publisher**（`6` 仓 Live：下表 `5` 个 MCP 服务端 + **[Agent-WorkBench](https://m8ven.ai/mcp/jasonatafricanow/agent-workbench)**）：
 
 | 分层 | 服务 | 最新版本 | 协议职责 | 机构收录与验证 |
 | :---: | --- | :---: | --- | --- |
@@ -102,7 +102,7 @@
 
 ## 工程治理与反熵增实践
 
-高频率 **AI-Native 开发**如果没有硬门禁兜底，很快就会退化成“不可维护的屎山”。横跨云端、桌面、移动、穿戴与 GPU 推理等全部 20 个仓库，我坚持四条工程纪律：
+**AI 编码 Agent 负责高倍速实现，人类架构师负责状态不变量、失败语义与对抗式验收**——详见 **[9 个真实工程案例](docs/CASE-STUDIES.zh-CN.md)** 中记录的真实线上踩坑、误判与并发竞态。高频率 AI-Native 开发如果没有硬门禁兜底很快就会熵增失控，因此全部 20 个仓库统一执行四条工程纪律：
 
 - **多 Agent 控制面与独立对抗审查**：跨会话任务契约、交付物修订与审批统一走 `Agent-WorkBench`（`ADR-0003` 五级渐进委派 + 分级只读自动审核），告别散落聊天记录的临时协同。
 - **全仓反熵增棘轮与代码信息密度**：通过 `AGENTS.md` 规范、单调收紧的 Ruff/mypy/ESLint 基线、行数与圈复杂度上限及零空 `catch` 门禁，确保所有自有公开仓 CI 持续绿灯。
@@ -120,19 +120,19 @@
 
 | 层级 | 仓库 | 当前阶段 | 公开验证证据与坦诚边界 |
 | :---: | --- | --- | --- |
-| **L2** | **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | 生产 sidecar | AML 2026 **59.78**（第一梯队密集区：距开源第 1 `61.22` 仅 `1.44` 分、距总榜第 2 `64.32` 仅 `4.54` 分、D1/D2 并列第 4；**¥135** 跑完 `~3 亿` 原始输入语料 token）；二代 TrueSpan（`SLQ-60` 盲测 `82.76%` / `0/60` 过时、`Real-30` 压缩 `93.36%`、Mode A 内联 `-93.75%` 编译调用、拒答 `F1=0.957`、`18/18` 零泄露脱敏、`17.8×` 并发提速、`>110×` `project_tree`），`quality`/`privacy` CI 全绿，PyPI + 官方注册表 + Glama + M8ven Live |
+| **L2** | **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** | 生产 sidecar | AML 2026 **59.78**（**#26**，第一梯队密集区：距开源第 1 `61.22` 仅 `1.44` 分、距总榜第 2 `64.32` 仅 `4.54` 分、D1/D2 并列第 4；**¥135** 跑完 `~3 亿` 原始输入语料 token）；二代 TrueSpan（`SLQ-60` 盲测 `82.76%` / `0/60` 过时、`Real-30 (n=3)` 压缩 `93.36%`、Mode A 内联 `-93.75%` 编译调用、拒答 `F1=0.957`、`18/18` 零泄露脱敏、`17.8×` 并发提速、`>110×` `project_tree`），`quality`/`privacy` CI 全绿，PyPI + 官方注册表 + Glama + M8ven Live |
 | **L2** | **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** | 日常使用 | 零依赖 MCP stdio + REST 短时状态、严格准入 + 宿主提取提案 + TTL 清理 + `/v1/signals`、睡眠生物日、**378 单测**（`CI` + Wheel 冷启动门禁全绿）、PyPI + 官方注册表 + Glama + M8ven Live |
 | **L2** | **[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine)** | v1 工程封板 | **360 单测**（`verify.py` / `pytest`）、无未来泄露与负对照验证、保留负结果；后续纵向能力并入 `MR-Mem` 演进 |
-| **L1** | **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | 每日实机自用 | 无云小米手环 11（`4.100.161`）SPPv2 手机桥 + 睡眠 v2.1（305.4 h 双临床 PSG 验证）+ 自适应 SmartSpO2 + 运动 v3 + WatchFace V2 + 4 套快应用 + 多用户 Clinical Ledger RBAC + 3 工具 `miband-mcp`；**198 单测**（`CI` 全绿），官方注册表 + M8ven Live |
-| **L3** | **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | 每日部署控制面 | SQLite `BEGIN IMMEDIATE` Schema v33（`v0.3.1`）任务/事件/渐进委派权威（`ADR-0003` / `ADR-0004`）+ `ADR-0008` `git worktree` 物理隔离与实时机群观测、`MR-Mem` `task_memory_links` 与 `pipeline_export_timeline`、Statebar DND 桥接、五视图看板、7 仓 Docker Compose 总控入口、**463 离线单测**（`quality` CI 全绿）、M8ven Live |
+| **L1** | **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** | 每日实机自用 | 无云小米手环 11（`4.100.161`）SPPv2 手机桥 + 睡眠 v2.1（305.4 h 双临床 PSG 验证）+ 自适应 SmartSpO2 + 运动 v3 + WatchFace V2 + 4 套快应用 + 多用户 Clinical Ledger RBAC + 3 工具 `miband-mcp`；**201 单测**（`CI` 全绿），官方注册表 + M8ven Live |
+| **L3** | **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | 每日部署控制面 | SQLite `BEGIN IMMEDIATE` Schema v33（`v0.3.1`）任务/事件/渐进委派权威（`ADR-0003` / `ADR-0004` / `ADR-0008` `git worktree` 隔离）、`MR-Mem` `task_memory_links` 与 `pipeline_export_timeline`、Statebar DND 桥接、五视图看板、核心 7 仓 Docker Compose 总控入口、**532 离线单测**（`463` 核心 + `53` 宿主 + `16` Node；`quality` CI 全绿）、M8ven Live |
 | **L3** | **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** | 活跃运行时（`v0.3.4`） | 持久化 Soul/Body 边界、提交/回滚恢复、跨重启主动投递账本、只读观察窗、双模接入 `MR-Mem v0.4.6`、**3,524+ 单测**（`quality` / `semantic-delta-host` / `historical-tools` CI 全绿） |
 | **L3** | **[MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat)** | 有界 3D 原型 | 实时 TTL 语义事件驱动的轻量化 3D 空间在场实验（`CI` 全绿）；刻意保持纯投影边界 |
 | **L4** | **[HomeHub-Android](https://github.com/Jasonatafricanow/HomeHub-Android)** | 每日主力移动端（`v1.5.21`） | 5-Tab 原生 Jetpack Compose 客户端 + 单入口 Python 网关 `nas-gateway`（`v1.3.4`）：单 Owner Token + CameraX 扫码挑战登录、局域网 ↔ Tailscale 自动容灾、原生 SSE 智能体对话、Mihomo 代理控制、应用内 noVNC、Health Connect + BLE 手环桥、4 款桌面小组件与 fnOS FPK 门户包（`CI` 全绿：100+ Android + 26 网关单测） |
 | **L4** | **[home-console](https://github.com/Jasonatafricanow/home-console)** | 每日局域网控制面 | Fail-closed Next.js 16 多身份实时对话与 9 模块运维台：与 Telegram 共享实时会话队列、掩码热更 `models.json`、服务端加密保险柜、只读 SQLite StateBar/MR-Mem `/forget` 与 Mihomo YAML 自动备份校验、**149 单测**（`CI` 全绿） |
-| **L4** | **[Greystone-Manor](https://github.com/Jasonatafricanow/Greystone-Manor)** | 可玩参考实现（`v0.2.0`） | 进程内真实 `MR-Mem` + `Mind-Runtime`（`MR`）认知推理游戏基座：6 物理隔离 SQLite 分片、`after`/`updates`/`contradicts`/`forgets`、`[REDACTED]` + `as_of` 双 Tab X-Ray 抽屉、`ActionArbiter`、`A → A'` 毁证守恒、`< 40 ms` 内置引擎（可选挂本地 Ollama）、中英双语实时切换、**16 + 9** 真 `MR-Mem`/`MR` 回归校验（`CI` 全绿） |
+| **L4** | **[Greystone-Manor](https://github.com/Jasonatafricanow/Greystone-Manor)** | 可玩参考实现（`v0.2.0`） | 进程内真实 `MR-Mem` + `Mind-Runtime`（`MR`）+ `ActionArbiter` 认知推理游戏基座：6 物理隔离 SQLite 分片、`after`/`updates`/`contradicts`/`forgets`、`[REDACTED]` + `as_of` 双页签 X-Ray 抽屉、`A → A'` 毁证守恒、`< 40 ms` 内置引擎（可选挂本地 Ollama）、中英双语实时切换、**16 + 9** 真 `MR-Mem`/`MR` 回归校验（`CI` 全绿） |
 | **L4** | **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** | 已测 MCP + 工作台 | 极简 3 工具个人反思契约 + 四视图 `facetide-web` + 只读 MR-Mem v0.2 导出适配、**81 单测**（`Python CI` 全绿）；PyPI + 官方注册表 + Glama + M8ven Live |
 | **L4** | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** | 家庭日常使用 | 2 工具日常契约 + 可选家庭包 + 两步拍照审批 + 可追溯修订 + SQLite 看板、**186 单测**（Node 22/24 多时区 CI + Tarball 冷启动门禁全绿）；官方注册表 + Glama + M8ven Live |
-| **L4** | **[Atlas](https://github.com/Jasonatafricanow/Atlas)** | 无数据语料与原文册 | 证据门禁离线 SQLite 图谱、完整宣纸多透镜界面（`original.html` + SHA-256 `Sealed Folio` 原文册）、MR-Mem 只读读取器、**178 单测** + `quality-and-leak-scan` 零泄漏 CI 全绿 |
+| **L4** | **[Atlas](https://github.com/Jasonatafricanow/Atlas)** | 无数据语料与原文册 | 证据门禁离线 SQLite 图谱、完整宣纸多透镜界面（`original.html` + SHA-256 `Sealed Folio` 原文册）、MR-Mem 只读读取器、**178 Python + 29 UI 单测** + `quality-and-leak-scan` 零泄漏 CI 全绿 |
 | **L0** | **[AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway)** | 基础设施 | 多供应商/多凭证路由（`provider != credential != model`）、流式硬提交边界、Gate D 10/10 验收（`CI` 全绿） |
 | **L0** | **[LocalModelService](https://github.com/Jasonatafricanow/LocalModelService)** | 基础设施 | 面向 Ollama 的本地优先 FastAPI OpenAI 兼容层、fail-closed 回环鉴权与按主隔离会话、**192 单测**（`CI` 全绿） |
 | **T2** | **[TradingWEB](https://github.com/Jasonatafricanow/TradingWEB)** | 生产向工程 | 统一线上商城与运营后台（EN/ZH/PT）：行锁库存、整数分位金额、RBAC/审计、POS 与迁移准入契约（`CI` 全绿） |
@@ -157,7 +157,7 @@
 | **9 月** | `LCE v1.0.0` 工程封板；`MR-Mem` 从 `Mind-Runtime` 独立拆出 |
 | **10 月** | AML 2026 参赛版本冻结（`feat/aml-20261013`）；启动 `Nutrition-Tracker-MCP` 与 `Atlas` |
 | **11 月** | AML 2026 公开榜 **59.78**（距开源第 1 仅 `1.44` 分、D1/D2 并列第 4）；搭建并部署 `Agent-WorkBench` 与 `facetide-mcp` |
-| **12 月** | 交付二代 `MR-Mem` TrueSpan（`v0.4.6`）、`miband11-personal-terminal`（`v2.5.1`，SPPv2 + 睡眠 v2.1 / 305.4 h PSG + 自适应 SmartSpO2 + 3 工具 MCP）、`HomeHub-Android`（`v1.5.21`，统一中枢网关 + 扫码登录 + 5-Tab Compose 原生客户端）、`home-console`（fail-closed 局域网控制面与实时对话台，149 单测）、`Greystone-Manor`（`v0.2.0` `MR-Mem` + `Mind-Runtime` 认知游戏基座）、`Agent-WorkBench`（`v0.3.1` Schema v33 + `ADR-0008`）、`Mind-Runtime`（`v0.3.4`），完成 PyPI OIDC（3 包）、Official MCP Registry（5 仓 Live）、Glama（4 仓认领）、M8ven（6 仓监控）与全仓反熵增加固 |
+| **12 月** | 交付二代 `MR-Mem` TrueSpan（`v0.4.6`）、`miband11-personal-terminal`（`v2.5.1`，SPPv2 + 睡眠 v2.1 / 305.4 h PSG + 自适应 SmartSpO2 + 3 工具 MCP）、`HomeHub-Android`（`v1.5.21`，统一中枢网关 + 扫码登录 + 5-Tab Compose 原生客户端）、`home-console`（fail-closed 局域网控制面与实时对话台，149 单测）、`Greystone-Manor`（`v0.2.0`：`MR-Mem` + `Mind-Runtime` + `ActionArbiter`）、`Agent-WorkBench`（`v0.3.1` Schema v33 / `ADR-0008`，532 单测）、`Mind-Runtime`（`v0.3.4`），完成 PyPI OIDC（3 包）、Official MCP Registry（5 仓 Live）、Glama（4 仓认领）、M8ven（6 仓监控）与全仓反熵增加固 |
 
 </details>
 

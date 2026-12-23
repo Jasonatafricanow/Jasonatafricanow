@@ -27,7 +27,7 @@ When is retry still semantically legal?
 What may be derived without becoming source truth?
 ```
 
-Each layer in Track 1 runs standalone and composes into a self-hosted personal host via Docker Compose in [Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench) (`deploy/compose.stack.yaml`).
+Each layer in Track 1 runs standalone; the core 7-repository server suite composes into a self-hosted personal host via Docker Compose in [Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench) (`deploy/compose.stack.yaml`), while edge, mobile, and cognitive surfaces attach on demand.
 
 ---
 
@@ -89,9 +89,9 @@ Plan windows and snapshot labels align to the user's **sleep-cut biological day*
 
 Retrieving lossy summaries creates silent drift and forget leaks. [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) keeps raw human messages immutable in local SQLite WAL and treats compiled semantic blocks (**SB**s) strictly as lightweight bidirectional pointers to exact source quotes.
 
-- **Gen-1 AML 2026 Cycle 2**: **59.78** overall (`1.44` pts off open-source #1 `61.22`, `4.54` pts off #2 `64.32`, **tied #4** on D1/D2 memory governance), compiled across **~300M raw input corpus tokens** for **¥135** on a single 7.8 GB VM.
+- **Gen-1 AML 2026 Cycle 2**: **59.78** overall (**#26**; tight top tier: `1.44` pts off open-source #1 `61.22`, `4.54` pts off #2 `64.32`, **tied #4** on D1/D2 memory governance), compiled across **~300M raw input corpus tokens** for **¥135** on a single 7.8 GB VM.
 - **Gen-2 TrueSpan architecture**: After empirically disproving HyDE, cross-encoder rerankers, destructive single-block rewrites, and hard truncation, TrueSpan consolidated on single-layer atomic spans with local ONNX zero-distribution geometry and **zero query-time LLM calls**.
-- **Production admission & empirical results**: Mode A host-inline proposals cut compile LLM calls by **`93.75%`** (`96.3%` fast-path admission); `SLQ-60` blind evaluation reached **`82.76%` vs `69.64%`** (`0/60` stale pollution); `Real-30` achieved **`93.36%` context compression** (`28.4k` vs `428k`); co-located redaction passed **`18/18`** with zero leakage (`Abstain F1 = 0.957`); concurrent search sped up **`17.8×`**.
+- **Production admission & empirical results**: Mode A host-inline proposals cut compile LLM calls by **`93.75%`** (`96.3%` fast-path admission); `SLQ-60` blind evaluation reached **`82.76%` vs `69.64%`** (`0/60` stale pollution); `Real-30 (n=3)` achieved **`93.36%` context compression** (`28.4k` vs `428k`); co-located redaction passed **`18/18`** with zero leakage (`Abstain F1 = 0.957`); concurrent search sped up **`17.8×`**.
 
 ### LCE: isolating longitudinal research
 
@@ -105,9 +105,9 @@ Experimental clustering and longitudinal projections were separated into [LCE](h
 
 [Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime) (`3,524+` collected tests) separates the **Soul** (probabilistic model proposing changes) from the **Body** (deterministic Python code owning SQLite facts, state, intents, checkpoints, and a cross-restart proactive delivery ledger). Turns commit or abort atomically, restart validation reconstructs bindings deterministically, the Observation Window stays strictly read-only, and `MR-Mem v0.4.6` plugs in cleanly via inline `<mr_mem_proposal>` fast paths or a `TrueSpan` HTTP sidecar.
 
-### Agent-WorkBench (`v0.3.1`, Schema `v31`)
+### Agent-WorkBench (`v0.3.1`, Schema `v33`)
 
-When an agent session ends, business work continues. [Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench) (`463` offline tests across Python core, wake-runner, and Node host suites) puts tasks, deadlines, dependencies, deliverables, approvals, and **5-level progressive delegation** ([ADR-0003](https://github.com/Jasonatafricanow/Agent-WorkBench/blob/main/docs/ADR-0003-PROGRESSIVE-DELEGATION.md)) under one SQL authority:
+When an agent session ends, business work continues. [Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench) (`532` offline tests: `463` Python core + `53` wake-runner + `16` Node host) puts tasks, deadlines, dependencies, deliverables, approvals, `git worktree` isolation ([ADR-0008](https://github.com/Jasonatafricanow/Agent-WorkBench/blob/main/docs/ADR-0008-WORKTREE-ISOLATION-AND-LIVE-OBSERVABILITY.md)), and **5-level progressive delegation** ([ADR-0003](https://github.com/Jasonatafricanow/Agent-WorkBench/blob/main/docs/ADR-0003-PROGRESSIVE-DELEGATION.md)) under one SQL authority:
 
 ```text
 external event / timer -> WorkBench SQL (tasks, approvals, delegation, outbox)
@@ -130,8 +130,8 @@ Four concurrency invariants that initially held only under SQLite's single-write
 - **[home-console](https://github.com/Jasonatafricanow/home-console)** (`149` tests): Fail-closed Next.js 16 LAN control plane and live multi-agent chat console sharing the same live session queue as Telegram, with masked `models.json` hot-reload, server-side encrypted vault direct-input, read-only SQLite telemetry projections, MR-Mem `/forget` purge coordination, and validated Mihomo YAML backups.
 - **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** (`186` tests): Compresses everyday nutrition tracking to 2 MCP tools (3 read + 6 write intents), enforces two-step photo staging/approval, preserves revision history over overwrites, and keeps missing days `unknown`.
 - **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** (`81` tests): Compresses periodic life reflection to 3 tools (`context` / `draft` / `confirm`); the host LLM organizes sourced observations across 7 domains + 2 axes, while **only the human owner** assigns satisfaction ratings and "enough" boundaries.
-- **[Atlas](https://github.com/Jasonatafricanow/Atlas)** (`178` tests): Data-free corpus framework with strict evidence grounding (fabricated citations reject automatically), pre-commit/CI leak scanning, full multi-lens paper UI (`original.html` + SHA-256 `Sealed Folio`), and a read-only `MR-Mem` reader.
-- **[Greystone-Manor](https://github.com/Jasonatafricanow/Greystone-Manor)** (`v0.1.0`, `16/16` real `MR-Mem` branch checks): Playable local detective game harness proving `MR-Mem` primitives (`per_user` 6-shard isolation, bitemporal `as_of`, `updates`, dual-active `contradicts`, irreversible `forgets` + `[REDACTED]`, and `sleep_prepare`) can directly power complex game mechanics instead of brittle long-context prompt roleplay.
+- **[Atlas](https://github.com/Jasonatafricanow/Atlas)** (`178` Python + `29` UI tests): Data-free corpus framework with strict evidence grounding (fabricated citations reject automatically), pre-commit/CI leak scanning, full multi-lens paper UI (`original.html` + SHA-256 `Sealed Folio`), and a read-only `MR-Mem` reader.
+- **[Greystone-Manor](https://github.com/Jasonatafricanow/Greystone-Manor)** (`v0.2.0`, `16 + 9` real `MR-Mem` & `Mind-Runtime` checks): Playable local detective game harness proving `MR-Mem` primitives (`per_user` 6-shard isolation, bitemporal `as_of`, `updates`, dual-active `contradicts`, irreversible `forgets` + `[REDACTED]`, and `sleep_prepare`) paired with in-process `Mind-Runtime` & `ActionArbiter` can directly power complex game mechanics instead of brittle long-context prompt roleplay.
 
 ---
 
