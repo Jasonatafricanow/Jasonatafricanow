@@ -13,10 +13,10 @@ Every repository here — spanning a **5-layer local-first personal AI stack (L0
 
 ---
 
-## The System Landscape — 18 Repositories, One Architecture
+## The System Landscape — 20 Repositories, One Architecture
 
 <p align="center">
-  <img src="assets/system-landscape.svg" alt="Systematic Engineering Landscape: 18 repositories across 5-layer local-first personal AI stack (L0–L4), cognitive game harness, transactional commerce track, and cross-platform desktop & GPU media forks" width="960">
+  <img src="assets/system-landscape.svg" alt="Systematic Engineering Landscape: 20 repositories across 5-layer local-first personal AI stack (L0–L4), unified mobile/web control surfaces, cognitive game harness, transactional commerce track, and cross-platform desktop & GPU media forks" width="960">
 </p>
 
 <sub>Every layer in Track 1 runs standalone and composes into an always-on local-first host via Docker Compose in <a href="https://github.com/Jasonatafricanow/Agent-WorkBench">Agent-WorkBench</a>. Track 2 proves the same state-authority discipline in physical retail, while the native forks extend cross-device desktop transport and remote-storage / GPU-accelerated media workflows. Full narrative: <a href="ARCHITECTURE-JOURNEY.md">ARCHITECTURE-JOURNEY.md</a>.</sub>
@@ -73,7 +73,7 @@ Built to prove `MR-Mem` goes far beyond chat RAG: a playable local detective mys
 
 ## One Invariant, Six Isomorphic Boundaries
 
-Across every layer above, these 18 repositories are not disconnected side projects — each solves the same systems problem (**who owns state authority, what may be derived, and when recovery stays legal**) at a different abstraction boundary:
+Across every layer above, these 20 repositories are not disconnected side projects — each solves the same systems problem (**who owns state authority, what may be derived, and when recovery stays legal**) at a different abstraction boundary:
 
 | Layer | Core Systems Tension | Boundary Contract | Repositories & Real Post-Mortems |
 | :--- | :--- | :--- | :--- |
@@ -81,7 +81,7 @@ Across every layer above, these 18 repositories are not disconnected side projec
 | **L1 · Physical Edge** | Vendor clouds lock raw wearable data & burn battery | Zero-flash stock `SPPv2` bridge → local SQLite vault + 6-layer guardrails & owner-certified memory writeback | **[miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal)** · [PSG Audit](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/docs/PSG_VALIDATION_REPORT.md) |
 | **L2 · Authority Kernel** | LLM summaries drift, hide conflicts & leak forgotten facts | **Long-term** (`MR-Mem`): raw SQLite WAL is authority, blocks stay pointers. **Now** (`Statebar`): models propose, Python reconciler + sleep-aligned biological day decide | **[MR-Mem](https://github.com/Jasonatafricanow/MR-Mem)** · **[Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp)** · **[LCE](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine)** · [Cases 1–5, 7](docs/CASE-STUDIES.md) |
 | **L3 · Control Plane** | Multi-agent writes & retries race or leave half-committed turns | SQLite `BEGIN IMMEDIATE` task/delegation ledger (`ADR-0003` / `ADR-0004`) + explicit commit/abort turn recovery | **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** · **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** · **[MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat)** · [Case 8](docs/CASE-STUDIES.md#8-a-rule-that-held-only-because-of-sqlites-lock) |
-| **L4 · Domain & Cognitive Apps** | AI apps overwrite records, fake scores, or leak hidden state | Revisions & photo approval (`Nutrition`), AI drafts 7+2 but **only the user scores** (`facetide`), evidence-gated atlas + Sealed Folio (`Atlas`), 6-shard epistemic game harness (`Greystone-Manor`) | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** · **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** · **[Atlas](https://github.com/Jasonatafricanow/Atlas)** · **[Greystone-Manor](https://github.com/Jasonatafricanow/Greystone-Manor)** |
+| **L4 · Surfaces, Gateways & Cognitive Apps** | AI apps leak tokens, overwrite records, fake scores, or split queues | Single-token + QR gateway & LAN/Tailscale failover (`HomeHub-Android`), fail-closed LAN control plane & shared live queue (`home-console`), revisions & photo approval (`Nutrition`), user-only scoring (`facetide`), Sealed Folio (`Atlas`), 6-shard epistemic game harness (`Greystone-Manor`) | **[HomeHub-Android](https://github.com/Jasonatafricanow/HomeHub-Android)** · **[home-console](https://github.com/Jasonatafricanow/home-console)** · **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** · **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** · **[Atlas](https://github.com/Jasonatafricanow/Atlas)** · **[Greystone-Manor](https://github.com/Jasonatafricanow/Greystone-Manor)** |
 | **Track 2 · Commerce** | Offline checkouts, retries & dirty CSVs corrupt inventory | Row-locked inventory & integer money, offline `client_ref` idempotency, receiver-owned migration admission | **[TradingWEB](https://github.com/Jasonatafricanow/TradingWEB)** · **[TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS)** · **[ShopifyDataBridge](https://github.com/Jasonatafricanow/ShopifyDataBridge)** · [Case 9](docs/CASE-STUDIES.md#9-an-offline-sale-is-a-fact-not-a-request) |
 
 ---
@@ -102,7 +102,7 @@ Five standalone layers expose standard **MCP stdio / OCI** contracts — live on
 
 ## How I Build & Govern Software
 
-High-velocity AI-native engineering fails without mechanical guardrails. Across all 18 repositories — spanning cloud, desktop, mobile, wearable, and GPU surfaces — development follows four explicit disciplines:
+High-velocity AI-native engineering fails without mechanical guardrails. Across all 20 repositories — spanning cloud, desktop, mobile, wearable, and GPU surfaces — development follows four explicit disciplines:
 
 - **Multi-Agent Control Plane & Independent Review**: Cross-session task state, deliverables, and approvals run through `Agent-WorkBench` (`ADR-0003` progressive delegation + risk-tiered read-only review), rather than ad-hoc chat logs.
 - **Anti-Entropy Ratchets & Code Density**: Repositories enforce `AGENTS.md` contracts, monotonic Ruff/mypy/ESLint baselines, LOC/complexity caps, and zero empty `catch` blocks — keeping CI green across every owned public repository.
@@ -114,7 +114,7 @@ High-velocity AI-native engineering fails without mechanical guardrails. Across 
 ## Complete Archive — Verification Matrix, Timeline & Systems Forks
 
 <details>
-<summary><strong>Full Portfolio &amp; Verification Matrix (16 Original Repositories by Layer)</strong></summary>
+<summary><strong>Full Portfolio &amp; Verification Matrix (18 Original Repositories by Layer)</strong></summary>
 
 <br>
 
@@ -127,6 +127,8 @@ High-velocity AI-native engineering fails without mechanical guardrails. Across 
 | **L3** | **[Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench)** | Daily deployed control plane | SQLite `BEGIN IMMEDIATE` Schema v31 (`v0.3.1`) task/event/delegation authority (`ADR-0003`, `ADR-0004`), `MR-Mem` `task_memory_links` & `pipeline_export_timeline`, Statebar DND bridge, 5-view dashboard, 7-repo Docker Compose hub, **463 offline tests** (`quality` CI green), M8ven Live |
 | **L3** | **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** | Active runtime (`v0.3.4`) | Persistent Soul/Body boundary, commit/abort turn recovery, cross-restart proactive delivery ledger, read-only Observation Window, dual-mode `MR-Mem v0.4.6` integration, **3,524+ collected tests** (`quality` / `semantic-delta-host` / `historical-tools` CI green) |
 | **L3** | **[MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat)** | Bounded 3D prototype | Procedural spatial presence driven by TTL semantic events (`CI` green); intentionally projection-only |
+| **L4** | **[HomeHub-Android](https://github.com/Jasonatafricanow/HomeHub-Android)** | Daily mobile hub (`v1.5.21`) | 5-Tab Jetpack Compose client + unified Python `nas-gateway` (`v1.3.4`): 1 Owner Token + CameraX QR challenge login, automatic LAN ↔ Tailscale failover, native SSE agent chat, Mihomo proxy control, in-app noVNC overlay, Health Connect + BLE bridge, 4 home-screen widgets & fnOS FPK (`CI` green: 100+ Android + 26 gateway tests) |
+| **L4** | **[home-console](https://github.com/Jasonatafricanow/home-console)** | Daily LAN control plane | Fail-closed Next.js 16 multi-agent chat & 9-module ops console: shared Telegram live queue, masked hot-reload `models.json`, server-side encrypted vault, RO SQLite StateBar/MR-Mem `/forget` & Mihomo YAML rollback backups, **149 tests** (`CI` green) |
 | **L4** | **[Greystone-Manor](https://github.com/Jasonatafricanow/Greystone-Manor)** | Playable reference demo (`v0.1.0`) | In-process `MR-Mem` cognitive detective game harness: 6 isolated SQLite shards, `after`/`updates`/`contradicts`/`forgets`, `[REDACTED]` + `as_of` X-Ray drawer, `A -> A'` conservation, `< 40 ms` built-in engine (+ local Ollama), `zh`/`en` live UI, **16/16** real `MR-Mem` branch checks |
 | **L4** | **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** | Tested MCP + workbench | Compact 3-tool periodic reflection contract + 4-view `facetide-web` + read-only MR-Mem v0.2 export adapter, **81 tests** (`Python CI` green); PyPI + Official Registry + Glama + M8ven Live |
 | **L4** | **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** | Daily household use | 2-tool everyday MCP contract + opt-in packs + two-step photo approval + audited revisions + SQLite dashboard, **186 tests** across Node 22/24 CI & tarball cold-start gate; Official Registry + Glama + M8ven Live |
@@ -155,7 +157,7 @@ Shipped continuously every month since May 2026 (earlier local histories were sq
 | **Sep** | `LCE v1.0.0` engineering closure; `MR-Mem` extracted as standalone sidecar from `Mind-Runtime` |
 | **Oct** | Frozen AML 2026 submission (`feat/aml-20261013`); launched `Nutrition-Tracker-MCP` & `Atlas` |
 | **Nov** | AML 2026 official leaderboard **59.78** (1.44 pts off OS #1, D1/D2 tied #4); built & deployed `Agent-WorkBench` and `facetide-mcp` |
-| **Dec** | Shipped Gen-2 `MR-Mem` TrueSpan (`v0.4.6`), `miband11-personal-terminal` (`v2.5.1`, SPPv2 + Sleep v2.1 / 305.4 h PSG + adaptive SmartSpO2 + 3-tool MCP), `Greystone-Manor` (`v0.1.0` cognitive game harness), `Agent-WorkBench` (`v0.3.1` Schema v31), `Mind-Runtime` (`v0.3.4`), PyPI OIDC (3 packages), Official MCP Registry (5 live), Glama (4 claimed), M8ven Verified Publisher (6 live), and cross-repo anti-entropy hardening |
+| **Dec** | Shipped Gen-2 `MR-Mem` TrueSpan (`v0.4.6`), `miband11-personal-terminal` (`v2.5.1`, SPPv2 + Sleep v2.1 / 305.4 h PSG + adaptive SmartSpO2 + 3-tool MCP), `HomeHub-Android` (`v1.5.21`, unified NAS gateway + QR login + 5-tab Compose client), `home-console` (fail-closed LAN control plane & live chat, 149 tests), `Greystone-Manor` (`v0.1.0` cognitive game harness), `Agent-WorkBench` (`v0.3.1` Schema v31), `Mind-Runtime` (`v0.3.4`), PyPI OIDC (3 packages), Official MCP Registry (5 live), Glama (4 claimed), M8ven Verified Publisher (6 live), and cross-repo anti-entropy hardening |
 
 </details>
 

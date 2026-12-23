@@ -2,7 +2,7 @@
 
 ## What is connected, and what is not
 
-The 18 public repositories span one local-first personal AI & wearable stack (L0–L4), one operational retail commerce suite, and two native systems forks:
+The 20 public repositories span one local-first personal AI & wearable stack (L0–L4, including unified mobile/web control surfaces), one operational retail commerce suite, and two native systems forks:
 
 ```text
 Track 1 — 5-Layer Local-First Personal AI Stack          Track 2 — Operational Commerce
@@ -11,8 +11,9 @@ L1  miband11-personal-terminal (SPPv2 + PSG + MCP)        ├─ TradingWEB-POS 
 L2  MR-Mem (TrueSpan WAL) · Statebar-mcp · LCE            └─ ShopifyDataBridge (CSV sender)
 L3  Agent-WorkBench (SQL control plane)
     Mind-Runtime (Soul/Body) · MR-Habitat (3D)            Native Systems Forks
-L4  Nutrition-Tracker-MCP · facetide-mcp                  deskflow (Win32 clipboard / TLS 1.3)
-    Atlas (multi-lens + Sealed Folio)                     trove (remote storage / GPU vision)
+L4  HomeHub-Android · home-console (mobile/web ops)       deskflow (Win32 clipboard / TLS 1.3)
+    Nutrition-Tracker-MCP · facetide-mcp                  trove (remote storage / GPU vision)
+    Atlas (multi-lens + Sealed Folio)
     Greystone-Manor (epistemic game harness)
 ```
 
@@ -123,8 +124,10 @@ Four concurrency invariants that initially held only under SQLite's single-write
 
 ---
 
-## 6. L4 — Bounded domain surfaces & epistemic application verification
+## 6. L4 — Unified control surfaces, bounded domain apps & epistemic verification
 
+- **[HomeHub-Android](https://github.com/Jasonatafricanow/HomeHub-Android)** (`v1.5.21`, unified `nas-gateway` `v1.3.4`): 5-tab Jetpack Compose hub and single-entry reverse-proxy gateway — one Owner Token + CameraX QR challenge login, automatic LAN ↔ Tailscale failover, native SSE chat, Mihomo proxy exits, in-app noVNC overlay, Health Connect + BLE bridge, 4 widgets, and zero downstream secrets exposed to mobile WebViews.
+- **[home-console](https://github.com/Jasonatafricanow/home-console)** (`149` tests): Fail-closed Next.js 16 LAN control plane and live multi-agent chat console sharing the same live session queue as Telegram, with masked `models.json` hot-reload, server-side encrypted vault direct-input, read-only SQLite telemetry projections, MR-Mem `/forget` purge coordination, and validated Mihomo YAML backups.
 - **[Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP)** (`186` tests): Compresses everyday nutrition tracking to 2 MCP tools (3 read + 6 write intents), enforces two-step photo staging/approval, preserves revision history over overwrites, and keeps missing days `unknown`.
 - **[facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp)** (`81` tests): Compresses periodic life reflection to 3 tools (`context` / `draft` / `confirm`); the host LLM organizes sourced observations across 7 domains + 2 axes, while **only the human owner** assigns satisfaction ratings and "enough" boundaries.
 - **[Atlas](https://github.com/Jasonatafricanow/Atlas)** (`178` tests): Data-free corpus framework with strict evidence grounding (fabricated citations reject automatically), pre-commit/CI leak scanning, full multi-lens paper UI (`original.html` + SHA-256 `Sealed Folio`), and a read-only `MR-Mem` reader.
@@ -144,6 +147,7 @@ Four concurrency invariants that initially held only under SQLite's single-write
 | Long-term memory (`MR-Mem`) | semantic block / vector candidate | immutable raw SQLite WAL + verified governance edges |
 | Cognitive runtime (`Mind-Runtime`) | model reply / `<mr_mem_proposal>` | committed turn state & idempotent proactive ledger |
 | Multi-agent work (`Agent-WorkBench`) | incoming request / agent proposal | SQL task version, evidence-gated transition & delegation ceiling |
+| Control surfaces (`HomeHub-Android`, `home-console`) | browser/WebView session / unverified QR scan | single-token HttpOnly gateway cookie, SHA-256 owner header & server-side secret injection |
 | Domain apps (`Nutrition`, `facetide`, `Atlas`) | photo draft / 7+2 draft / LLM extraction | user-confirmed record / user rating / hash-grounded merge |
 | Game harness (`Greystone-Manor`) | dialogue turn / world tick | 6 isolated `MR-Mem` tenant shards + deterministic `A -> A'` world state |
 
