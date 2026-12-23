@@ -65,7 +65,7 @@ authority*, not to add a filter.
 ## 2. The design said one thing, the readout did another
 
 **Repository:** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
-**Source:** [README](https://github.com/Jasonatafricanow/MR-Mem#aml-2026-results-and-cost),
+**Source:** [BENCHMARKS.md](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/BENCHMARKS.md#1-official-aml-2026-round-2-leaderboard--cost),
 [technical report §5.2](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/TECHNICAL_REPORT.md)
 
 ```mermaid
@@ -251,7 +251,7 @@ fallback **off by default**. Each fix has a regression test.
 ## 7. ¥135 for a 300M-token benchmark
 
 **Repository:** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
-**Source:** [README: results and cost](https://github.com/Jasonatafricanow/MR-Mem#aml-2026-results-and-cost)
+**Source:** [BENCHMARKS.md: AML 2026 results and cost](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/BENCHMARKS.md#1-official-aml-2026-round-2-leaderboard--cost)
 
 ```mermaid
 flowchart LR
@@ -268,7 +268,7 @@ flowchart LR
 ```
 *No compiler model is called at search time; what was understood once is not understood again.*
 
-**Problem.** The AML 2026 Full track is 6,000+ instances, about 300M tokens. The development
+**Problem.** The AML 2026 Full track covers 6,000+ instances and ~300M raw input corpus tokens (non-cached). The development
 estimate for compiling it was ¥3,000–5,000.
 
 **Judgment.** Cost should come from structure, not from doing less:
@@ -279,8 +279,8 @@ estimate for compiling it was ¥3,000–5,000.
 - Windows close at natural breakpoints, two compiler calls each.
 - Search calls no compiler model, and embeddings are cached by text hash.
 
-**Result.** About **¥135** in total (compiler ≈ ¥130, embeddings ≈ ¥5) on a free 7.8 GB
-cloud instance, 31 h 39 min. Overall 59.78, rank 26; memory-governance D1 and D2 both tied
+**Result.** About **¥135** in total (compiler ≈ ¥130, embeddings ≈ ¥5; ~¥0.45 per 1M raw input tokens) on a free 7.8 GB
+cloud instance, 31 h 39 min. Overall **59.78** (top-tier cluster: 1.44 pts off open-source #1 `61.22`, 4.54 pts off #2 `64.32`); memory-governance D1 and D2 both tied
 4th. The configuration is public on
 [`feat/aml-20261013`](https://github.com/Jasonatafricanow/MR-Mem/tree/feat/aml-20261013).
 

@@ -3,7 +3,7 @@
 ## SSOT & Bilingual Parity
 - **Canonical files**: `README.md`, `README.zh-CN.md`, `assets/system-landscape.svg`, `docs/CASE-STUDIES.md`, `docs/CASE-STUDIES.zh-CN.md`.
 - **Bilingual alignment**: Keep EN and ZH documents structurally aligned with identical tracked repository tables and claim metrics.
-- **No hardcoded stale repo counts**: Headline repo totals in `README.md`, `README.zh-CN.md`, and `assets/system-landscape.svg` must match the canonical tracked repo set (currently 17 repos).
+- **No hardcoded stale repo counts**: Headline repo totals in `README.md`, `README.zh-CN.md`, and `assets/system-landscape.svg` must match the canonical tracked repo set (currently 18 repos).
 - **Dynamic versions**: Use live shields.io badges for PyPI/release versions instead of static version strings.
 - **SVG & Mermaid parity**: Every tracked repo must appear in `assets/system-landscape.svg` (`SVG_ALIAS` aware); all `mermaid` flowcharts across `*.md` must have valid node definitions and IDs.
 

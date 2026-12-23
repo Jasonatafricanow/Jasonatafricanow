@@ -20,6 +20,7 @@ OWNER = "Jasonatafricanow"
 RELEASE_REPOS = [
     "MR-Mem",
     "miband11-personal-terminal",
+    "Greystone-Manor",
     "Agent-WorkBench",
     "Statebar-mcp",
     "facetide-mcp",

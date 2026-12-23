@@ -217,7 +217,7 @@ sequenceDiagram
 ## 7. ¥135 跑完 3 亿 token 的评测
 
 **仓库：** [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) ·
-**出处：** [README：结果和成本](https://github.com/Jasonatafricanow/MR-Mem#aml-2026-results-and-cost)
+**出处：** [BENCHMARKS.md：AML 2026 结果与成本](https://github.com/Jasonatafricanow/MR-Mem/blob/main/docs/BENCHMARKS.md#1-official-aml-2026-round-2-leaderboard--cost)
 
 ```mermaid
 flowchart LR
@@ -234,7 +234,7 @@ flowchart LR
 ```
 *检索时不调用编译模型；理解过一次就不再重新理解。*
 
-**问题。** AML 2026 Full 赛道有 6,000 多个实例、约 3 亿 token；开发期估算编译成本 ¥3,000–5,000。
+**问题。** AML 2026 Full 赛道有 6,000 多个实例、约 3 亿原始输入语料 token（非缓存口径）；开发期估算编译成本 ¥3,000–5,000。
 
 **判断。** 成本应来自结构，而不是少做事：
 - 理解过一次就不再重新理解：理解在编译时存下，检索时交出这些产物，而不是每道题让模型重读原文。
@@ -242,8 +242,8 @@ flowchart LR
 - 窗口在自然断点收口，每窗两次编译调用。
 - 检索不调用编译模型，向量按文本哈希缓存。
 
-**结果。** 总花费约 **¥135**（编译约 ¥130、向量约 ¥5），在一台 7.8 GB 内存的免费云实例上跑了 31 小时 39 分。
-综合 59.78，第 26 名；记忆治理 D1、D2 均并列第 4。配置公开在
+**结果。** 总花费约 **¥135**（编译约 ¥130、向量约 ¥5，约 ¥0.45/百万原始输入），在一台 7.8 GB 内存的免费云实例上跑了 31 小时 39 分。
+综合 **59.78**（第一梯队密集区：距开源第 1 `61.22` 仅 `1.44` 分、距总榜第 2 `64.32` 仅 `4.54` 分）；记忆治理 D1、D2 均并列第 4。配置公开在
 [`feat/aml-20261013`](https://github.com/Jasonatafricanow/MR-Mem/tree/feat/aml-20261013)。
 
 ---
