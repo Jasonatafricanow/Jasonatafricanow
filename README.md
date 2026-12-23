@@ -33,7 +33,7 @@ Raw human messages stay immutable in local SQLite WAL; compiled semantic blocks 
 
 | AML 2026 Cycle 2 (Full Track) | Gen-2 TrueSpan Empirical Proof | Governance & Cost Efficiency |
 | :---: | :---: | :---: |
-| **`59.78`** · **1.44 pts off OS #1** (`61.22`) · **4.54 pts off #2** (`64.32`) · **D1/D2 tied #4** | **`82.76%` vs `69.64%`** on `SLQ-60` blind (`0/60` stale pollution) · **`93.36%`** context compression on `Real-30` (`28.4k` vs `428k`) | **`18 / 18`** `[REDACTED]` zero-leak · `Abstain F1:&nbsp;0.957` · Mode A inline **`-93.75%`** compile LLM calls · **¥135** / `~300M` raw input corpus tokens |
+| **`59.78`** · **1.44 pts off OS #1** (`61.22`) · **4.54 pts off #2** (`64.32`) · **D1/D2 tied #4** | **`82.76%` vs `69.64%`** on `SLQ-60` blind (`0/60` stale pollution) · **`93.36%`** context compression on `Real-30` (`28.4k` vs `428k`) | **`18 / 18`** `[REDACTED]` zero-leak · `Abstain F1: 0.957` · Mode A inline **`-93.75%`** compile LLM calls · **¥135** / `~300M` raw input corpus tokens |
 
 <p align="center">
   <a href="https://github.com/Jasonatafricanow/MR-Mem">
