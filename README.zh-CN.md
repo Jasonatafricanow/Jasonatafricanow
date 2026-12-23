@@ -1,6 +1,6 @@
 # Jiasen Wang
 
-[English](README.md) · 联系方式：[JSCSR.Moz@gmail.com](mailto:JSCSR.Moz@gmail.com) · [系统架构演进笔记](ARCHITECTURE-JOURNEY.md) · [9 个真实工程案例](docs/CASE-STUDIES.zh-CN.md)
+[English](README.md) · 联系方式：[JSCSR.Moz@gmail.com](mailto:JSCSR.Moz@gmail.com) · [系统架构演进笔记](ARCHITECTURE-JOURNEY.md) · [9 个真实工程案例](docs/CASE-STUDIES.zh-CN.md) · [LLM 阅读导览 (`llms.txt`)](llms.txt)
 
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-5%20Live-0A66C2?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers?search=Jasonatafricanow)
 [![PyPI](https://img.shields.io/badge/PyPI-3%20Packages%20Live-3775A9?style=flat-square&logo=pypi&logoColor=white)](https://pypi.org/user/jiasenwang/)
@@ -9,17 +9,27 @@
 
 **以“状态权威与边界契约”为核心的 AI-Native 系统架构师——构建本地优先 AI 基础设施、穿戴边缘终端、认知记忆应用、事务型商业系统与跨端系统改造。**
 
-这里的 20 个公开仓库并非零散的副业项目，而是**同一套系统工程范式**在四条维度上的完整展开（**5 层本地优先个人 AI 栈 L0–L4 + 统一移动/Web 控制面与认知游戏基座 + 端到端商业事务与离线 POS + 跨端桌面传输与 GPU 媒体系统改造**）：**把不可靠边缘与概率性模型能力，同确定性事实权威彻底解耦。**
+这 20 个仓（18 个原创工程项目 + 2 个深度系统改造 Fork）并非零散的副业项目，而是**同一套系统工程范式**在四条维度上的完整展开（**5 层本地优先个人 AI 栈 L0–L4 + 统一移动/Web 控制面与认知游戏基座 + 端到端商业事务与离线 POS + 跨端桌面传输与 GPU 媒体系统改造**）：**把不可靠边缘与概率性模型能力，同确定性事实权威彻底解耦。**
 
 ---
 
 ## 系统化开发版图：20 个仓库，一套分层架构
+
+> **公开仓库口径说明**：账号下共 **21 个 GitHub 公开仓库** = **18 个原创工程项目** + **2 个深度原生系统 Fork**（`deskflow`、`trove`）+ **1 个 Profile 主页仓**（`Jasonatafricanow`，即本页）。下方架构版图映射全部 **20 个工程代码仓**（18 原创 + 2 Fork）。
 
 <p align="center">
   <img src="assets/system-landscape.svg" alt="系统化开发版图：20 个仓库涵盖 5 层本地优先个人 AI 系统栈（L0–L4）、统一移动/Web 控制面、认知游戏验证基座、事务型商业交付线与底层跨端系统改造" width="960">
 </p>
 
 <sub>主线（Track 1）的每一层均可独立运行；核心 7 仓服务端在 <a href="https://github.com/Jasonatafricanow/Agent-WorkBench">Agent-WorkBench</a> 中通过 Docker Compose 一键编排为常驻本地宿主，边缘穿戴、移动端与认知应用按需接入。商业线（Track 2）展示了这套状态权威范式在实体零售场景中的先行验证，原生系统 Fork 则把同样的边界与通路治理思路延伸到跨机剪贴板/文件传输与远程 GPU 媒体索引场景。完整演进见 <a href="ARCHITECTURE-JOURNEY.md">ARCHITECTURE-JOURNEY.md</a>。</sub>
+
+### 核心实证速览（首屏直达，无需展开折叠）
+
+| 验证维度 | 公开可复核实证 |
+| :--- | :--- |
+| **离线单测与 CI 规模** | 下方验证矩阵 13 个已计套组合计 **`6,040+` 项已验证离线测试**——其中 **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** 独占 **`3,524+` 项采集单测**（3 条绿灯 CI 工作流：`quality` / `semantic-delta-host` / `historical-tools`），其余覆盖 `Agent-WorkBench`（`532`）、`Statebar-mcp`（`378`）、`LCE`（`360`）、`Atlas`（`207`）、`miband11`（`201`）、`LocalModelService`（`192`）、`Nutrition-Tracker-MCP`（`186`）、`home-console`（`149`）、`HomeHub-Android`（`126+`）、`facetide-mcp`（`81`）、`ShopifyDataBridge`（`79`）与 `Greystone-Manor`（`25`），另有 `MR-Mem`、`AutoRoute-Gateway`、`MR-Habitat`、`TradingWEB`、`TradingWEB-POS` 的 CI 自动化套件。**全部 18 个原创公开仓 CI 全绿**（不混算 `deskflow`/`trove` 两个 Fork 的上游 macOS 签名/Runner 工作流）。 |
+| **单仓独立 vs 七仓组合** | 主线（Track 1）每个仓库均支持**零兄弟仓、零云端密钥约 30 秒独立启动**（如 `uvx --from mr-mem mr-mem-mcp`、`workdesk serve`、`Agent-WorkBench/deploy/compose.example.yaml`）；仅可选的 **7 仓 NAS 整栈编排**（`Agent-WorkBench/deploy/compose.stack.yaml`）按需串联兄弟服务。 |
+| **官方收录与 M8ven 认证** | **Official MCP Registry**（`5` 仓 Live）· **PyPI OIDC**（`3` 包）· **Glama**（`4` 仓认领）· **M8ven Verified Publisher**（`6` 仓 Live）：**零安全告警 · 每次 Push 实时复核**（Emerging `B` 评级仅反映新仓 Star 数量，而非代码或安全缺陷）。 |
 
 ---
 
@@ -29,11 +39,13 @@
 
 ### 1. [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem/blob/main/README.zh-CN.md) [![PyPI](https://img.shields.io/pypi/v/mr-mem?style=flat-square&color=3775A9&label=)](https://pypi.org/project/mr-mem/) — L2 长时语义记忆权威内核（`TrueSpan`）
 
-原始对话留在本地 SQLite WAL 作为唯一事实权威；编译产出的语义块（**SB**）只充当轻量双向指针。在实测证伪 HyDE、跨编码器重排与破坏性块重写后，二代 **TrueSpan** 转向单层原子切片 + 本地 ONNX 零分布几何检索，并做到**查询期 0 次 LLM 调用**。
+原始对话留在本地 SQLite WAL 作为唯一事实权威；编译产出的语义块（**SB**）只充当轻量双向指针。**明确区分两个独立演进代际：**
+- **一代 AML 2026 冻结快照（[`feat/aml-20261013`](https://github.com/Jasonatafricanow/MR-Mem/tree/feat/aml-20261013)）**：在 **6 项公开记录的赛程约束（handicaps）** 下跑出 **`59.78`**（**#26**），全赛 `~3 亿` 原始输入语料 token 总花费仅 **¥135**。
+- **二代 `main` 主线（`TrueSpan v0.4.6+`，赛后新增 `+299` commits / `+132k` LOC）**：在实测证伪 HyDE、跨编码器重排与破坏性块重写后，转向单层原子切片 + 本地 ONNX 零分布几何检索，并做到**查询期 0 次 LLM 调用**。
 
-| AML 2026 第二轮（Full 赛道） | 二代 TrueSpan 盲测实证 | 治理契约与极致成本 |
+| 一代 AML 2026 冻结快照（`feat/aml-20261013`） | 二代 `main`（`TrueSpan v0.4.6+`，赛后演进） | 治理契约与极致成本 |
 | :---: | :---: | :---: |
-| **`59.78`**（**#26** · 第一梯队密集区：距开源第 1 `61.22` 仅 **`1.44` 分** · 距总榜第 2 `64.32` 仅 **`4.54` 分** · **D1/D2 并列第 4**） | `SLQ-60` 双盲 **`82.76%` vs `69.64%`**（`0/60` 过时污染）· `Real-30 (n=3)` 上下文压缩 **`93.36%`**（`28.4k` vs `428k`） | **`18 / 18`** `[REDACTED]` 零泄露 · `Abstain F1: 0.957` · Mode A 内联编译 **`-93.75%`** LLM 调用 · **¥135** / `~3 亿` 原始输入语料 token |
+| **`59.78`**（**#26**，含 **6 项公开赛程约束** · 第一梯队密集区：距开源第 1 `61.22` 仅 **`1.44` 分** · 距总榜第 2 `64.32` 仅 **`4.54` 分** · **D1/D2 并列第 4**） | 赛后 **`+299` commits / `+132k` LOC** · `SLQ-60` 双盲 **`82.76%` vs `69.64%`**（`0/60` 过时污染）· `Real-30 (n=3)` 上下文压缩 **`93.36%`**（`28.4k` vs `428k`） | **`18 / 18`** `[REDACTED]` 零泄露 · `Abstain F1: 0.957` · Mode A 内联编译 **`-93.75%`** LLM 调用 · **¥135** / `~3 亿` 原始输入语料 token |
 
 <p align="center">
   <a href="https://github.com/Jasonatafricanow/MR-Mem/blob/main/README.zh-CN.md">
@@ -88,7 +100,7 @@
 
 ## 对外暴露的标准化 MCP 协议面
 
-系统栈的 L1、L2、L4 共有 5 个独立层对外提供标准 **MCP stdio / OCI** 契约——全部上架 **Official MCP Registry**（`5` 仓），Python 服务全量接入 **PyPI OIDC**（`3` 包），接入 **Glama**（`4` 仓认领）与 **M8ven Verified Publisher**（`6` 仓 Live：下表 `5` 个 MCP 服务端 + **[Agent-WorkBench](https://m8ven.ai/mcp/jasonatafricanow/agent-workbench)**）：
+系统栈的 L1、L2、L4 共有 5 个独立层对外提供标准 **MCP stdio / OCI** 契约——全部上架 **Official MCP Registry**（`5` 仓），Python 服务全量接入 **PyPI OIDC**（`3` 包），接入 **Glama**（`4` 仓认领）与 **M8ven Verified Publisher**（`6` 仓 Live：下表 `5` 个 MCP 服务端 + **[Agent-WorkBench](https://m8ven.ai/mcp/jasonatafricanow/agent-workbench)**；零安全告警 · 每次 Push 实时复核，Emerging `B` 评级仅反映新仓 Star 数量而非缺陷）：
 
 | 分层 | 服务 | 最新版本 | 协议职责 | 机构收录与验证 |
 | :---: | --- | :---: | --- | --- |
@@ -105,7 +117,7 @@
 **AI 编码 Agent 负责高倍速实现，人类架构师负责状态不变量、失败语义与对抗式验收**——详见 **[9 个真实工程案例](docs/CASE-STUDIES.zh-CN.md)** 中记录的真实线上踩坑、误判与并发竞态。高频率 AI-Native 开发如果没有硬门禁兜底很快就会熵增失控，因此全部 20 个仓库统一执行四条工程纪律：
 
 - **多 Agent 控制面与独立对抗审查**：跨会话任务契约、交付物修订与审批统一走 `Agent-WorkBench`（`ADR-0003` 五级渐进委派 + 分级只读自动审核），告别散落聊天记录的临时协同。
-- **全仓反熵增棘轮与代码信息密度**：通过 `AGENTS.md` 规范、单调收紧的 Ruff/mypy/ESLint 基线、行数与圈复杂度上限及零空 `catch` 门禁，确保所有自有公开仓 CI 持续绿灯。
+- **全仓反熵增棘轮与代码信息密度**：通过 `AGENTS.md` 规范、单调收紧的 Ruff/mypy/ESLint 基线、行数与圈复杂度上限及零空 `catch` 门禁，确保**全部 18 个原创公开仓 CI 持续全绿**（与 `deskflow`、`trove` 两个上游改造 Fork 的跨平台工作流明确区分）。
 - **默认无隐私泄露与离线可复现**：核心框架与个人数据物理隔离、提交前与 CI 强制漏泄扫描（`Atlas`）、全部演示均支持零云端密钥 30 秒本地起跑，并公开安全审计与加固提交记录。
 - **反过拟合实证纪律**：如实保留负结果（`LCE`、`MR-Mem`），及时叫停在盲测中失效的启发式补丁，评测直接跑在真实生产内核而非影子 Mock 上。
 

@@ -1,0 +1,87 @@
+# Jasonatafricanow — Portfolio Master Guide for LLMs
+
+> Master reading map for Jiasen Wang's GitHub portfolio (**21 public GitHub repositories** = **18 original engineering projects** + **2 substantive native forks** [`deskflow`, `trove`] + **1 profile repository** [`Jasonatafricanow`]): a 5-layer local-first personal AI & wearable stack (L0–L4), an offline-first retail commerce & POS suite (Track 2), and two substantive native systems forks (C++ Win32 clipboard/TLS transport and Swift/Rust/GPU media management). The 20 code repositories are mapped below.
+
+Every repository in this portfolio enforces one structural invariant: **decouple unreliable edges and probabilistic models from deterministic state authority** (`temporary work != committed effect`, `candidate != accepted state`, `retrieval != authority`, `projection != source of truth`). Track 1 layers each boot **standalone in ~30s with zero sibling checkouts and zero cloud keys** (e.g., `uvx --from mr-mem mr-mem-mcp`, `workdesk serve`, `Agent-WorkBench/deploy/compose.example.yaml`), and optionally compose into a 7-repo self-hosted NAS host via `Agent-WorkBench` (`deploy/compose.stack.yaml`). Track 2 commerce and the two native forks are independent codebases sharing the same boundary discipline—do not conflate them as one package lineage.
+
+## Verified Engineering Summary
+
+- **Offline test & CI scale**: **`6,040+` verified offline tests** across the 13 counted suites in the verification matrix (led by `Mind-Runtime` with **`3,524+` collected tests** and 3 green CI workflows `quality` / `semantic-delta-host` / `historical-tools`, `Agent-WorkBench` `532`, `Statebar-mcp` `378`, `LCE` `360`, `Atlas` `207`, `miband11` `201`, `LocalModelService` `192`, `Nutrition-Tracker-MCP` `186`, `home-console` `149`, `HomeHub-Android` `126+`, `facetide-mcp` `81`, `ShopifyDataBridge` `79`, `Greystone-Manor` `25`, plus CI-tested suites in `MR-Mem`, `AutoRoute-Gateway`, `MR-Habitat`, `TradingWEB`, and `TradingWEB-POS`). **All 18 original public repositories are CI green** (distinct from upstream macOS signing/runner workflows on the 2 forks `deskflow`/`trove`).
+- **MR-Mem Gen-1 vs Gen-2 lineage**: Gen-1 AML 2026 frozen snapshot (`feat/aml-20261013`, `59.78` / #26 under 6 documented competition handicaps at ¥135 across ~300M raw input corpus tokens) is strictly separated from Gen-2 `main` (`TrueSpan v0.4.6+`, `+299` commits / `+132k` LOC post-AML, zero query-time LLM calls, `SLQ-60` `82.76%` vs `69.64%`, `18/18` `[REDACTED]` zero-leak).
+- **M8ven Verified Publisher**: 6 live listings with **zero security findings · live re-verified on push** (Emerging `B` tier reflects new-repo star count, not code or security defects).
+
+## Reading Guide (Start Here by Question)
+
+- **Want the cross-system architecture thesis and real post-mortems?** → Start with [ARCHITECTURE-JOURNEY.md](https://github.com/Jasonatafricanow/Jasonatafricanow/blob/main/ARCHITECTURE-JOURNEY.md) and [docs/CASE-STUDIES.md](https://github.com/Jasonatafricanow/Jasonatafricanow/blob/main/docs/CASE-STUDIES.md) (9 evidence-linked failure-and-fix cases).
+- **Evaluating AI memory, bitemporal governance, or MCP servers?** → Jump to [MR-Mem/llms.txt](https://github.com/Jasonatafricanow/MR-Mem/blob/main/llms.txt) (long-term source-backed memory), [Statebar-mcp/llms.txt](https://github.com/Jasonatafricanow/Statebar-mcp/blob/master/llms.txt) (short-lived biological-day state), and [Greystone-Manor/llms.txt](https://github.com/Jasonatafricanow/Greystone-Manor/blob/main/llms.txt) (playable 6-shard epistemic game proof).
+- **Studying multi-agent orchestration, concurrency, or persistent runtimes?** → Read [Agent-WorkBench/llms.txt](https://github.com/Jasonatafricanow/Agent-WorkBench/blob/main/llms.txt) and [Mind-Runtime/llms.txt](https://github.com/Jasonatafricanow/Mind-Runtime/blob/main/llms.txt).
+- **Inspecting hardware/wearable telemetry or clinical PSG validation?** → Read [miband11-personal-terminal/llms.txt](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/llms.txt).
+- **Inspecting mobile/LAN control planes & gateway security?** → Read [HomeHub-Android/llms.txt](https://github.com/Jasonatafricanow/HomeHub-Android/blob/main/llms.txt) and [home-console/llms.txt](https://github.com/Jasonatafricanow/home-console/blob/master/llms.txt).
+- **Evaluating transactional retail ERP, offline POS, or migration boundaries?** → Read [TradingWEB/llms.txt](https://github.com/Jasonatafricanow/TradingWEB/blob/main/llms.txt), [TradingWEB-POS/llms.txt](https://github.com/Jasonatafricanow/TradingWEB-POS/blob/main/llms.txt), and [ShopifyDataBridge/llms.txt](https://github.com/Jasonatafricanow/ShopifyDataBridge/blob/main/llms.txt).
+- **Reviewing native C++/Swift fork contributions (avoid scanning upstream code)?** → Read [deskflow/llms.txt](https://github.com/Jasonatafricanow/deskflow/blob/perf/png-clipboard-opt/llms.txt) (**important: custom fork work lives on branch `perf/png-clipboard-opt`, not upstream `master`**) and [trove/llms.txt](https://github.com/Jasonatafricanow/trove/blob/main/llms.txt).
+
+**Authority order across all repos**: current source code → executable tests & config → repo-root `llms.txt` & `ARCHITECTURE.md` → `docs/*` → historical logs / archived briefs. Note that `LCE-Longitudinal-Cognition-Engine` is a closed v1 research repo whose active longitudinal lineage continues inside `MR-Mem`.
+
+## Track 1 — 5-Layer Local-First Personal AI Stack (Per-Repo `llms.txt`)
+
+### L0 · Inference Plane
+- [AutoRoute-Gateway](https://github.com/Jasonatafricanow/AutoRoute-Gateway/blob/main/llms.txt): Multi-provider LLM gateway with capability filtering, credential-scoped health, and hard streaming response-commit boundary (`Python`).
+- [LocalModelService](https://github.com/Jasonatafricanow/LocalModelService/blob/main/llms.txt): Fail-closed OpenAI-compatible local Ollama inference service, owner-partitioned sessions, and USB appliance prototype (`Python`).
+
+### L1 · Physical Edge
+- [miband11-personal-terminal](https://github.com/Jasonatafricanow/miband11-personal-terminal/blob/main/llms.txt): Cloud-free Xiaomi Smart Band 11 (`SPPv2`), 305.4 h PSG-audited sleep staging, adaptive SpO2, Lua/LVGL watchface compiler, 4 Vela apps & governed 3-tool `miband-mcp` (`Python` / `Kotlin`).
+
+### L2 · Dual-Horizon Memory & State Authority Kernel
+- [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem/blob/main/llms.txt): Source-backed long-term semantic memory (`TrueSpan`), SQLite WAL authority, bitemporal `updates`/`contradicts`/`forgets`, stdio MCP & HTTP sidecar (`Python`, PyPI `mr-mem`).
+- [Statebar-mcp](https://github.com/Jasonatafricanow/Statebar-mcp/blob/master/llms.txt): Zero-dependency current-state MCP + REST layer with deterministic reconciliation and sleep-aligned biological days (`Python`, PyPI `statebar-mcp`).
+- [LCE-Longitudinal-Cognition-Engine](https://github.com/Jasonatafricanow/LCE-Longitudinal-Cognition-Engine/blob/master/llms.txt): Closed v1 longitudinal cognition research with source-linked projections and retained negative results (`Python`).
+
+### L3 · Multi-Agent Control Plane & Cognitive Runtime
+- [Agent-WorkBench](https://github.com/Jasonatafricanow/Agent-WorkBench/blob/main/llms.txt): Standalone SQLite `BEGIN IMMEDIATE` multi-agent task/delegation/approval workbench, `git worktree` isolation, and 7-repo Docker Compose hub (`Python`).
+- [Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime/blob/main/llms.txt): Persistent Soul/Body agent runtime with evidence admission, atomic commit/abort turn recovery, and cross-restart proactive ledger (`Python`).
+- [MR-Habitat](https://github.com/Jasonatafricanow/MR-Habitat/blob/main/llms.txt): Bounded, projection-only interactive 3D agent-presence prototype using procedural assets and TTL events (`TypeScript`).
+
+### L4 · Control Surfaces, Bounded Domain Apps & Epistemic Harness
+- [HomeHub-Android](https://github.com/Jasonatafricanow/HomeHub-Android/blob/main/llms.txt): Native 5-tab Jetpack Compose Android hub + unified Python `nas-gateway` with 1-token/QR login, LAN↔Tailscale failover, SSE chat, noVNC, BLE & widgets (`Kotlin` / `Python`).
+- [home-console](https://github.com/Jasonatafricanow/home-console/blob/master/llms.txt): Fail-closed Next.js 16 LAN control plane & live multi-agent chat console with shared queue, masked `models.json`, encrypted vault & RO SQLite telemetry (`TypeScript`).
+- [Greystone-Manor](https://github.com/Jasonatafricanow/Greystone-Manor/blob/main/llms.txt): Playable local detective game harness mounting in-process 6-shard `MR-Mem` + `Mind-Runtime` + `ActionArbiter` with dual-tab X-Ray (`Python`).
+- [facetide-mcp](https://github.com/Jasonatafricanow/facetide-mcp/blob/main/llms.txt): Evidence-backed periodic personal reflection MCP server (3-tool contract, user-only scoring) + 4-view web workbench (`Python`, PyPI `facetide-mcp`).
+- [Nutrition-Tracker-MCP](https://github.com/Jasonatafricanow/Nutrition-Tracker-MCP/blob/main/llms.txt): Agent-first household nutrition SQLite ledger (2-tool everyday surface, two-step photo approval, revision history) + local dashboard (`JavaScript`).
+- [Atlas](https://github.com/Jasonatafricanow/Atlas/blob/main/llms.txt): Data-free personal text corpus framework with evidence-gated SQLite extraction, leak-prevention hooks, and SHA-256 `Sealed Folio` read-only UI (`Python`).
+
+## Track 2 — Operational Commerce & Offline POS (Per-Repo `llms.txt`)
+
+- [TradingWEB](https://github.com/Jasonatafricanow/TradingWEB/blob/main/llms.txt): Unified storefront & ERP backend with transactional payments, row-locked inventory, integer minor-unit money, RBAC/audit & migration receiver (`TypeScript`).
+- [TradingWEB-POS](https://github.com/Jasonatafricanow/TradingWEB-POS/blob/main/llms.txt): Offline-first Expo/React Native POS client with `client_ref` idempotent sync, `offline_replay` facts, atomic returns & scanner/printer adapters (`TypeScript`).
+- [ShopifyDataBridge](https://github.com/Jasonatafricanow/ShopifyDataBridge/blob/main/llms.txt): Authenticated Shopify CSV migration sender preserving source IDs with strictly receiver-owned writes (`TypeScript`).
+
+## Retained Native Systems Forks (Fork-Diff `llms.txt`)
+
+- [deskflow (branch `perf/png-clipboard-opt`)](https://github.com/Jasonatafricanow/deskflow/blob/perf/png-clipboard-opt/llms.txt): Fork of `deskflow/deskflow` adding Win32 PNG clipboard passthrough, 64 KB TLS writes, and hybrid `<=50 MiB` inline / `>50 MiB` ephemeral TLS 1.3 LAN file transfer with `CF_HDROP` delayed rendering (`C++`).
+- [trove](https://github.com/Jasonatafricanow/trove/blob/main/llms.txt): Fork of `RAINAZE/trove` (upstream PRs `#1`/`#2`) adding SMB/WebDAV/Google Drive storage providers, bounded LRU cache, dynamic SQLite schema, and external Docker/Colab L4 GPU taxonomy workbench (`Swift` / `Rust` / `Python`).
+
+## Published MCP & Package Ecosystem
+
+- Official MCP Registry (5 live): `io.github.Jasonatafricanow/{mr-mem,statebar-mcp,miband-mcp,facetide-mcp,nutrition-tracker-mcp}`
+- PyPI (3 packages, OIDC Trusted Publishing): `mr-mem`, `statebar-mcp`, `facetide-mcp`
+- M8ven Verified Publisher (6 live: 5 MCP servers + `Agent-WorkBench`; zero security findings · live re-verified on push; Emerging `B` tier reflects new-repo star count, not defects): https://m8ven.ai/publisher/jasonatafricanow
+- Glama (4 claimed MCPs): `MR-Mem`, `Statebar-mcp`, `facetide-mcp`, `Nutrition-Tracker-MCP`
+
+## Profile Verification Commands
+
+- Offline parity gate (Mermaid + README/SVG repo count): `py -3.12 -B scripts/check_portfolio_offline.py`
+- Offline sync check: `py -3.12 -B scripts/check_portfolio_sync.py --offline`
+- Live release / PyPI / MCP Registry parity check: `py -3.12 -B scripts/check_portfolio_sync.py`
+
+## Documentation
+
+- [Profile README (English)](https://github.com/Jasonatafricanow/Jasonatafricanow/blob/main/README.md): Full portfolio overview, flagship proof points, MCP table, and verification matrix.
+- [Profile README (简体中文)](https://github.com/Jasonatafricanow/Jasonatafricanow/blob/main/README.zh-CN.md): Bilingual mirror aligned with `README.md`.
+- [Architecture Journey](https://github.com/Jasonatafricanow/Jasonatafricanow/blob/main/ARCHITECTURE-JOURNEY.md): Cross-project narrative and candidate-vs-authority mapping across all 20 repos.
+- [9 Engineering Case Studies (EN)](https://github.com/Jasonatafricanow/Jasonatafricanow/blob/main/docs/CASE-STUDIES.md): Real bugs, false positives, and concurrency races caught in production and benchmarks.
+- [Profile Agent Rules](https://github.com/Jasonatafricanow/Jasonatafricanow/blob/main/AGENTS.md): SSOT, bilingual parity, and zero-dependency script rules for maintaining this profile repo.
+
+## Optional
+
+- [9 Engineering Case Studies (简体中文)](https://github.com/Jasonatafricanow/Jasonatafricanow/blob/main/docs/CASE-STUDIES.zh-CN.md): Chinese mirror of the 9 case studies.
+- [System Landscape Diagram (SVG)](https://github.com/Jasonatafricanow/Jasonatafricanow/blob/main/assets/system-landscape.svg): Visual layer map of all 20 code repositories (18 original + 2 native forks).

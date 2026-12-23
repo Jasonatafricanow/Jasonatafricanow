@@ -1,6 +1,6 @@
 # Jiasen Wang
 
-[简体中文](README.zh-CN.md) · Contact: [JSCSR.Moz@gmail.com](mailto:JSCSR.Moz@gmail.com) · [Architecture Journey](ARCHITECTURE-JOURNEY.md) · [9 Engineering Case Studies](docs/CASE-STUDIES.md)
+[简体中文](README.zh-CN.md) · Contact: [JSCSR.Moz@gmail.com](mailto:JSCSR.Moz@gmail.com) · [Architecture Journey](ARCHITECTURE-JOURNEY.md) · [9 Engineering Case Studies](docs/CASE-STUDIES.md) · [LLM Guide (`llms.txt`)](llms.txt)
 
 [![Official MCP Registry](https://img.shields.io/badge/Official%20MCP%20Registry-5%20Live-0A66C2?style=flat-square)](https://registry.modelcontextprotocol.io/v0.1/servers?search=Jasonatafricanow)
 [![PyPI](https://img.shields.io/badge/PyPI-3%20Packages%20Live-3775A9?style=flat-square&logo=pypi&logoColor=white)](https://pypi.org/user/jiasenwang/)
@@ -15,11 +15,21 @@ Every repository here — spanning a **5-layer local-first personal AI stack (L0
 
 ## The System Landscape — 20 Repositories, One Architecture
 
+> **Public repository accounting:** **21 public GitHub repositories** = **18 original engineering projects** + **2 substantive native forks** (`deskflow`, `trove`) + **1 profile repository** (`Jasonatafricanow`, this page). The landscape diagram below maps all **20 code repositories** (18 original + 2 forks).
+
 <p align="center">
   <img src="assets/system-landscape.svg" alt="Systematic Engineering Landscape: 20 repositories across 5-layer local-first personal AI stack (L0–L4), unified mobile/web control surfaces, cognitive game harness, transactional commerce track, and cross-platform desktop & GPU media forks" width="960">
 </p>
 
 <sub>Every layer in Track 1 runs standalone; the core 7-repository server suite composes into an always-on local-first host via Docker Compose in <a href="https://github.com/Jasonatafricanow/Agent-WorkBench">Agent-WorkBench</a>, while edge, mobile, and cognitive surfaces attach on demand. Track 2 proves the same state-authority discipline in physical retail, and the native forks extend cross-device desktop transport and remote-storage / GPU-accelerated media workflows. Full narrative: <a href="ARCHITECTURE-JOURNEY.md">ARCHITECTURE-JOURNEY.md</a>.</sub>
+
+### Verified Engineering Snapshot (At a Glance)
+
+| Proof Dimension | Verified Evidence (Outside `<details>`) |
+| :--- | :--- |
+| **Offline Tests & CI** | **`6,040+` verified offline tests** across the 13 counted suites in the matrix below — led by **[Mind-Runtime](https://github.com/Jasonatafricanow/Mind-Runtime)** (**`3,524+` collected tests**, 3 green CI workflows: `quality`, `semantic-delta-host`, `historical-tools`), `Agent-WorkBench` (`532`), `Statebar-mcp` (`378`), `LCE` (`360`), `Atlas` (`207`), `miband11` (`201`), `LocalModelService` (`192`), `Nutrition-Tracker-MCP` (`186`), `home-console` (`149`), `HomeHub-Android` (`126+`), `facetide-mcp` (`81`), `ShopifyDataBridge` (`79`), and `Greystone-Manor` (`25`), plus CI-tested suites in `MR-Mem`, `AutoRoute-Gateway`, `MR-Habitat`, `TradingWEB`, and `TradingWEB-POS`. **All 18 original public repositories are CI green** (distinct from upstream macOS signing/runner workflows on the 2 forks `deskflow`/`trove`). |
+| **Standalone vs. Composed** | Every Track 1 repo boots **standalone in ~30s** with **zero sibling checkouts and zero cloud API keys** (e.g., `uvx --from mr-mem mr-mem-mcp`, `workdesk serve`, or `Agent-WorkBench/deploy/compose.example.yaml`); only the optional **7-repo NAS host compose** (`Agent-WorkBench/deploy/compose.stack.yaml`) wires sibling services together. |
+| **Registries & M8ven Trust** | **Official MCP Registry** (`5` live) · **PyPI OIDC** (`3` packages) · **Glama** (`4` claimed) · **M8ven Verified Publisher** (`6` live): **zero security findings · live re-verified on push** (M8ven's Emerging `B` tier reflects new-repo star count, not code or security defects). |
 
 ---
 
@@ -29,11 +39,13 @@ Architecture diagrams are cheap unless the bottom layers hold up under public be
 
 ### 1. [MR-Mem](https://github.com/Jasonatafricanow/MR-Mem) [![PyPI](https://img.shields.io/pypi/v/mr-mem?style=flat-square&color=3775A9&label=)](https://pypi.org/project/mr-mem/) — L2 Long-Term Semantic Authority (`TrueSpan`)
 
-Raw human messages stay immutable in local SQLite WAL; compiled semantic blocks (**SB**s) act only as lightweight bidirectional pointers back to exact original quotes. After disproving HyDE, cross-encoder rerankers, and destructive block rewrites empirically, Gen-2 **TrueSpan** moved to single-layer atomic spans with local ONNX zero-distribution geometry and **zero query-time LLM calls**.
+Raw human messages stay immutable in local SQLite WAL; compiled semantic blocks (**SB**s) act only as lightweight bidirectional pointers back to exact original quotes. **Two distinct milestones are kept explicitly separate:**
+- **Gen-1 AML 2026 frozen snapshot ([`feat/aml-20261013`](https://github.com/Jasonatafricanow/MR-Mem/tree/feat/aml-20261013))**: scored **`59.78`** (**#26**) under **6 documented competition handicaps** at **¥135** total spend across `~300M` raw input corpus tokens.
+- **Gen-2 `main` (`TrueSpan v0.4.6+`, `+299` commits / `+132k` LOC post-AML)**: after empirically disproving HyDE, cross-encoder rerankers, and destructive block rewrites, moved to single-layer atomic spans with local ONNX zero-distribution geometry and **zero query-time LLM calls**.
 
-| AML 2026 Cycle 2 (Full Track) | Gen-2 TrueSpan Empirical Proof | Governance & Cost Efficiency |
+| Gen-1 AML 2026 Frozen (`feat/aml-20261013`) | Gen-2 `main` (`TrueSpan v0.4.6+`, Post-AML) | Governance & Cost Efficiency |
 | :---: | :---: | :---: |
-| **`59.78`** (**#26** · tight top tier: **1.44 pts off OS #1** `61.22` · **4.54 pts off #2** `64.32` · **D1/D2 tied #4**) | **`82.76%` vs `69.64%`** on `SLQ-60` blind (`0/60` stale pollution) · **`93.36%`** context compression on `Real-30 (n=3)` (`28.4k` vs `428k`) | **`18 / 18`** `[REDACTED]` zero-leak · `Abstain F1: 0.957` · Mode A inline **`-93.75%`** compile LLM calls · **¥135** / `~300M` raw input corpus tokens |
+| **`59.78`** (**#26** under **6 documented competition handicaps** · tight top tier: **1.44 pts off OS #1** `61.22` · **4.54 pts off #2** `64.32` · **D1/D2 tied #4**) | **`+299` commits / `+132k` LOC** post-AML · **`82.76%` vs `69.64%`** on `SLQ-60` blind (`0/60` stale pollution) · **`93.36%`** context compression on `Real-30 (n=3)` (`28.4k` vs `428k`) | **`18 / 18`** `[REDACTED]` zero-leak · `Abstain F1: 0.957` · Mode A inline **`-93.75%`** compile LLM calls · **¥135** / `~300M` raw input corpus tokens |
 
 <p align="center">
   <a href="https://github.com/Jasonatafricanow/MR-Mem">
@@ -88,7 +100,7 @@ Across every layer above, these 20 repositories are not disconnected side projec
 
 ## Standardized MCP Protocol Surface
 
-Five standalone layers expose standard **MCP stdio / OCI** contracts — live on **Official MCP Registry** (`5` servers), **PyPI** (OIDC Trusted Publishing, `3` packages), **Glama** (`4` claimed), and **M8ven Verified Publisher** (`6` live: the `5` MCP servers below plus **[Agent-WorkBench](https://m8ven.ai/mcp/jasonatafricanow/agent-workbench)**):
+Five standalone layers expose standard **MCP stdio / OCI** contracts — live on **Official MCP Registry** (`5` servers), **PyPI** (OIDC Trusted Publishing, `3` packages), **Glama** (`4` claimed), and **M8ven Verified Publisher** (`6` live: the `5` MCP servers below plus **[Agent-WorkBench](https://m8ven.ai/mcp/jasonatafricanow/agent-workbench)**; zero security findings · live re-verified on push; Emerging `B` tier reflects new-repo star count, not defects):
 
 | Layer | Server | Version | Contract Role | Registry & Trust Links |
 | :---: | --- | :---: | --- | --- |
@@ -105,7 +117,7 @@ Five standalone layers expose standard **MCP stdio / OCI** contracts — live on
 **AI coding agents accelerate implementation; human architecture owns state invariants, failure semantics, and adversarial verification** — see **[9 Engineering Case Studies](docs/CASE-STUDIES.md)** for concrete bugs, false positives, and concurrency races caught in real runs. High-velocity AI-native engineering fails without mechanical guardrails, so all 20 repositories follow four explicit disciplines:
 
 - **Multi-Agent Control Plane & Independent Review**: Cross-session task state, deliverables, and approvals run through `Agent-WorkBench` (`ADR-0003` progressive delegation + risk-tiered read-only review), rather than ad-hoc chat logs.
-- **Anti-Entropy Ratchets & Code Density**: Repositories enforce `AGENTS.md` contracts, monotonic Ruff/mypy/ESLint baselines, LOC/complexity caps, and zero empty `catch` blocks — keeping CI green across every owned public repository.
+- **Anti-Entropy Ratchets & Code Density**: Repositories enforce `AGENTS.md` contracts, monotonic Ruff/mypy/ESLint baselines, LOC/complexity caps, and zero empty `catch` blocks — keeping **all 18 original public repositories CI green** (separate from upstream fork workflows in `deskflow`/`trove`).
 - **Privacy & Leak-Safe by Construction**: Data-free core repos, automated pre-commit & CI leak scanning (`Atlas`), clean-room synthetic demos that boot in 30s with zero cloud keys, and explicit security hardening commits (`AutoRoute-Gateway`, `LocalModelService`, `ShopifyDataBridge`).
 - **Empirical Anti-Overfitting Discipline**: Negative experimental results are retained rather than erased (`LCE`, `MR-Mem`); heuristic patches that fail blind generalization are halted and verified directly against real kernels instead of shadow mocks.
 
