@@ -7,9 +7,9 @@
 [![M8ven Verified Publisher](https://img.shields.io/badge/M8ven-Verified%20Publisher%20%C2%B7%206%20Live-059669?style=flat-square)](https://m8ven.ai/publisher/jasonatafricanow)
 [![Glama Claimed](https://img.shields.io/badge/Glama-4%20Claimed%20MCPs-2563EB?style=flat-square)](https://glama.ai/mcp/servers/@Jasonatafricanow/MR-Mem)
 
-**以“状态权威与边界契约”为核心的系统架构师——构建本地优先 AI 基础设施、穿戴边缘终端、认知记忆应用、事务型商业系统与底层跨端改造。**
+**以“状态权威与边界契约”为核心的 AI-Native 系统架构师——构建本地优先 AI 基础设施、穿戴边缘终端、认知记忆应用、事务型商业系统与跨端系统改造。**
 
-这里的 18 个公开仓库并非零散的副业项目，而是**同一套系统工程范式**在四条维度上的完整展开（**5 层本地优先个人 AI 栈 L0–L4 + 认知游戏基座验证 + 端到端商业事务与离线 POS + 底层 C++/Swift/Rust 系统改造**）：**把不可靠边缘与概率性模型能力，同确定性事实权威彻底解耦。**
+这里的 18 个公开仓库并非零散的副业项目，而是**同一套系统工程范式**在四条维度上的完整展开（**5 层本地优先个人 AI 栈 L0–L4 + 认知游戏基座验证 + 端到端商业事务与离线 POS + 跨端桌面传输与 GPU 媒体系统改造**）：**把不可靠边缘与概率性模型能力，同确定性事实权威彻底解耦。**
 
 ---
 
@@ -19,7 +19,7 @@
   <img src="assets/system-landscape.svg" alt="系统化开发版图：18 个仓库涵盖 5 层本地优先个人 AI 系统栈（L0–L4）、认知游戏验证基座、事务型商业交付线与底层跨端系统改造" width="960">
 </p>
 
-<sub>主线（Track 1）的每一层均可独立运行，也可在 <a href="https://github.com/Jasonatafricanow/Agent-WorkBench">Agent-WorkBench</a> 中通过 Docker Compose 编排为完整自托管宿主；商业线（Track 2）展示了这套状态权威范式在实体零售场景中的先行验证，底层 Fork 展示了 C++/Win32/TLS 1.3 与 Swift/Rust/GPU 系统级能力。完整演进见 <a href="ARCHITECTURE-JOURNEY.md">ARCHITECTURE-JOURNEY.md</a>。</sub>
+<sub>主线（Track 1）的每一层均可独立运行，也可在 <a href="https://github.com/Jasonatafricanow/Agent-WorkBench">Agent-WorkBench</a> 中通过 Docker Compose 编排为完整自托管宿主；商业线（Track 2）展示了这套状态权威范式在实体零售场景中的先行验证，原生系统 Fork 则把同样的边界与通路治理思路延伸到跨机剪贴板/文件传输与远程 GPU 媒体索引场景。完整演进见 <a href="ARCHITECTURE-JOURNEY.md">ARCHITECTURE-JOURNEY.md</a>。</sub>
 
 ---
 
@@ -102,7 +102,7 @@
 
 ## 工程治理与反熵增实践
 
-高频率 AI 辅助开发如果没有硬门禁兜底，很快就会退化成“不可维护的屎山”。横跨全部 18 个仓（涵盖 **Python / TypeScript / Kotlin / C++ / Swift / Rust / Lua-LVGL / SQL**），我坚持四条工程纪律：
+高频率 **AI-Native 开发**如果没有硬门禁兜底，很快就会退化成“不可维护的屎山”。横跨云端、桌面、移动、穿戴与 GPU 推理等全部 18 个仓库，我坚持四条工程纪律：
 
 - **多 Agent 控制面与独立对抗审查**：跨会话任务契约、交付物修订与审批统一走 `Agent-WorkBench`（`ADR-0003` 五级渐进委派 + 分级只读自动审核），告别散落聊天记录的临时协同。
 - **全仓反熵增棘轮与代码信息密度**：通过 `AGENTS.md` 规范、单调收紧的 Ruff/mypy/ESLint 基线、行数与圈复杂度上限及零空 `catch` 门禁，确保所有自有公开仓 CI 持续绿灯。

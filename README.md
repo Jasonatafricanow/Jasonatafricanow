@@ -7,19 +7,19 @@
 [![M8ven Verified Publisher](https://img.shields.io/badge/M8ven-Verified%20Publisher%20%C2%B7%206%20Live-059669?style=flat-square)](https://m8ven.ai/publisher/jasonatafricanow)
 [![Glama Claimed](https://img.shields.io/badge/Glama-4%20Claimed%20MCPs-2563EB?style=flat-square)](https://glama.ai/mcp/servers/@Jasonatafricanow/MR-Mem)
 
-**Systems architect building authority-first AI infrastructure, wearable telemetry, epistemic cognitive applications, transactional commerce, and native systems.**
+**AI-native systems architect building authority-first personal AI infrastructure, wearable telemetry, epistemic cognitive applications, transactional commerce, and cross-platform systems.**
 
-Every repository here — spanning a **5-layer local-first personal AI stack (L0–L4)**, an **epistemic game engine demo**, an **end-to-end retail commerce & offline POS suite**, and **C++/Swift/Rust system extensions** — enforces one structural discipline: **decouple unreliable edges and probabilistic models from deterministic state authority.**
+Every repository here — spanning a **5-layer local-first personal AI stack (L0–L4)**, an **epistemic game engine demo**, an **end-to-end retail commerce & offline POS suite**, and **cross-platform desktop & GPU media system forks** — enforces one structural discipline: **decouple unreliable edges and probabilistic models from deterministic state authority.**
 
 ---
 
 ## The System Landscape — 18 Repositories, One Architecture
 
 <p align="center">
-  <img src="assets/system-landscape.svg" alt="Systematic Engineering Landscape: 18 repositories across 5-layer local-first personal AI stack (L0–L4), cognitive game harness, transactional commerce track, and C++/Swift/Rust systems forks" width="960">
+  <img src="assets/system-landscape.svg" alt="Systematic Engineering Landscape: 18 repositories across 5-layer local-first personal AI stack (L0–L4), cognitive game harness, transactional commerce track, and cross-platform desktop & GPU media forks" width="960">
 </p>
 
-<sub>Every layer in Track 1 runs standalone and composes into an always-on local-first host via Docker Compose in <a href="https://github.com/Jasonatafricanow/Agent-WorkBench">Agent-WorkBench</a>. Track 2 proves the same state-authority discipline in physical retail, while the native forks extend C++/Win32/TLS 1.3 and Swift/Rust/GPU workflows. Full narrative: <a href="ARCHITECTURE-JOURNEY.md">ARCHITECTURE-JOURNEY.md</a>.</sub>
+<sub>Every layer in Track 1 runs standalone and composes into an always-on local-first host via Docker Compose in <a href="https://github.com/Jasonatafricanow/Agent-WorkBench">Agent-WorkBench</a>. Track 2 proves the same state-authority discipline in physical retail, while the native forks extend cross-device desktop transport and remote-storage / GPU-accelerated media workflows. Full narrative: <a href="ARCHITECTURE-JOURNEY.md">ARCHITECTURE-JOURNEY.md</a>.</sub>
 
 ---
 
@@ -102,7 +102,7 @@ Five standalone layers expose standard **MCP stdio / OCI** contracts — live on
 
 ## How I Build & Govern Software
 
-High-velocity AI-assisted engineering fails without mechanical guardrails. Across all 18 repositories — spanning **Python, TypeScript, Kotlin, C++, Swift, Rust, Lua/LVGL, and SQL** — development follows four explicit disciplines:
+High-velocity AI-native engineering fails without mechanical guardrails. Across all 18 repositories — spanning cloud, desktop, mobile, wearable, and GPU surfaces — development follows four explicit disciplines:
 
 - **Multi-Agent Control Plane & Independent Review**: Cross-session task state, deliverables, and approvals run through `Agent-WorkBench` (`ADR-0003` progressive delegation + risk-tiered read-only review), rather than ad-hoc chat logs.
 - **Anti-Entropy Ratchets & Code Density**: Repositories enforce `AGENTS.md` contracts, monotonic Ruff/mypy/ESLint baselines, LOC/complexity caps, and zero empty `catch` blocks — keeping CI green across every owned public repository.

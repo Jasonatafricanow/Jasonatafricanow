@@ -11,8 +11,8 @@ L1  miband11-personal-terminal (SPPv2 + PSG + MCP)        ├─ TradingWEB-POS 
 L2  MR-Mem (TrueSpan WAL) · Statebar-mcp · LCE            └─ ShopifyDataBridge (CSV sender)
 L3  Agent-WorkBench (SQL control plane)
     Mind-Runtime (Soul/Body) · MR-Habitat (3D)            Native Systems Forks
-L4  Nutrition-Tracker-MCP · facetide-mcp                  deskflow (C++/Win32/TLS 1.3)
-    Atlas (multi-lens + Sealed Folio)                     trove (Swift/Metal/Rust/GPU)
+L4  Nutrition-Tracker-MCP · facetide-mcp                  deskflow (Win32 clipboard / TLS 1.3)
+    Atlas (multi-lens + Sealed Folio)                     trove (remote storage / GPU vision)
     Greystone-Manor (epistemic game harness)
 ```
 
